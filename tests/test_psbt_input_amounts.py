@@ -445,3 +445,91 @@ def test_segwit_input_amounts_are_verified(m5stickv):
     # A device that verified segwit amounts would never produce these
     assert session_a[0] != truthful[0]
     assert session_b[1] != truthful[1]
+
+
+COINBASE_SUBSIDY = 5000000000
+
+
+def _coinbase(script_pubkey, height=1):
+    """Coinbase paying the block subsidy to script_pubkey, shaped like Core's.
+
+    Null prevout, BIP34 height in the scriptSig and, since segwit, the 32 byte
+    witness reserved value plus the witness commitment output.
+    """
+    from embit import script
+    from embit.script import Witness
+    from embit.transaction import Transaction, TransactionInput, TransactionOutput
+
+    vin = TransactionInput(
+        b"\x00" * 32,
+        0xFFFFFFFF,
+        script_sig=script.Script(bytes([0x01, height, 0x00])),
+        witness=Witness([b"\x00" * 32]),
+    )
+    commitment = script.Script(b"\x6a\x24\xaa\x21\xa9\xed" + b"\x5c" * 32)
+    return Transaction(
+        version=2,
+        vin=[vin],
+        vout=[
+            TransactionOutput(COINBASE_SUBSIDY, script_pubkey),
+            TransactionOutput(0, commitment),
+        ],
+    )
+
+
+@pytest.mark.parametrize("from_sdcard", [False, True])
+@pytest.mark.parametrize(
+    "path,script_type,with_witness_utxo",
+    [
+        ("m/44h/1h/0h/0/0", "p2pkh", False),
+        ("m/84h/1h/0h/0/0", "p2wpkh", False),
+        ("m/84h/1h/0h/0/0", "p2wpkh", True),
+    ],
+)
+def test_signs_coinbase_spend(
+    mocker, m5stickv, path, script_type, with_witness_utxo, from_sdcard
+):
+    """A coinbase output can be spent directly, as a solo miner paying to Krux would.
+
+    Compressed mode hashes the previous tx while streaming it, so the coinbase
+    witness must be skipped there the same way the full parse leaves it out
+    of the txid.
+    """
+    from embit import script
+    from embit.psbt import PSBT
+    from embit.transaction import Transaction, TransactionInput, TransactionOutput
+    from krux.psbt import PSBTSigner
+    from krux.qr import FORMAT_NONE
+
+    to_script = getattr(script, script_type)
+    root = _root()
+    pubkey, derivation = _key_at(root, path)
+    coinbase = _coinbase(to_script(pubkey))
+    change_path = path.rsplit("/", 2)[0] + "/1/0"
+
+    tx = Transaction(
+        version=2,
+        vin=[TransactionInput(coinbase.txid(), 0, sequence=0xFFFFFFFD)],
+        vout=[
+            TransactionOutput(
+                COINBASE_SUBSIDY - 1000, to_script(_key_at(root, change_path)[0])
+            )
+        ],
+    )
+    psbt = PSBT(tx)
+    psbt.inputs[0].non_witness_utxo = coinbase
+    if with_witness_utxo:
+        psbt.inputs[0].witness_utxo = coinbase.vout[0]
+    psbt.inputs[0].bip32_derivations[pubkey] = derivation
+
+    if from_sdcard:
+        mocker.patch("builtins.open", mock_open(MockFile(psbt.serialize())))
+        _force_compressed_fallback(mocker)
+        signer = PSBTSigner(_wallet(), None, FORMAT_NONE, "dummy.psbt")
+    else:
+        signer = PSBTSigner(_wallet(), psbt.serialize(), FORMAT_NONE)
+
+    assert signer.psbt.inputs[0].is_verified
+    assert signer.psbt.inputs[0].utxo.value == COINBASE_SUBSIDY
+    signer.sign()
+    assert list(signer.psbt.inputs[0].partial_sigs) == [pubkey]
