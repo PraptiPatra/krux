@@ -122,25 +122,45 @@ def test_psbt_v2_timelocks_are_shown(m5stickv):
     assert text.endswith("Locked until: Block 930000\n\nRelative lock: 144 blocks")
 
 
-@pytest.mark.parametrize("locale", ["en-US", "de-DE", "ru-RU", "ja-JP"])
+@pytest.mark.parametrize(
+    "locale",
+    [
+        "en-US",
+        "de-DE",
+        "es-MX",
+        "fr-FR",
+        "it-IT",
+        "ja-JP",
+        "ko-KR",
+        "nl-NL",
+        "pt-BR",
+        "ru-RU",
+        "tr-TR",
+        "vi-VN",
+        "zh-CN",
+    ],
+)
 def test_timelocks_are_never_cropped(mocker, multiple_devices, locale):
     """Every section of the summary is drawn whole, on as many screens as needed"""
     import lcd
-    from krux.display import Display, FONT_HEIGHT, TOTAL_LINES
-    from krux.krux_settings import Settings, t
+    from krux.display import Display, TOTAL_LINES
+    from krux.krux_settings import Settings, locale_control, t
     from krux.pages.home_pages.home import Home
     from krux.settings import ELLIPSIS
 
     Settings().i18n.locale = locale
+    locale_control.load_locale(locale)
     lcd.string_width_px = lambda text: len(text) * 8
     lcd.string_has_wide_glyph = lambda text: any(ord(c) >= 0x3000 for c in text)
 
     display = Display()
     ctx = mocker.MagicMock(display=display)
     text = summary(build_psbt(0xFFFFFFFF, [144, TIME | 65535]))
-    text = text.replace(
-        "\n\n" + t("Fee:"), "\n\nSelf-transfer or Change (10): ₿ 1\n\n" + t("Fee:")
-    )
+    assert t("Locked until:") in text
+    if locale != "en-US":
+        assert "Locked until:" not in text
+    change = t("Self-transfer or Change (%d):") % 10 + " ₿ 0.00 001 000"
+    text = text.replace("\n\n" + t("Fee:"), "\n\n" + change + "\n\n" + t("Fee:"))
     pages = Home(ctx)._summary_pages(text)
 
     assert "\n\n".join(pages) == text
