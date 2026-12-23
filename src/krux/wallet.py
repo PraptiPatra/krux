@@ -21,10 +21,11 @@
 
 from embit.descriptor.descriptor import Descriptor
 from embit.descriptor.arguments import Key
+from embit.descriptor.errors import DescriptorError
 from embit.networks import NETWORKS
-from .krux_settings import t
-from .qr import FORMAT_BBQR, FORMAT_NONE
-from .key import (
+from krux.krux_settings import t
+from krux.qr import FORMAT_BBQR, FORMAT_NONE
+from krux.key import (
     P2PKH,
     P2SH,
     P2SH_P2WPKH,
@@ -152,10 +153,8 @@ class Wallet:
         ):
             script_type = descriptor.scriptpubkey_type()
             # Check for nested segwit (sh(wpkh(...)))
-            if script_type == "p2sh" and hasattr(descriptor, "witness_script"):
-                if descriptor.witness_script:
-                    # It's sh(wpkh(...)) = P2SH-P2WPKH
-                    script_type = P2SH_P2WPKH
+            if script_type == P2SH and descriptor.wpkh:
+                script_type = P2SH_P2WPKH
             return TYPE_SINGLESIG, script_type
 
         raise ValueError("Unable to determine descriptor policy type")
@@ -233,6 +232,14 @@ class Wallet:
                 key.key.to_base58(version=NETWORKS[network]["xpub"])
             )
 
+        # Only wsh and tr miniscript are supported, not sh(...) wrapped ones
+        if (
+            descriptor.sh
+            and descriptor.miniscript is not None
+            and not descriptor.is_basic_multisig
+        ):
+            raise ValueError("Invalid Descriptor: nested miniscript not supported")
+
         if self.key:
             try:
                 self._validate_descriptor(descriptor, descriptor_xpubs)
@@ -246,7 +253,7 @@ class Wallet:
         if self.descriptor.key and not self.descriptor.taptree:
             if not self.label:
                 self.label = t("Single-sig")
-            self.policy = {"type": self.descriptor.scriptpubkey_type()}
+            self.policy = {"type": self.get_scriptpubkey_type()}
         elif self.descriptor.is_basic_multisig:
             m = int(str(self.descriptor.miniscript.args[0]))
             n = len(self.descriptor.keys)
@@ -294,7 +301,7 @@ class Wallet:
     def wallet_qr(self):
         """Returns the original wallet data and qr format for display back as a QR code"""
         if self.wallet_qr_format == FORMAT_BBQR:
-            from .bbqr import encode_bbqr
+            from krux.bbqr import encode_bbqr
 
             wallet_data = (
                 self.wallet_data.encode("utf-8")
@@ -404,11 +411,10 @@ def parse_key_value_file(wallet_data):
                 ("wsh(sortedmulti(%d," % m) + ",".join(keys) + "))"
             )
 
-        label = (
-            key_vals[key_vals.index("Name") + 1]
-            if key_vals.index("Name") >= 0
-            else None
-        )
+        try:
+            label = key_vals[key_vals.index("Name") + 1]
+        except ValueError:
+            label = t("%d of %d multisig") % (m, n)
         return descriptor, label
     return None, None
 
@@ -451,6 +457,8 @@ def parse_wallet(wallet_data):
             label = wallet_json["label"] if "label" in wallet_json else None
             return descriptor, label
         raise KeyError('"descriptor" key not found in JSON')
+    except DescriptorError:
+        raise
     except KeyError:
         raise ValueError("invalid wallet format")
     except Exception:
@@ -473,6 +481,8 @@ def parse_wallet(wallet_data):
     try:
         descriptor = Descriptor.from_string(wallet_data.strip())
         return descriptor, None
+    except DescriptorError:
+        raise
     except Exception:
         # Untrusted input: not a bare descriptor either; fall through to the
         # final raise.
@@ -536,7 +546,7 @@ def is_double_mnemonic(mnemonic: str):
 
     words = mnemonic.split(" ")
     if len(words) > 12:
-        from .bip39 import k_mnemonic_is_valid
+        from krux.bip39 import k_mnemonic_is_valid
 
         if (
             k_mnemonic_is_valid(" ".join(words[:12]))

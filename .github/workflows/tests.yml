@@ -28,10 +28,11 @@ jobs:
       - name: Set up Python
         run: uv python install ${{ matrix.py-version }}
       - name: Sync dependencies
-        run: uv sync --frozen --python ${{ matrix.py-version }}
+        # only the dev group: black does not need the submodule dependencies
+        run: uv sync --frozen --only-group dev --python ${{ matrix.py-version }}
       - name: Check formatting
-        run: uv run --python ${{ matrix.py-version }} black --check --verbose firmware/font firmware/scripts i18n src tests
-
+        run: uv run --frozen --no-sync --python ${{ matrix.py-version }} black --check --verbose firmware/font firmware/scripts i18n src tests
+          
   lint-pylint:
     strategy:
       matrix:

@@ -20,11 +20,11 @@
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 # THE SOFTWARE.
 
-from . import Page, Menu, MENU_CONTINUE
-from ..display import DEFAULT_PADDING, FONT_HEIGHT, FONT_WIDTH
-from ..krux_settings import t
-from ..wdt import wdt
-from ..kboard import kboard
+from krux.pages import Page, Menu, MENU_CONTINUE
+from krux.display import DEFAULT_PADDING, FONT_HEIGHT, FONT_WIDTH
+from krux.krux_settings import t
+from krux.wdt import wdt
+from krux.kboard import kboard
 
 
 class DeviceTests(Page):
@@ -50,10 +50,10 @@ class DeviceTests(Page):
     def sd_check(self):
         """Handler for the 'SD Check' menu item"""
         import uos
-        from ..format import generate_thousands_separator
-        from ..sd_card import SDHandler
-        from .file_manager import SD_ROOT_PATH
-        from ..display import BOTTOM_PROMPT_LINE
+        from krux.format import generate_thousands_separator
+        from krux.sd_card import SDHandler
+        from krux.pages.file_manager import SD_ROOT_PATH
+        from krux.display import BOTTOM_PROMPT_LINE
 
         self.ctx.display.clear()
         self.ctx.display.draw_centered_text(t("Checking for SD card…"))
@@ -85,7 +85,7 @@ class DeviceTests(Page):
                     highlight_prefix=":",
                 )
                 if self.prompt(t("Explore files?"), BOTTOM_PROMPT_LINE):
-                    from .file_manager import FileManager
+                    from krux.pages.file_manager import FileManager
 
                     file_manager = FileManager(self.ctx)
                     file_manager.select_file(
@@ -101,7 +101,7 @@ class DeviceTests(Page):
         title = t("Krux Printer Test QR")
         self.display_qr_codes(title, title=title)
 
-        from .utils import Utils
+        from krux.pages.utils import Utils
 
         utils = Utils(self.ctx)
         utils.print_standard_qr(title, title=title, check_printer=False)
@@ -114,6 +114,8 @@ class DeviceTests(Page):
             self.multi_layer_decrypt,
             self.hw_acc_hashing,
             self.deflate_compression,
+            self.ecdsa_signatures,
+            self.schnorr_signatures,
             self.touch_gestures,
             # # all below are prototyping/pseudo-tests
             # self.test_success,
@@ -209,8 +211,8 @@ class DeviceTests(Page):
 
     def test_touch(self):
         """Check touch detection across the entire screen"""
-        from ..buttons import PRESSED
-        from ..themes import theme
+        from krux.buttons import PRESSED
+        from krux.themes import theme
 
         self.ctx.display.clear()
         self.ctx.display.draw_centered_text(t("Touchscreen"))
@@ -413,7 +415,7 @@ class DeviceTests(Page):
 
     def deflate_compression(self, interactive=False):
         """test deflate compression between MaixPy and python3:zlib"""
-        from ..bbqr import deflate_compress, deflate_decompress
+        from krux.bbqr import deflate_compress, deflate_decompress
         from binascii import hexlify, b2a_base64
         from hashlib import sha256
 
@@ -447,6 +449,53 @@ class DeviceTests(Page):
                 raise AssertionError("failed to decompress control from {}".format(src))
             results.append("{} decompress: ok".format(src))
         return "\n\n".join(results)
+
+    def ecdsa_signatures(self, interactive=False):
+        """
+        signs w/ embit through the firmware's secp256k1 module, expecting the
+        RFC6979 signature every libsecp256k1 version gives; this case only
+        reaches low-R after one grinding round
+        """
+        from binascii import hexlify, unhexlify
+        from embit.ec import PrivateKey, Signature
+
+        key = PrivateKey(b"\x00" * 31 + b"\x03")
+        # a zero msg would leave the generator out of verify (u1 = 0)
+        msg = bytes(range(32))
+        expected = unhexlify(
+            "3044022019ba3ded6442f0b62ced98b529c1720cdb7c880932e6cbdfd1a0fa7e1c4a15f8"
+            "0220512e43af294ba02ef3134272c462a7b0f855bd98c7bce383d5ba8d3d5bd1059c"
+        )
+
+        sig = key.sign(msg).serialize()
+        if sig != expected:
+            raise AssertionError("calculated: {}".format(hexlify(sig).decode()))
+        # firmware upgrades verify ECDSA signatures
+        if not key.verify(Signature.parse(expected), msg):
+            raise AssertionError("expected signature failed to verify")
+        return "sign: ok\n\nverify: ok"
+
+    def schnorr_signatures(self, interactive=False):
+        """
+        signs w/ embit through the firmware's secp256k1 module, expecting
+        BIP-340 test vector 0 (all zero aux)
+        """
+        from binascii import hexlify, unhexlify
+        from embit.ec import PrivateKey, SchnorrSig
+
+        key = PrivateKey(b"\x00" * 31 + b"\x03")
+        msg = b"\x00" * 32
+        expected = unhexlify(
+            "e907831f80848d1069a5371b402410364bdf1c5f8307b0084c55f1ce2dca8215"
+            "25f66a4a85ea8b71e482a74f382d2ce5ebeee8fdb2172f477df4900d310536c0"
+        )
+
+        sig = key.schnorr_sign(msg).serialize()
+        if sig != expected:
+            raise AssertionError("calculated: {}".format(hexlify(sig).decode()))
+        if not key.schnorr_verify(SchnorrSig.parse(expected), msg):
+            raise AssertionError("expected signature failed to verify")
+        return "sign: ok\n\nverify: ok"
 
     def touch_gestures(self, interactive=False):
         """test touchscreen gestures interactively -- if available"""

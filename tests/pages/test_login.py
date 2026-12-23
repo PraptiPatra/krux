@@ -1,5 +1,17 @@
 import pytest
-from . import create_ctx, assert_not_flashed
+from tests.pages import create_ctx, assert_not_flashed
+
+# 32 byte KEF envelope (AES-GCM, 2,097,152 iterations), above the K210
+# hardware PBKDF2 limit, so deriving its key raises ValueError on device
+KEF_ENVELOPE_OVER_ITERATION_LIMIT = (
+    b"\x08a1b2c3d4\x14" + (2097152).to_bytes(3, "big") + bytes(range(0xC0, 0xD3))
+)
+
+# 16 byte KEF envelope (AES-GCM, 10,000 iterations) whose 10 byte payload is
+# too short for its mode
+KEF_ENVELOPE_SHORT_PAYLOAD = (
+    b"\x01k\x14" + (1).to_bytes(3, "big") + bytes(range(0xA0, 0xAA))
+)
 
 
 @pytest.fixture
@@ -575,6 +587,82 @@ def test_load_camera_fails_on_decrypt_kef_key_error(mocker, m5stickv):
     )
 
 
+@pytest.mark.parametrize(
+    "envelope,over_iteration_limit",
+    [
+        (KEF_ENVELOPE_OVER_ITERATION_LIMIT, True),
+        (KEF_ENVELOPE_SHORT_PAYLOAD, False),
+    ],
+    ids=["over_iteration_limit", "short_payload"],
+)
+def test_load_camera_kef_error_after_key_says_failed_to_decrypt(
+    mocker, m5stickv, envelope, over_iteration_limit
+):
+    import sys
+    from krux.pages.login import Login
+    from krux.input import BUTTON_ENTER
+    from krux.pages.qr_capture import QRCodeCapture
+    from krux.pages.encryption_ui import EncryptionKey
+    from krux.pages import MENU_CONTINUE
+
+    # both are a Compact SeedQR's length, the raw data Login would load
+    assert len(envelope) in (16, 32)
+    if over_iteration_limit:
+        mocker.patch.object(
+            sys.modules["uhashlib_hw"],
+            "pbkdf2_hmac_sha256",
+            side_effect=ValueError("iterations too large"),
+        )
+    mocker.patch.object(
+        QRCodeCapture, "qr_capture_loop", new=lambda self: (envelope, 0)
+    )
+    mocker.patch.object(EncryptionKey, "encryption_key", return_value="abc")
+
+    ctx = create_ctx(mocker, [BUTTON_ENTER] * 12)  # yes to every prompt
+    login = Login(ctx)
+    assert login.load_key_from_qr_code() == MENU_CONTINUE
+    ctx.display.flash_text.assert_called_with(
+        "Failed to decrypt", 248, 2000, highlight_prefix=""
+    )
+    assert ctx.wallet is None
+
+
+def test_load_camera_wrong_encrypted_key_says_failed_to_decrypt(mocker, m5stickv):
+    from krux import kef
+    from krux.pages import Menu
+    from krux.pages.login import Login
+    from krux.input import BUTTON_ENTER
+    from krux.pages.qr_capture import QRCodeCapture
+    from krux.pages import MENU_CONTINUE
+
+    # 12 words encrypted with "k3y" in AES-ECB mode, the length of a 24 word
+    # Compact SeedQR, the raw data Login would load
+    envelope = kef.wrap(
+        b"a1b2c3d4",
+        5,
+        10000,
+        kef.Cipher(b"k3y", b"a1b2c3d4", 10000).encrypt(bytes(range(16)), 5),
+    )
+    assert len(envelope) == 32
+    encrypted_key = kef.wrap(
+        b"key", 0, 10000, kef.Cipher(b"right", b"key", 10000).encrypt(b"k3y", 0)
+    )
+    mocker.patch.object(
+        QRCodeCapture, "qr_capture_loop", new=lambda self: (envelope, 0)
+    )
+    mocker.patch.object(
+        Menu, "run_loop", side_effect=[(1, encrypted_key), (0, "wrong")]
+    )
+
+    ctx = create_ctx(mocker, [BUTTON_ENTER] * 12)  # yes to every prompt
+    login = Login(ctx)
+    assert login.load_key_from_qr_code() == MENU_CONTINUE
+    ctx.display.flash_text.assert_called_with(
+        "Failed to decrypt", 248, 2000, highlight_prefix=""
+    )
+    assert ctx.wallet is None
+
+
 ############### load words from text tests
 
 
@@ -786,6 +874,62 @@ def test_create_key_from_text(m5stickv, mocker):
 
         assert ctx.input.wait_for_button.call_count == len(case[0])
         assert ctx.wallet.key.mnemonic == case[1]
+
+
+def test_create_key_from_text_final_word_must_be_a_candidate(amigo, mocker):
+    """ "win" is a BIP39 word typed on the way to the valid final words
+    "window" and "winter": Go on it must not take it as the final word"""
+    from krux.pages.login import Login
+    from krux.pages.keypads import Keypad
+    from krux.input import BUTTON_ENTER, BUTTON_TOUCH
+    from krux.key import Key
+    from embit.wordlists.bip39 import WORDLIST
+
+    letters = "abcdefghijklmnopqrstuvwxyz"
+    first11 = ["ability"] * 10 + ["abandon"]
+    candidates = Key.get_final_word_candidates(first11)
+    assert "win" in WORDLIST and "win" not in candidates
+    assert [w for w in candidates if w.startswith("win")] == ["window", "winter"]
+
+    def unique_prefix(word):
+        """what to type before the keypad autocompletes the word"""
+        for n in range(1, len(word) + 1):
+            if len([w for w in WORDLIST if w.startswith(word[:n])]) == 1:
+                return word[:n]
+        return word
+
+    go_index = Keypad(create_ctx(mocker, []), [letters]).go_index
+    btn_seq, touch_seq = [BUTTON_ENTER], []  # Proceed
+    for word in first11:
+        for letter in unique_prefix(word):
+            btn_seq.append(BUTTON_TOUCH)
+            touch_seq.append(letters.index(letter))
+        btn_seq.append(BUTTON_ENTER)  # confirm word
+    btn_seq.append(BUTTON_ENTER)  # skip "Leave blank..." message
+    for letter in "win":
+        btn_seq.append(BUTTON_TOUCH)
+        touch_seq.append(letters.index(letter))
+    btn_seq.append(BUTTON_TOUCH)  # Go on "win": refused, the keypad reopens
+    touch_seq.append(go_index)
+    for letter in "wind":  # autocompletes to "window"
+        btn_seq.append(BUTTON_TOUCH)
+        touch_seq.append(letters.index(letter))
+    btn_seq.append(BUTTON_ENTER)  # confirm "12. window"
+
+    ctx = create_ctx(mocker, btn_seq, touch_seq=touch_seq)
+    login = Login(ctx)
+    mocker.patch.object(login, "choose_len_mnemonic", return_value=12)
+    mocker.patch.object(login, "_load_key_from_words", return_value="loaded")
+
+    assert login.load_key_from_text(new=True) == "loaded"
+
+    assert ctx.input.wait_for_button.call_count == len(btn_seq)
+    login._load_key_from_words.assert_called_once_with(
+        first11 + ["window"], letters, True
+    )
+    # "win" was never put to the user as the 12th word
+    prompts = [str(call.args[0]) for call in ctx.display.method_calls if call.args]
+    assert not [text for text in prompts if "win\n" in text]
 
 
 ############## load words from digits tests
@@ -1398,7 +1542,8 @@ def test_load_12w_from_1248(m5stickv, mocker, mocker_printer):
     from krux.input import BUTTON_ENTER, BUTTON_PAGE, BUTTON_PAGE_PREV
 
     BTN_SEQUENCE = (
-        (
+        [BUTTON_ENTER]  # Select "Standard" from Standard/Vertical submenu
+        + (
             [BUTTON_ENTER]  # 1 press select first column num 1
             + [BUTTON_PAGE_PREV]  # 1 press to change to "Go"
             + [BUTTON_ENTER]  # 1 press to select Go

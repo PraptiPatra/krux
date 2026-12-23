@@ -1,6 +1,6 @@
 import pytest
 from unittest.mock import patch
-from . import create_ctx, assert_not_flashed
+from tests.pages import create_ctx, assert_not_flashed
 
 TEST_KEY = "test key"
 CBC_WORDS = "dog guitar hotel random owner gadget salute riot patrol work advice panic erode leader pass cross section laundry elder asset soul scale immune scatter"
@@ -849,6 +849,51 @@ def test_load_encrypted_mnemonic_shares_failed_attempts_backoff(m5stickv, mocker
     assert KEFEnvelope._failed_attempts == 0
 
 
+def test_load_encrypted_mnemonic_wrong_encrypted_key(m5stickv, mocker):
+    # A key given as a KEF envelope that fails to decrypt says "Failed to
+    # decrypt" and stops, instead of "Key was not provided"
+    from krux.input import BUTTON_ENTER, BUTTON_PAGE
+    from krux.pages import MENU_CONTINUE
+    from krux.pages.encryption_ui import LoadEncryptedMnemonic
+
+    BTN_SEQUENCE = (
+        BUTTON_PAGE,  # to ecbID
+        BUTTON_ENTER,  # load ecbID
+        BUTTON_PAGE,  # to Back
+        BUTTON_ENTER,  # leave
+    )
+    mocker.patch(
+        "krux.pages.encryption_ui.EncryptionKey.encryption_key",
+        side_effect=KeyError("Failed to decrypt"),
+    )
+    decrypt = mocker.patch("krux.encryption.MnemonicStorage.decrypt")
+    ctx = create_ctx(mocker, BTN_SEQUENCE)
+    page = LoadEncryptedMnemonic(ctx)
+    mocker.spy(page, "_load_encrypted_mnemonic")
+    mocker.spy(page, "flash_error")
+    with patch("krux.encryption.open", new=mocker.mock_open(read_data=SEEDS_JSON)):
+        assert page.load_from_storage() == MENU_CONTINUE
+    assert ctx.input.wait_for_button.call_count == len(BTN_SEQUENCE)
+    page._load_encrypted_mnemonic.assert_called_once_with("ecbID")
+    page.flash_error.assert_called_once_with("Failed to decrypt")
+    decrypt.assert_not_called()
+
+
+def test_unseal_ui_value_error_clears_key_and_counts_failure(m5stickv, mocker):
+    from krux.pages.encryption_ui import KEFEnvelope
+    from tests.pages.test_login import KEF_ENVELOPE_SHORT_PAYLOAD
+
+    KEFEnvelope._failed_attempts = 0
+    page = KEFEnvelope(create_ctx(mocker, []))
+    assert page.parse(KEF_ENVELOPE_SHORT_PAYLOAD)
+    page._KEFEnvelope__key = b"abc"
+    with pytest.raises(KeyError, match="Failed to decrypt"):
+        page.unseal_ui(prompt_decrypt=False)
+    assert page._KEFEnvelope__key is None
+    assert KEFEnvelope._failed_attempts == 1
+    KEFEnvelope._failed_attempts = 0
+
+
 def test_decrypt_kef_offers_decrypt_ui_appropriately(m5stickv, mocker):
     """
     Intention here is to verify that KEFEnvelope class is instantiated
@@ -1461,6 +1506,27 @@ def test_kefenvelope_input_iterations_ui(m5stickv, mocker):
         BUTTON_PAGE_PREV,  # back to Go
         BUTTON_ENTER,  # select Go
     ]
+    ctx = create_ctx(mocker, BTN_SEQUENCE)
+    page = KEFEnvelope(ctx)
+    assert page.input_iterations_ui() == None
+    assert ctx.input.wait_for_button.call_count == len(BTN_SEQUENCE)
+    assert page.iterations == default
+
+    print("If user empties the field, uses default and returns None")
+    BTN_SEQUENCE = (
+        [
+            BUTTON_PAGE_PREV,  # deny default
+            BUTTON_PAGE_PREV,  # back to Go
+            BUTTON_PAGE_PREV,  # back to ESC
+            BUTTON_PAGE_PREV,  # back to "<" delete
+        ]
+        + [BUTTON_ENTER] * len(str(default))  # remove every digit
+        + [
+            BUTTON_PAGE,  # forward to ESC
+            BUTTON_PAGE,  # forward to "Go"
+            BUTTON_ENTER,  # select Go
+        ]
+    )
     ctx = create_ctx(mocker, BTN_SEQUENCE)
     page = KEFEnvelope(ctx)
     assert page.input_iterations_ui() == None

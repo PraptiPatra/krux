@@ -28,6 +28,12 @@ After opening a wallet, you can use Krux to [back up the mnemonic](navigating-th
 Enter each BIP39 word one at a time. Krux disables impossible letters as you type and attempts to autocomplete each word.
 
 <div style="clear: both"></div>
+<img src="../../../img/maixpy_m5stickv/load-mnemonic-via-stackbit-vertical-filled-250.png" align="right" class="m5stickv">
+<img src="../../../img/maixpy_amigo/load-mnemonic-via-stackbit-vertical-filled-300.png" align="right" class="amigo">
+
+Vertical layout transposes the grid, with rows = weights (1,2,4,8) and columns = digits.
+
+<div style="clear: both"></div>
 
 ### From Storage
 
@@ -49,7 +55,7 @@ Specialist backup formats are grouped in one menu: `Tinyseed (scan)`, `Binary Gr
 
 #### Tinyseed (scan)
 
-[Tinyseed](https://tinyseed.io/) directly encodes a seed as binary on a compact backup plate. Krux can scan a completed Tinyseed with its camera. This feature is not available in the [Krux Mobile Android app](../../faq.md#what-is-krux-mobile-android-app).
+[Tinyseed](https://tinyseed.io/) directly encodes a seed as binary on a compact backup plate. Krux can scan a completed Tinyseed with its camera.
 
 Place the backup over a black background and fill punched areas with black to improve contrast. You can also scan a [thermally printed version](../features/printing/printing.md) or a completed template. See the [encoded examples](../features/tinyseed.md) and [transcription templates](../templates/index.md).
 

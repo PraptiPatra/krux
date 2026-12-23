@@ -22,13 +22,13 @@
 
 import qrcode
 from embit.wordlists.bip39 import WORDLIST
-from . import Page, Menu, MENU_CONTINUE, MENU_EXIT, ESC_KEY
-from ..themes import theme, WHITE, BLACK, DARKGREY
-from ..krux_settings import t
-from ..settings import THIN_SPACE
-from ..qr import get_size
-from ..display import DEFAULT_PADDING, FONT_HEIGHT, M5STICKV_WIDTH
-from ..input import (
+from krux.pages import Page, Menu, MENU_CONTINUE, MENU_EXIT, ESC_KEY
+from krux.themes import theme, WHITE, BLACK, DARKGREY
+from krux.krux_settings import t
+from krux.settings import THIN_SPACE
+from krux.qr import get_size
+from krux.display import DEFAULT_PADDING, FONT_HEIGHT, M5STICKV_WIDTH
+from krux.input import (
     BUTTON_ENTER,
     BUTTON_PAGE,
     BUTTON_PAGE_PREV,
@@ -38,7 +38,7 @@ from ..input import (
     SWIPE_LEFT,
     SWIPE_UP,
 )
-from ..kboard import kboard
+from krux.kboard import kboard
 
 STANDARD_MODE = 0
 LINE_MODE = 1
@@ -168,7 +168,7 @@ class SeedQRView(Page):
                 self.ctx.display.fill_rectangle(
                     grid_offset,
                     grid_offset + i * grid_pad + line_offset,
-                    self.qr_size * grid_pad + 1,
+                    self.qr_size * grid_pad + grid_size,
                     grid_size,
                     theme.highlight_color,
                 )
@@ -177,7 +177,7 @@ class SeedQRView(Page):
                     grid_offset + i * grid_pad,
                     grid_offset + line_offset,
                     grid_size,
-                    grid_pad + 1,
+                    grid_pad + grid_size,
                     theme.highlight_color,
                 )
             self.ctx.display.draw_hcentered_text(
@@ -194,79 +194,74 @@ class SeedQRView(Page):
             zoomed_grid_offset //= 2
             row = self.lr_index // self.columns
             column = self.lr_index % self.columns
+            max_rows = min(self.region_size, self.qr_size - (row * self.region_size))
+            max_columns = min(
+                self.region_size, self.qr_size - (column * self.region_size)
+            )
             self.highlight_qr_region(
                 self.code,
                 region=(
                     column * self.region_size,
                     (row) * self.region_size,
-                    self.region_size,
-                    self.region_size,
+                    max_columns,
+                    max_rows,
                 ),
                 zoom=True,
             )
-            for i in range(self.region_size + 1):
+            for i in range(max_rows + 1):
                 self.ctx.display.fill_rectangle(
                     zoomed_grid_offset,
                     zoomed_grid_offset + i * zoomed_grid_pad,
-                    self.region_size * zoomed_grid_pad + 1,
+                    max_columns * zoomed_grid_pad + grid_size,
                     grid_size,
                     theme.highlight_color,
                 )
-            for i in range(self.region_size + 1):
+            for i in range(max_columns + 1):
                 self.ctx.display.fill_rectangle(
                     zoomed_grid_offset + i * zoomed_grid_pad,
                     zoomed_grid_offset,
                     grid_size,
-                    self.region_size * zoomed_grid_pad + 1,
+                    max_rows * zoomed_grid_pad + grid_size,
                     theme.highlight_color,
                 )
             self._region_legend(row, column)
         elif mode == REGION_MODE:
             row = self.lr_index // self.columns
             column = self.lr_index % self.columns
+            max_rows = min(self.region_size, self.qr_size - (row * self.region_size))
+            max_columns = min(
+                self.region_size, self.qr_size - (column * self.region_size)
+            )
             self.ctx.display.draw_qr_code(self.code, light_color=theme.disabled_color)
             self.highlight_qr_region(
                 self.code,
                 region=(
                     column * self.region_size,
                     (row) * self.region_size,
-                    self.region_size,
-                    self.region_size,
+                    max_columns,
+                    max_rows,
                 ),
             )
             line_offset = grid_pad * row * self.region_size
             column_offset = grid_pad * column * self.region_size
-            draw_limit = grid_offset + self.qr_size * grid_pad
-            for i in range(self.region_size + 1):
-                x_position = grid_offset + column_offset
-                x_length = self.region_size * grid_pad + 1
-                transposed = x_position + x_length - draw_limit
-                if transposed > 0:
-                    x_length -= transposed
+            for i in range(max_rows + 1):
                 y_position = grid_offset + i * grid_pad + line_offset
-                if y_position > draw_limit:
-                    break
+                x_position = grid_offset + column_offset
                 self.ctx.display.fill_rectangle(
                     x_position,
                     y_position,
-                    x_length,
+                    max_columns * grid_pad + grid_size,
                     grid_size,
                     theme.highlight_color,
                 )
-            for i in range(self.region_size + 1):
+            for i in range(max_columns + 1):
                 x_position = grid_offset + i * grid_pad + column_offset
-                if x_position > draw_limit:
-                    break
                 y_position = grid_offset + line_offset
-                y_length = self.region_size * grid_pad + 1
-                transposed = y_position + y_length - draw_limit
-                if transposed > 0:
-                    y_length -= transposed
                 self.ctx.display.fill_rectangle(
                     x_position,
                     y_position,
                     grid_size,
-                    y_length,
+                    max_rows * grid_pad + grid_size,
                     theme.highlight_color,
                 )
             self._region_legend(row, column)
@@ -276,7 +271,7 @@ class SeedQRView(Page):
                 self.ctx.display.fill_rectangle(
                     grid_offset,
                     grid_offset + i * grid_pad,
-                    self.qr_size * grid_pad + 1,
+                    self.qr_size * grid_pad + grid_size,
                     grid_size,
                     theme.highlight_color,
                 )
@@ -284,7 +279,7 @@ class SeedQRView(Page):
                     grid_offset + i * grid_pad,
                     grid_offset,
                     grid_size,
-                    self.qr_size * grid_pad + 1,
+                    self.qr_size * grid_pad + grid_size,
                     theme.highlight_color,
                 )
 
@@ -308,8 +303,8 @@ class SeedQRView(Page):
 
     def save_pbm_image(self, file_name):
         """Saves QR code image as compact B&W bitmap format file"""
-        from ..sd_card import PBM_IMAGE_EXTENSION
-        from .file_operations import SaveFile
+        from krux.sd_card import PBM_IMAGE_EXTENSION
+        from krux.pages.file_operations import SaveFile
 
         code, size = self.add_frame(self.code, self.qr_size)
         pbm_data = bytearray()
@@ -337,8 +332,8 @@ class SeedQRView(Page):
 
     def save_bmp_image(self, file_name, resolution):
         """Save QR code image as .bmp file"""
-        from ..sd_card import SDHandler, BMP_IMAGE_EXTENSION
-        from .file_operations import SaveFile
+        from krux.sd_card import SDHandler, BMP_IMAGE_EXTENSION
+        from krux.pages.file_operations import SaveFile
 
         try:
             with SDHandler():
@@ -384,8 +379,8 @@ class SeedQRView(Page):
 
     def save_svg_image(self, file_name):
         """Save QR code image as .svg file"""
-        from ..sd_card import SVG_IMAGE_EXTENSION
-        from .file_operations import SaveFile
+        from krux.sd_card import SVG_IMAGE_EXTENSION
+        from krux.pages.file_operations import SaveFile
 
         self.ctx.display.clear()
         self.ctx.display.draw_centered_text(t("Processing…"))
@@ -493,7 +488,7 @@ class SeedQRView(Page):
 
     def print_qr(self):
         "Printer handler"
-        from .utils import Utils
+        from krux.pages.utils import Utils
 
         utils = Utils(self.ctx)
         title = self.title.replace(THIN_SPACE, " ")  # Replaces thin spaces

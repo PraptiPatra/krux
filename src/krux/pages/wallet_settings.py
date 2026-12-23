@@ -22,9 +22,9 @@
 
 from embit.networks import NETWORKS
 from embit.bip32 import HARDENED_INDEX
-from ..display import FONT_HEIGHT, DEFAULT_PADDING, BOTTOM_PROMPT_LINE
-from ..krux_settings import t
-from . import (
+from krux.display import FONT_HEIGHT, DEFAULT_PADDING, BOTTOM_PROMPT_LINE
+from krux.krux_settings import t
+from krux.pages import (
     Page,
     Menu,
     MENU_CONTINUE,
@@ -35,10 +35,10 @@ from . import (
     NUM_SPECIAL_1,
     NUM_SPECIAL_2,
 )
-from ..key import (
+from krux.key import (
+    Key,
     SINGLESIG_SCRIPT_PURPOSE,
     MULTISIG_SCRIPT_PURPOSE,
-    MINISCRIPT_PURPOSE,
     TYPE_SINGLESIG,
     TYPE_MULTISIG,
     TYPE_MINISCRIPT,
@@ -47,17 +47,15 @@ from ..key import (
     NAME_MINISCRIPT,
 )
 
-from ..settings import (
+from krux.settings import (
     MAIN_TXT,
     TEST_TXT,
 )
 
-from ..key import P2PKH, P2SH, P2SH_P2WPKH, P2SH_P2WSH, P2WPKH, P2WSH, P2TR
+from krux.key import P2PKH, P2SH, P2SH_P2WPKH, P2SH_P2WSH, P2WPKH, P2WSH, P2TR
 
 PASSPHRASE_MAX_LEN = 200
 DERIVATION_KEYPAD = "1234567890/h"
-
-P2SH_DEFAULT_DERIVATION = "m/45h"
 
 
 class PassphraseEditor(Page):
@@ -106,8 +104,7 @@ class PassphraseEditor(Page):
                 ):
                     continue
 
-            from ..themes import theme
-            from ..key import Key
+            from krux.themes import theme
 
             self.ctx.display.clear()
             self.ctx.display.draw_hcentered_text(
@@ -138,8 +135,8 @@ class PassphraseEditor(Page):
         return data
 
     def _load_qr_passphrase(self):
-        from .qr_capture import QRCodeCapture
-        from .encryption_ui import decrypt_kef
+        from krux.pages.qr_capture import QRCodeCapture
+        from krux.pages.encryption_ui import decrypt_kef
 
         qr_capture = QRCodeCapture(self.ctx)
         data, _ = qr_capture.qr_capture_loop()
@@ -185,8 +182,8 @@ class WalletSettings(Page):
 
     def customize_wallet(self, key):
         """Customize wallet derivation properties"""
-        from ..themes import theme
-        from .utils import Utils
+        from krux.themes import theme
+        from krux.pages.utils import Utils
 
         utils = Utils(self.ctx)
         network = key.network
@@ -206,7 +203,6 @@ class WalletSettings(Page):
             )
 
             self.ctx.display.clear()
-            derivation_path = self.fit_to_line(derivation_path, crop_middle=False)
             info_len = self.ctx.display.draw_hcentered_text(wallet_info, info_box=True)
 
             # if the wallet is P2SH, we need to change
@@ -384,39 +380,8 @@ class WalletSettings(Page):
         # Sparrow uses m/45h as default derivation path. Therefore
         # to maintain compatibility with those wallets, use m/45h.
         if policy_type == TYPE_MULTISIG and script_type == P2SH:
-            return P2SH_DEFAULT_DERIVATION
-
-        derivation_path = "m/"
-
-        # Add the purpose type to the derivation path in accordance with
-        # the specified BIP (45, 48, or 84)
-        if policy_type == TYPE_SINGLESIG:
-            derivation_path += str(SINGLESIG_SCRIPT_PURPOSE[script_type])
-        elif policy_type == TYPE_MULTISIG:
-            derivation_path += str(MULTISIG_SCRIPT_PURPOSE[script_type])
-        elif policy_type == TYPE_MINISCRIPT:
-            # For now, miniscript is the same as multisig
-            derivation_path += str(MINISCRIPT_PURPOSE)
-
-        # The first derivation node is always hardened
-        derivation_path += "h/"
-
-        # If another we're using BIP48 or BIP84,
-        # we use the zeroth (for mainnet) or first (for testnet)
-        # derivation node as the coin type (hardened) as well
-        # the account index (hardened)
-        derivation_path += "0h" if network == NETWORKS[MAIN_TXT] else "1h"
-        derivation_path += "/" + str(account) + "h"
-
-        # As stated in the BIP48, the script type is
-        # 1h for P2SH_P2WSH and 2h for P2WSH
-        if policy_type is TYPE_MULTISIG and script_type == P2SH_P2WSH:
-            derivation_path += "/1h"
-        elif policy_type is TYPE_MULTISIG and script_type == P2WSH:
-            derivation_path += "/2h"
-        elif policy_type is TYPE_MINISCRIPT:
-            derivation_path += "/2h"
-        return derivation_path
+            account = None
+        return Key.get_default_derivation(policy_type, network, account, script_type)
 
     def _derivation_path(self, derivation):
         """Derivation path input"""

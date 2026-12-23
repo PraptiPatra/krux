@@ -1,10 +1,10 @@
 import pytest
-from .shared_mocks import MockFile, mock_open
+from tests.shared_mocks import MockFile, mock_open
 
 WSH_MULTISIG = "wsh(sortedmulti(2,[02e8bff2/48h/1h/0h/2h]tpubDESmyzX6RMHRHvzxgLVXymd193CSYYT6C9M9wa4XK649tbAy2WeEvkPwBgoC7i76MypQxpuruUazQjqibbCogTZuENJX6YiuZ5Fy8sf7GNi/<0;1>/*,[8cb36b38/48h/1h/0h/2h]tpubDESTVwqbbaSoN2mPq7tcWkPBpRBkaEADrUzUhRTVnNef6oVn6w2PHL4zoUjUAJSPLJQRBetkgX4sDRcoaCyFHxqHGyWyaiV8REKDkh7zQac/<0;1>/*,[73c5da0a/48h/1h/0h/2h]tpubDFH9dgzveyD8zTbPUFuLrGmCydNvxehyNdUXKJAQN8x4aZ4j6UZqGfnqFrD4NqyaTVGKbvEW54tsvPTK2UoSbCC1PJY8iCNiwTL3RWZEheQ/<0;1>/*))#jpxgnm0a"
-WSH_MINISCRIPT = "wsh(or_d(pk([73c5da0a/48h/1h/0h/2h]tpubDFH9dgzveyD8zTbPUFuLrGmCydNvxehyNdUXKJAQN8x4aZ4j6UZqGfnqFrD4NqyaTVGKbvEW54tsvPTK2UoSbCC1PJY8iCNiwTL3RWZEheQ/<0;1>/*),and_v(v:pkh([02e8bff2/48h/1h/0h/2h]tpubDESmyzX6RMHRHvzxgLVXymd193CSYYT6C9M9wa4XK649tbAy2WeEvkPwBgoC7i76MypQxpuruUazQjqibbCogTZuENJX6YiuZ5Fy8sf7GNi/<0;1>/*),older(65535))))#466dtswe"
-TR_MINISCRIPT = "tr([73c5da0a/48h/1h/0h/2h]tpubDFH9dgzveyD8zTbPUFuLrGmCydNvxehyNdUXKJAQN8x4aZ4j6UZqGfnqFrD4NqyaTVGKbvEW54tsvPTK2UoSbCC1PJY8iCNiwTL3RWZEheQ/<0;1>/*,and_v(v:pk([02e8bff2/48h/1h/0h/2h]tpubDESmyzX6RMHRHvzxgLVXymd193CSYYT6C9M9wa4XK649tbAy2WeEvkPwBgoC7i76MypQxpuruUazQjqibbCogTZuENJX6YiuZ5Fy8sf7GNi/<0;1>/*),older(6)))#rfuhsd9c"
-TR_EXP_MULTI_MINISCRIPT = "tr(tpubD6NzVbkrYhZ4YYQjuKXFp85eRGCk4oA94MXbbHJW6zNAibMfkwZh7JQNVHEhpcQYaRCUs3b5PhvKPKESGoAJptiLvF8Rm1jhoFsryyFuR1P/<0;1>/*,{and_v(v:multi_a(2,[73c5da0a/48h/1h/0h/2h]tpubDFH9dgzveyD8zTbPUFuLrGmCydNvxehyNdUXKJAQN8x4aZ4j6UZqGfnqFrD4NqyaTVGKbvEW54tsvPTK2UoSbCC1PJY8iCNiwTL3RWZEheQ/<2;3>/*,[02e8bff2/48h/1h/0h/2h]tpubDESmyzX6RMHRHvzxgLVXymd193CSYYT6C9M9wa4XK649tbAy2WeEvkPwBgoC7i76MypQxpuruUazQjqibbCogTZuENJX6YiuZ5Fy8sf7GNi/<2;3>/*,[8cb36b38/48h/1h/0h/2h]tpubDESTVwqbbaSoN2mPq7tcWkPBpRBkaEADrUzUhRTVnNef6oVn6w2PHL4zoUjUAJSPLJQRBetkgX4sDRcoaCyFHxqHGyWyaiV8REKDkh7zQac/<0;1>/*),older(6)),multi_a(2,[73c5da0a/48h/1h/0h/2h]tpubDFH9dgzveyD8zTbPUFuLrGmCydNvxehyNdUXKJAQN8x4aZ4j6UZqGfnqFrD4NqyaTVGKbvEW54tsvPTK2UoSbCC1PJY8iCNiwTL3RWZEheQ/<0;1>/*,[02e8bff2/48h/1h/0h/2h]tpubDESmyzX6RMHRHvzxgLVXymd193CSYYT6C9M9wa4XK649tbAy2WeEvkPwBgoC7i76MypQxpuruUazQjqibbCogTZuENJX6YiuZ5Fy8sf7GNi/<0;1>/*)})#6ga85u82"
+WSH_MINISCRIPT = "wsh(or_d(pk([73c5da0a/48h/1h/0h/2h]tpubDFH9dgzveyD8zTbPUFuLrGmCydNvxehyNdUXKJAQN8x4aZ4j6UZqGfnqFrD4NqyaTVGKbvEW54tsvPTK2UoSbCC1PJY8iCNiwTL3RWZEheQ/<0;1>/*),and_v(v:pkh([02e8bff2/48h/1h/0h/2h]tpubDESmyzX6RMHRHvzxgLVXymd193CSYYT6C9M9wa4XK649tbAy2WeEvkPwBgoC7i76MypQxpuruUazQjqibbCogTZuENJX6YiuZ5Fy8sf7GNi/<0;1>/*),older(65535))))#h5jlv8lw"
+TR_MINISCRIPT = "tr([73c5da0a/48h/1h/0h/2h]tpubDFH9dgzveyD8zTbPUFuLrGmCydNvxehyNdUXKJAQN8x4aZ4j6UZqGfnqFrD4NqyaTVGKbvEW54tsvPTK2UoSbCC1PJY8iCNiwTL3RWZEheQ/<0;1>/*,and_v(v:pk([02e8bff2/48h/1h/0h/2h]tpubDESmyzX6RMHRHvzxgLVXymd193CSYYT6C9M9wa4XK649tbAy2WeEvkPwBgoC7i76MypQxpuruUazQjqibbCogTZuENJX6YiuZ5Fy8sf7GNi/<0;1>/*),older(6)))#x5xpaecg"
+TR_EXP_MULTI_MINISCRIPT = "tr(tpubD6NzVbkrYhZ4YYQjuKXFp85eRGCk4oA94MXbbHJW6zNAibMfkwZh7JQNVHEhpcQYaRCUs3b5PhvKPKESGoAJptiLvF8Rm1jhoFsryyFuR1P/<0;1>/*,{and_v(v:multi_a(2,[73c5da0a/48h/1h/0h/2h]tpubDFH9dgzveyD8zTbPUFuLrGmCydNvxehyNdUXKJAQN8x4aZ4j6UZqGfnqFrD4NqyaTVGKbvEW54tsvPTK2UoSbCC1PJY8iCNiwTL3RWZEheQ/<2;3>/*,[02e8bff2/48h/1h/0h/2h]tpubDESmyzX6RMHRHvzxgLVXymd193CSYYT6C9M9wa4XK649tbAy2WeEvkPwBgoC7i76MypQxpuruUazQjqibbCogTZuENJX6YiuZ5Fy8sf7GNi/<2;3>/*,[8cb36b38/48h/1h/0h/2h]tpubDESTVwqbbaSoN2mPq7tcWkPBpRBkaEADrUzUhRTVnNef6oVn6w2PHL4zoUjUAJSPLJQRBetkgX4sDRcoaCyFHxqHGyWyaiV8REKDkh7zQac/<0;1>/*),older(6)),multi_a(2,[73c5da0a/48h/1h/0h/2h]tpubDFH9dgzveyD8zTbPUFuLrGmCydNvxehyNdUXKJAQN8x4aZ4j6UZqGfnqFrD4NqyaTVGKbvEW54tsvPTK2UoSbCC1PJY8iCNiwTL3RWZEheQ/<0;1>/*,[02e8bff2/48h/1h/0h/2h]tpubDESmyzX6RMHRHvzxgLVXymd193CSYYT6C9M9wa4XK649tbAy2WeEvkPwBgoC7i76MypQxpuruUazQjqibbCogTZuENJX6YiuZ5Fy8sf7GNi/<0;1>/*)})#kt0e0vfv"
 
 
 @pytest.fixture
@@ -73,13 +73,13 @@ def tdata(mocker):
     P2TR_PSBT_B64 = "cHNidP8BAKgCAAAAAfn+phUWoAfkdjJXSEFxjcDaXBr22RczfwaOVNq+Sb4/AAAAAAD9////AzoeAAAAAAAAIlEgdeZfiD3lhycx2Y6ob18IYvCSOdDpsA9J9ZIGnBhNAqLoAwAAAAAAACJRIJ0tm23mDNzdWQfBwJYxSRvdQ07uqoqvOzvxnWPVPkCZ6AMAAAAAAAAWABSuzR7cPv9lqiCdAhXnPXCQXcFobIO/KwBPAQQ1h88D4BfRu4AAAAABg1wLUSGDdsYUVUKKn0e/zOH2zoOX6tewA4fp2epWgwLPvXEAMR4OhYRMNzhygxQ5TrgwKmtQcNaS5BsUuoGAkBBzxdoKVgAAgAEAAIAAAACAAAEBK38nAAAAAAAAIlEgBqyC/Dbbtg1IeR2Bw8HrOX+pc+RWyMb7VMEEIR8EexoBAwQAAAAAIRZFxrHkNII86ea0SPvB5AUnIDg6DSEogry6dlNNd1KKrRkAc8XaClYAAIABAACAAAAAgAAAAAAJAAAAARcgRcax5DSCPOnmtEj7weQFJyA4Og0hKIK8unZTTXdSiq0AIQcg65BQBosBO949IE21msXbKhx4qKolBz+/LnrUnQUVxhkAc8XaClYAAIABAACAAAAAgAEAAAABAAAAAQUgIOuQUAaLATvePSBNtZrF2yoceKiqJQc/vy561J0FFcYAIQfcq45CM9kU8pgInl2NOydhigf1IT+Jmiu9unj9uQLFzxkAc8XaClYAAIABAACAAAAAgAAAAAAKAAAAAQUg3KuOQjPZFPKYCJ5djTsnYYoH9SE/iZorvbp4/bkCxc8AAA=="
     P2TR_PSBT_UR_PSBT = UR("crypto-psbt", Types.psbt_to_cbor(P2TR_PSBT))
 
-    SIGNED_P2TR_PSBT = b'psbt\xff\x01\x00\xa8\x02\x00\x00\x00\x01\xf9\xfe\xa6\x15\x16\xa0\x07\xe4v2WHAq\x8d\xc0\xda\\\x1a\xf6\xd9\x173\x7f\x06\x8eT\xda\xbeI\xbe?\x00\x00\x00\x00\x00\xfd\xff\xff\xff\x03:\x1e\x00\x00\x00\x00\x00\x00"Q u\xe6_\x88=\xe5\x87\'1\xd9\x8e\xa8o_\x08b\xf0\x929\xd0\xe9\xb0\x0fI\xf5\x92\x06\x9c\x18M\x02\xa2\xe8\x03\x00\x00\x00\x00\x00\x00"Q \x9d-\x9bm\xe6\x0c\xdc\xddY\x07\xc1\xc0\x961I\x1b\xddCN\xee\xaa\x8a\xaf;;\xf1\x9dc\xd5>@\x99\xe8\x03\x00\x00\x00\x00\x00\x00\x16\x00\x14\xae\xcd\x1e\xdc>\xffe\xaa \x9d\x02\x15\xe7=p\x90]\xc1hl\x83\xbf+\x00\x00\x01\x01+\x7f\'\x00\x00\x00\x00\x00\x00"Q \x06\xac\x82\xfc6\xdb\xb6\rHy\x1d\x81\xc3\xc1\xeb9\x7f\xa9s\xe4V\xc8\xc6\xfbT\xc1\x04!\x1f\x04{\x1a\x01\x08B\x01@(\xb0\x7f\x8d\x19\x9a\xa5\xa3\xae_ ti\x10G\x95\xc3)\x18\x1e\xca=Lq^\x9ah\xe7\xb58=\x87\x80\xd8\x1a\xbd\x0bb\x06@}\xd2\x0c?\xd9G\xac\xe9!%{\xe0E\x8bY\xca\xedH\xebh`\xbc\xbb\x13\x01\x13@(\xb0\x7f\x8d\x19\x9a\xa5\xa3\xae_ ti\x10G\x95\xc3)\x18\x1e\xca=Lq^\x9ah\xe7\xb58=\x87\x80\xd8\x1a\xbd\x0bb\x06@}\xd2\x0c?\xd9G\xac\xe9!%{\xe0E\x8bY\xca\xedH\xebh`\xbc\xbb\x13\x00\x00\x00\x00'
-    SIGNED_P2TR_PSBT_B43 = "$JBJ$DT-D-U/1AEWDTQ*PH4J+H:1+I467L27$UINP.QOHP:ZYLDCPD8/LI+DN/A.X7-PC4UCX-K$/OQO-G-H.CGX.+9:5JKUVI:PVG+C37HW*MVZDUS$J-CLTWQ6WQ.A0MGXBUZF:X:276$9AZTBLV82BDNXAV1XQ6..R3I+.LV4OLAXU0MO:KY3KB.:-2PFJOYQ/*95CD:5HPWA/HJ2OW1ZPNB*S39+EAP+60B73/9W9KU.A:DTLVNCOCV1/BBLE9O14Z5ACDF0N$PHZ-B:IEJHV17V91KA/WPGFPSZNSIB/-WNYY./+5VQV.DUAIILF88LFSGJ/E36.B6WJ1$I/FWPOI/L*3.8F2B1TNQS-24N8QJAF**+S13/RFDR9ZZ3/N4CP7S9Y9HKJ-$/B43SC*+BRP44+DUH+$79DJB1-9AY7N/SZPZSHJP6+KYW+4/GIWNVRW$DUE08UMY-7/FH3*ZPPAL2PWR$1+R996Y.E9H:PIB*SJQY.JOEQL/X+2Q5V91UL*/WNCH$$DY*GK.I9XN"
-    SIGNED_P2TR_PSBT_B58 = "9eehoGbwQ78EoHBL2mrxCSrMophCYTK9PxBW3WqL69ZFwj5F1ESdYXt9GdSKA3xxCgfDKhQt9PqBtSkNoKRFgnm6WyTASro6r5za7Nd2JtywPgYe1JdErssp47WvjrbkBBYV5jvWrzPTJhFrpyis8LLyKExp1XY4VwfSTrcFXfDEM7QoRDehks7s7w7CbLHg8zJEDqRjCdcZpzbVunb3FR7ypZHv41S8VKvhiGHFq1nW99F3dErPYbEs8Pc7gVwhJ6XuhmkpHArZp8pyFd3pQJhyBYQwqUR4QU41buYuFQ465SyMuCLyXhcevALrcjJRJVJsCpsEEZgqTk5z2oqsNPXNVHweNjeHBUdN9uJBgtQ6v5mVWRdsYUfmwFeQqyvDEaioqAnNNSpSe2ByNfcv8ftSfzocbNHLahUqTbjSvxThW84LpEwMUitaUQoguJweVscdRRitkx1kCmsaMC5JwrRH13zHVoFnJqPEUHZwqYTzAJCf"
-    SIGNED_P2TR_PSBT_B64 = "cHNidP8BAKgCAAAAAfn+phUWoAfkdjJXSEFxjcDaXBr22RczfwaOVNq+Sb4/AAAAAAD9////AzoeAAAAAAAAIlEgdeZfiD3lhycx2Y6ob18IYvCSOdDpsA9J9ZIGnBhNAqLoAwAAAAAAACJRIJ0tm23mDNzdWQfBwJYxSRvdQ07uqoqvOzvxnWPVPkCZ6AMAAAAAAAAWABSuzR7cPv9lqiCdAhXnPXCQXcFobIO/KwAAAQErfycAAAAAAAAiUSAGrIL8Ntu2DUh5HYHDwes5f6lz5FbIxvtUwQQhHwR7GgEIQgFAKLB/jRmapaOuXyB0aRBHlcMpGB7KPUxxXppo57U4PYeA2Bq9C2IGQH3SDD/ZR6zpISV74EWLWcrtSOtoYLy7EwETQCiwf40ZmqWjrl8gdGkQR5XDKRgeyj1McV6aaOe1OD2HgNgavQtiBkB90gw/2Ues6SEle+BFi1nK7UjraGC8uxMAAAAA"
+    SIGNED_P2TR_PSBT = b'psbt\xff\x01\x00\xa8\x02\x00\x00\x00\x01\xf9\xfe\xa6\x15\x16\xa0\x07\xe4v2WHAq\x8d\xc0\xda\\\x1a\xf6\xd9\x173\x7f\x06\x8eT\xda\xbeI\xbe?\x00\x00\x00\x00\x00\xfd\xff\xff\xff\x03:\x1e\x00\x00\x00\x00\x00\x00"Q u\xe6_\x88=\xe5\x87\'1\xd9\x8e\xa8o_\x08b\xf0\x929\xd0\xe9\xb0\x0fI\xf5\x92\x06\x9c\x18M\x02\xa2\xe8\x03\x00\x00\x00\x00\x00\x00"Q \x9d-\x9bm\xe6\x0c\xdc\xddY\x07\xc1\xc0\x961I\x1b\xddCN\xee\xaa\x8a\xaf;;\xf1\x9dc\xd5>@\x99\xe8\x03\x00\x00\x00\x00\x00\x00\x16\x00\x14\xae\xcd\x1e\xdc>\xffe\xaa \x9d\x02\x15\xe7=p\x90]\xc1hl\x83\xbf+\x00\x00\x01\x01+\x7f\'\x00\x00\x00\x00\x00\x00"Q \x06\xac\x82\xfc6\xdb\xb6\rHy\x1d\x81\xc3\xc1\xeb9\x7f\xa9s\xe4V\xc8\xc6\xfbT\xc1\x04!\x1f\x04{\x1a\x01\x08B\x01@\x0f\xfd\xed\xf72\xe8?j\x15\x96\x1f\xa5\xbbQ\x83\xdfQ\\5\x086G?\xa8H\xff]\xf2\x07`\x85\x16\xb6[\xa6~\x9d\xff\xc1>\xc9]\xb5f\x0f]8\x1c2\x1fD\x8fq\xedv*\xb6\x1a\xaa2\x15B\xe0\x08\x01\x13@\x0f\xfd\xed\xf72\xe8?j\x15\x96\x1f\xa5\xbbQ\x83\xdfQ\\5\x086G?\xa8H\xff]\xf2\x07`\x85\x16\xb6[\xa6~\x9d\xff\xc1>\xc9]\xb5f\x0f]8\x1c2\x1fD\x8fq\xedv*\xb6\x1a\xaa2\x15B\xe0\x08\x00\x00\x00\x00'
+    SIGNED_P2TR_PSBT_B43 = "$JBJ$DT-D-U/1AEWDTQ*PH4J+H:1+I467L27$UINP.QOHP:ZYLDCPD8/LI+DN/A.X7-PC4UCX-K$/OQO-G-H.CGX.+9:5JKUVI:PVG+C37HW*MVZDUS$J-CLTWQ6WQ.A0MGXBUZF:X:276$9AZTBLV82BDNXAV1XQ6..R3I+.LV4OLAXU0MO:KY3KB.:-2PFJOYQ/*95CD:5HPWA/HJ2OW1ZPNB*S39+EAP+60B73/9W9KU.A:DTLVNCOCV1/BBLE9O14Z5ACDF0N$PHZ-B:IEJHV17V91KA/WPGFPSZNSIB/-WNYY./+5VQV.DUAIILF88LFSGJ/E36.B6WEFT--2RH6S56AMFT1TTSUQXG7N967/D4D+SIUYJ1$56R$J2/0M1KEV6:/B3$/9W+QDG$M95.GBPS3H*Z-9J82NB1KI2Q9JWDN.HHSZ-:IL49FU*Y*5H.M:TAW12*W6J1H/B6Z/ID.U9SS+982VFJ8W2PGVA0GE4VEQ4FK.6TRH$U2FHDZ40CA84RD2A83XI00IDMC+3"
+    SIGNED_P2TR_PSBT_B58 = "9eehoGbwQ78EoHBL2mrxCSrMophCYTK9PxBW3WqL69ZFwj5F1ESdYXt9GdSKA3xxCgfDKhQt9PqBtSkNoKRFgnm6WyTASro6r5za7Nd2JtywPgYe1JdErssp47WvjrbkBBYV5jvWrzPTJhFrpyis8LLyKExp1XY4VwfSTrcFXfDEM7QoRDehks7s7w7CbLHg8zJEDqRjCdcZpzbVunb3FR7ypZHv41S8VKvhiGHFq1nW99F3dErPYbEs8Pc7gVwhJ6XuhmkpHArZp8pyFd3pQJhyBYQwqUR4QU41buYuFQ465SyMuCLyXhceVeJ6hccyw1VxuGhpc5Qo8sTgvtz1bjFDCb43xYLBBEAvFRhQ1VhzJj4JxyJ17RrEDAHgz9HH2644e4ububvBp6FFBDC8Db4QYdZ2q4XTkMvT5zDNSixiDD4o15wUtjXCSNVqcAq94uonkZoAHrE9V5y7W741uM5W1i8Dg5GfUL7BGisFuntXWqD1"
+    SIGNED_P2TR_PSBT_B64 = "cHNidP8BAKgCAAAAAfn+phUWoAfkdjJXSEFxjcDaXBr22RczfwaOVNq+Sb4/AAAAAAD9////AzoeAAAAAAAAIlEgdeZfiD3lhycx2Y6ob18IYvCSOdDpsA9J9ZIGnBhNAqLoAwAAAAAAACJRIJ0tm23mDNzdWQfBwJYxSRvdQ07uqoqvOzvxnWPVPkCZ6AMAAAAAAAAWABSuzR7cPv9lqiCdAhXnPXCQXcFobIO/KwAAAQErfycAAAAAAAAiUSAGrIL8Ntu2DUh5HYHDwes5f6lz5FbIxvtUwQQhHwR7GgEIQgFAD/3t9zLoP2oVlh+lu1GD31FcNQg2Rz+oSP9d8gdghRa2W6Z+nf/BPsldtWYPXTgcMh9Ej3Htdiq2GqoyFULgCAETQA/97fcy6D9qFZYfpbtRg99RXDUINkc/qEj/XfIHYIUWtlumfp3/wT7JXbVmD104HDIfRI9x7XYqthqqMhVC4AgAAAAA"
     SIGNED_P2TR_PSBT_UR_PSBT = UR("crypto-psbt", Types.psbt_to_cbor(SIGNED_P2TR_PSBT))
-    SIGNED_P2TR_PSBT_SD = b"psbt\xff\x01\x00\xa8\x02\x00\x00\x00\x01\xf9\xfe\xa6\x15\x16\xa0\x07\xe4v2WHAq\x8d\xc0\xda\\\x1a\xf6\xd9\x173\x7f\x06\x8eT\xda\xbeI\xbe?\x00\x00\x00\x00\x00\xfd\xff\xff\xff\x03:\x1e\x00\x00\x00\x00\x00\x00\"Q u\xe6_\x88=\xe5\x87'1\xd9\x8e\xa8o_\x08b\xf0\x929\xd0\xe9\xb0\x0fI\xf5\x92\x06\x9c\x18M\x02\xa2\xe8\x03\x00\x00\x00\x00\x00\x00\"Q \x9d-\x9bm\xe6\x0c\xdc\xddY\x07\xc1\xc0\x961I\x1b\xddCN\xee\xaa\x8a\xaf;;\xf1\x9dc\xd5>@\x99\xe8\x03\x00\x00\x00\x00\x00\x00\x16\x00\x14\xae\xcd\x1e\xdc>\xffe\xaa \x9d\x02\x15\xe7=p\x90]\xc1hl\x83\xbf+\x00O\x01\x045\x87\xcf\x03\xe0\x17\xd1\xbb\x80\x00\x00\x00\x01\x83\\\x0bQ!\x83v\xc6\x14UB\x8a\x9fG\xbf\xcc\xe1\xf6\xce\x83\x97\xea\xd7\xb0\x03\x87\xe9\xd9\xeaV\x83\x02\xcf\xbdq\x001\x1e\x0e\x85\x84L78r\x83\x149N\xb80*kPp\xd6\x92\xe4\x1b\x14\xba\x81\x80\x90\x10s\xc5\xda\nV\x00\x00\x80\x01\x00\x00\x80\x00\x00\x00\x80\x00\x01\x01+\x7f'\x00\x00\x00\x00\x00\x00\"Q \x06\xac\x82\xfc6\xdb\xb6\rHy\x1d\x81\xc3\xc1\xeb9\x7f\xa9s\xe4V\xc8\xc6\xfbT\xc1\x04!\x1f\x04{\x1a\x01\x03\x04\x00\x00\x00\x00\x01\x08B\x01@(\xb0\x7f\x8d\x19\x9a\xa5\xa3\xae_ ti\x10G\x95\xc3)\x18\x1e\xca=Lq^\x9ah\xe7\xb58=\x87\x80\xd8\x1a\xbd\x0bb\x06@}\xd2\x0c?\xd9G\xac\xe9!%{\xe0E\x8bY\xca\xedH\xebh`\xbc\xbb\x13\x01\x13@(\xb0\x7f\x8d\x19\x9a\xa5\xa3\xae_ ti\x10G\x95\xc3)\x18\x1e\xca=Lq^\x9ah\xe7\xb58=\x87\x80\xd8\x1a\xbd\x0bb\x06@}\xd2\x0c?\xd9G\xac\xe9!%{\xe0E\x8bY\xca\xedH\xebh`\xbc\xbb\x13!\x16E\xc6\xb1\xe44\x82<\xe9\xe6\xb4H\xfb\xc1\xe4\x05' 8:\r!(\x82\xbc\xbavSMwR\x8a\xad\x19\x00s\xc5\xda\nV\x00\x00\x80\x01\x00\x00\x80\x00\x00\x00\x80\x00\x00\x00\x00\t\x00\x00\x00\x01\x17 E\xc6\xb1\xe44\x82<\xe9\xe6\xb4H\xfb\xc1\xe4\x05' 8:\r!(\x82\xbc\xbavSMwR\x8a\xad\x00\x01\x05  \xeb\x90P\x06\x8b\x01;\xde= M\xb5\x9a\xc5\xdb*\x1cx\xa8\xaa%\x07?\xbf.z\xd4\x9d\x05\x15\xc6!\x07 \xeb\x90P\x06\x8b\x01;\xde= M\xb5\x9a\xc5\xdb*\x1cx\xa8\xaa%\x07?\xbf.z\xd4\x9d\x05\x15\xc6\x19\x00s\xc5\xda\nV\x00\x00\x80\x01\x00\x00\x80\x00\x00\x00\x80\x01\x00\x00\x00\x01\x00\x00\x00\x00\x01\x05 \xdc\xab\x8eB3\xd9\x14\xf2\x98\x08\x9e]\x8d;'a\x8a\x07\xf5!?\x89\x9a+\xbd\xbax\xfd\xb9\x02\xc5\xcf!\x07\xdc\xab\x8eB3\xd9\x14\xf2\x98\x08\x9e]\x8d;'a\x8a\x07\xf5!?\x89\x9a+\xbd\xbax\xfd\xb9\x02\xc5\xcf\x19\x00s\xc5\xda\nV\x00\x00\x80\x01\x00\x00\x80\x00\x00\x00\x80\x00\x00\x00\x00\n\x00\x00\x00\x00\x00"
-    SIGNED_P2TR_PSBT_B64_SD = "cHNidP8BAKgCAAAAAfn+phUWoAfkdjJXSEFxjcDaXBr22RczfwaOVNq+Sb4/AAAAAAD9////AzoeAAAAAAAAIlEgdeZfiD3lhycx2Y6ob18IYvCSOdDpsA9J9ZIGnBhNAqLoAwAAAAAAACJRIJ0tm23mDNzdWQfBwJYxSRvdQ07uqoqvOzvxnWPVPkCZ6AMAAAAAAAAWABSuzR7cPv9lqiCdAhXnPXCQXcFobIO/KwBPAQQ1h88D4BfRu4AAAAABg1wLUSGDdsYUVUKKn0e/zOH2zoOX6tewA4fp2epWgwLPvXEAMR4OhYRMNzhygxQ5TrgwKmtQcNaS5BsUuoGAkBBzxdoKVgAAgAEAAIAAAACAAAEBK38nAAAAAAAAIlEgBqyC/Dbbtg1IeR2Bw8HrOX+pc+RWyMb7VMEEIR8EexoBAwQAAAAAAQhCAUAosH+NGZqlo65fIHRpEEeVwykYHso9THFemmjntTg9h4DYGr0LYgZAfdIMP9lHrOkhJXvgRYtZyu1I62hgvLsTARNAKLB/jRmapaOuXyB0aRBHlcMpGB7KPUxxXppo57U4PYeA2Bq9C2IGQH3SDD/ZR6zpISV74EWLWcrtSOtoYLy7EyEWRcax5DSCPOnmtEj7weQFJyA4Og0hKIK8unZTTXdSiq0ZAHPF2gpWAACAAQAAgAAAAIAAAAAACQAAAAEXIEXGseQ0gjzp5rRI+8HkBScgODoNISiCvLp2U013UoqtAAEFICDrkFAGiwE73j0gTbWaxdsqHHioqiUHP78uetSdBRXGIQcg65BQBosBO949IE21msXbKhx4qKolBz+/LnrUnQUVxhkAc8XaClYAAIABAACAAAAAgAEAAAABAAAAAAEFINyrjkIz2RTymAieXY07J2GKB/UhP4maK726eP25AsXPIQfcq45CM9kU8pgInl2NOydhigf1IT+Jmiu9unj9uQLFzxkAc8XaClYAAIABAACAAAAAgAAAAAAKAAAAAAA="
+    SIGNED_P2TR_PSBT_SD = b"psbt\xff\x01\x00\xa8\x02\x00\x00\x00\x01\xf9\xfe\xa6\x15\x16\xa0\x07\xe4v2WHAq\x8d\xc0\xda\\\x1a\xf6\xd9\x173\x7f\x06\x8eT\xda\xbeI\xbe?\x00\x00\x00\x00\x00\xfd\xff\xff\xff\x03:\x1e\x00\x00\x00\x00\x00\x00\"Q u\xe6_\x88=\xe5\x87'1\xd9\x8e\xa8o_\x08b\xf0\x929\xd0\xe9\xb0\x0fI\xf5\x92\x06\x9c\x18M\x02\xa2\xe8\x03\x00\x00\x00\x00\x00\x00\"Q \x9d-\x9bm\xe6\x0c\xdc\xddY\x07\xc1\xc0\x961I\x1b\xddCN\xee\xaa\x8a\xaf;;\xf1\x9dc\xd5>@\x99\xe8\x03\x00\x00\x00\x00\x00\x00\x16\x00\x14\xae\xcd\x1e\xdc>\xffe\xaa \x9d\x02\x15\xe7=p\x90]\xc1hl\x83\xbf+\x00O\x01\x045\x87\xcf\x03\xe0\x17\xd1\xbb\x80\x00\x00\x00\x01\x83\\\x0bQ!\x83v\xc6\x14UB\x8a\x9fG\xbf\xcc\xe1\xf6\xce\x83\x97\xea\xd7\xb0\x03\x87\xe9\xd9\xeaV\x83\x02\xcf\xbdq\x001\x1e\x0e\x85\x84L78r\x83\x149N\xb80*kPp\xd6\x92\xe4\x1b\x14\xba\x81\x80\x90\x10s\xc5\xda\nV\x00\x00\x80\x01\x00\x00\x80\x00\x00\x00\x80\x00\x01\x01+\x7f'\x00\x00\x00\x00\x00\x00\"Q \x06\xac\x82\xfc6\xdb\xb6\rHy\x1d\x81\xc3\xc1\xeb9\x7f\xa9s\xe4V\xc8\xc6\xfbT\xc1\x04!\x1f\x04{\x1a\x01\x03\x04\x00\x00\x00\x00\x01\x08B\x01@\x0f\xfd\xed\xf72\xe8?j\x15\x96\x1f\xa5\xbbQ\x83\xdfQ\\5\x086G?\xa8H\xff]\xf2\x07`\x85\x16\xb6[\xa6~\x9d\xff\xc1>\xc9]\xb5f\x0f]8\x1c2\x1fD\x8fq\xedv*\xb6\x1a\xaa2\x15B\xe0\x08\x01\x13@\x0f\xfd\xed\xf72\xe8?j\x15\x96\x1f\xa5\xbbQ\x83\xdfQ\\5\x086G?\xa8H\xff]\xf2\x07`\x85\x16\xb6[\xa6~\x9d\xff\xc1>\xc9]\xb5f\x0f]8\x1c2\x1fD\x8fq\xedv*\xb6\x1a\xaa2\x15B\xe0\x08!\x16E\xc6\xb1\xe44\x82<\xe9\xe6\xb4H\xfb\xc1\xe4\x05' 8:\r!(\x82\xbc\xbavSMwR\x8a\xad\x19\x00s\xc5\xda\nV\x00\x00\x80\x01\x00\x00\x80\x00\x00\x00\x80\x00\x00\x00\x00\t\x00\x00\x00\x01\x17 E\xc6\xb1\xe44\x82<\xe9\xe6\xb4H\xfb\xc1\xe4\x05' 8:\r!(\x82\xbc\xbavSMwR\x8a\xad\x00\x01\x05  \xeb\x90P\x06\x8b\x01;\xde= M\xb5\x9a\xc5\xdb*\x1cx\xa8\xaa%\x07?\xbf.z\xd4\x9d\x05\x15\xc6!\x07 \xeb\x90P\x06\x8b\x01;\xde= M\xb5\x9a\xc5\xdb*\x1cx\xa8\xaa%\x07?\xbf.z\xd4\x9d\x05\x15\xc6\x19\x00s\xc5\xda\nV\x00\x00\x80\x01\x00\x00\x80\x00\x00\x00\x80\x01\x00\x00\x00\x01\x00\x00\x00\x00\x01\x05 \xdc\xab\x8eB3\xd9\x14\xf2\x98\x08\x9e]\x8d;'a\x8a\x07\xf5!?\x89\x9a+\xbd\xbax\xfd\xb9\x02\xc5\xcf!\x07\xdc\xab\x8eB3\xd9\x14\xf2\x98\x08\x9e]\x8d;'a\x8a\x07\xf5!?\x89\x9a+\xbd\xbax\xfd\xb9\x02\xc5\xcf\x19\x00s\xc5\xda\nV\x00\x00\x80\x01\x00\x00\x80\x00\x00\x00\x80\x00\x00\x00\x00\n\x00\x00\x00\x00\x00"
+    SIGNED_P2TR_PSBT_B64_SD = "cHNidP8BAKgCAAAAAfn+phUWoAfkdjJXSEFxjcDaXBr22RczfwaOVNq+Sb4/AAAAAAD9////AzoeAAAAAAAAIlEgdeZfiD3lhycx2Y6ob18IYvCSOdDpsA9J9ZIGnBhNAqLoAwAAAAAAACJRIJ0tm23mDNzdWQfBwJYxSRvdQ07uqoqvOzvxnWPVPkCZ6AMAAAAAAAAWABSuzR7cPv9lqiCdAhXnPXCQXcFobIO/KwBPAQQ1h88D4BfRu4AAAAABg1wLUSGDdsYUVUKKn0e/zOH2zoOX6tewA4fp2epWgwLPvXEAMR4OhYRMNzhygxQ5TrgwKmtQcNaS5BsUuoGAkBBzxdoKVgAAgAEAAIAAAACAAAEBK38nAAAAAAAAIlEgBqyC/Dbbtg1IeR2Bw8HrOX+pc+RWyMb7VMEEIR8EexoBAwQAAAAAAQhCAUAP/e33Mug/ahWWH6W7UYPfUVw1CDZHP6hI/13yB2CFFrZbpn6d/8E+yV21Zg9dOBwyH0SPce12KrYaqjIVQuAIARNAD/3t9zLoP2oVlh+lu1GD31FcNQg2Rz+oSP9d8gdghRa2W6Z+nf/BPsldtWYPXTgcMh9Ej3Htdiq2GqoyFULgCCEWRcax5DSCPOnmtEj7weQFJyA4Og0hKIK8unZTTXdSiq0ZAHPF2gpWAACAAQAAgAAAAIAAAAAACQAAAAEXIEXGseQ0gjzp5rRI+8HkBScgODoNISiCvLp2U013UoqtAAEFICDrkFAGiwE73j0gTbWaxdsqHHioqiUHP78uetSdBRXGIQcg65BQBosBO949IE21msXbKhx4qKolBz+/LnrUnQUVxhkAc8XaClYAAIABAACAAAAAgAEAAAABAAAAAAEFINyrjkIz2RTymAieXY07J2GKB/UhP4maK726eP25AsXPIQfcq45CM9kU8pgInl2NOydhigf1IT+Jmiu9unj9uQLFzxkAc8XaClYAAIABAACAAAAAgAAAAAAKAAAAAAA="
 
     # Legacy Multisig
     # sh(sortedmulti(2,[02e8bff2/45h/1]tpubDESmyzX6RMHRHvzxgLVXymd193CSYYT6C9M9wa4XK649tbAy2WeEvkPwBgoC7i76MypQxpuruUazQjqibbCogTZuENJX6YiuZ5Fy8sf7GNi/<0;1>/*,[8cb36b38/45h/2]tpubDESTVwqbbaSoN2mPq7tcWkPBpRBkaEADrUzUhRTVnNef6oVn6w2PHL4zoUjUAJSPLJQRBetkgX4sDRcoaCyFHxqHGyWyaiV8REKDkh7zQac/<0;1>/*,[73c5da0a/45h/0]tpubDFH9dgzveyD8zTbPUFuLrGmCydNvxehyNdUXKJAQN8x4aZ4j6UZqGfnqFrD4NqyaTVGKbvEW54tsvPTK2UoSbCC1PJY8iCNiwTL3RWZEheQ/<0;1>/*))#kgvyt2v7
@@ -152,10 +152,10 @@ def tdata(mocker):
     MINIS_P2WSH_PSBT_B64 = "cHNidP8BAKgCAAAAAZZZFyTIyHAAHpgx4RTJClY3DBD/wvYtvHlQBWiIcZydAAAAAAD9////AyChBwAAAAAAFgAUVpExmvtni79DrSaMRaiKiM2NT2tAQg8AAAAAACIAIJ/v3lcOin2rUPE1jh1mzXq69rL7BIX/ddrN29OP3A3zq40HAAAAAAAiACDfZk57e1AVXMBz66RuW/0oR+hUhBOkRWLyvAnNpy8cagAAAAAAAQCiAgAAAAABAU8jn+rTqB80fFdKbj1CdOpWL99Sy8fOXvs6iNQCMGMmAQAAAAD9////AQZ5HgAAAAAAIgAgGtm2ZA4YoTas6xCsjIQq247clo23ri8+wy0TRq/dMwcBQD/YWe8kwsYxkM6iEcf+7RaaFH3JU+nFKXO/gFUX23DngDPpbNA4sqoTRJ3/5io1PLJZdUZ+T699wfAsNhxhPOQAAAAAAQErBnkeAAAAAAAiACAa2bZkDhihNqzrEKyMhCrbjtyWjbeuLz7DLRNGr90zBwEFRCEDaJVy4osP7anWmBwCN9nl3tv+wW3nFD9oCgLtXRWfdYesc2R2qRRQZtW0nWWtzkLdyI8F8UQ/7KmQioitA///ALJoIgYDLMRSZBc2IWvKWJwMwQE43VdzU3UzmLMSnBUa9H/5NpIcAui/8jAAAIABAACAAAAAgAIAAIAAAAAAAQAAACIGA2iVcuKLD+2p1pgcAjfZ5d7b/sFt5xQ/aAoC7V0Vn3WHHHPF2gowAACAAQAAgAAAAIACAACAAAAAAAEAAAAAACICAnEftmGVk/vJgt8Yn9ZQ0htivPcj0929eTfkCa5qm+oEHALov/IwAACAAQAAgAAAAIACAACAAAAAAAMAAAAiAgKxoTXVKpUeAQDixkzK2NmSWE0DUbnae31O4vHK0SaoBBxzxdoKMAAAgAEAAIAAAACAAgAAgAAAAAADAAAAACICAnxuOjHDK8ueogVkcyIpbFujaTY/E2747lrLIcj51R5QHALov/IwAACAAQAAgAAAAIACAACAAQAAAAEAAAAiAgL2bDCgfbz9YefFtvrPTmwn+Ue6+suz/A6igeAWfm6UjRxzxdoKMAAAgAEAAIAAAACAAgAAgAEAAAABAAAAAA=="
     MINIS_P2WSH_PSBT_UR_PSBT = UR("crypto-psbt", Types.psbt_to_cbor(MINIS_P2WSH_PSBT))
 
-    SIGNED_MINIS_P2WSH_PSBT = b'psbt\xff\x01\x00\xa8\x02\x00\x00\x00\x01\x96Y\x17$\xc8\xc8p\x00\x1e\x981\xe1\x14\xc9\nV7\x0c\x10\xff\xc2\xf6-\xbcyP\x05h\x88q\x9c\x9d\x00\x00\x00\x00\x00\xfd\xff\xff\xff\x03 \xa1\x07\x00\x00\x00\x00\x00\x16\x00\x14V\x911\x9a\xfbg\x8b\xbfC\xad&\x8cE\xa8\x8a\x88\xcd\x8dOk@B\x0f\x00\x00\x00\x00\x00"\x00 \x9f\xef\xdeW\x0e\x8a}\xabP\xf15\x8e\x1df\xcdz\xba\xf6\xb2\xfb\x04\x85\xffu\xda\xcd\xdb\xd3\x8f\xdc\r\xf3\xab\x8d\x07\x00\x00\x00\x00\x00"\x00 \xdffN{{P\x15\\\xc0s\xeb\xa4n[\xfd(G\xe8T\x84\x13\xa4Eb\xf2\xbc\t\xcd\xa7/\x1cj\x00\x00\x00\x00\x00\x01\x00\xa2\x02\x00\x00\x00\x00\x01\x01O#\x9f\xea\xd3\xa8\x1f4|WJn=Bt\xeaV/\xdfR\xcb\xc7\xce^\xfb:\x88\xd4\x020c&\x01\x00\x00\x00\x00\xfd\xff\xff\xff\x01\x06y\x1e\x00\x00\x00\x00\x00"\x00 \x1a\xd9\xb6d\x0e\x18\xa16\xac\xeb\x10\xac\x8c\x84*\xdb\x8e\xdc\x96\x8d\xb7\xae/>\xc3-\x13F\xaf\xdd3\x07\x01@?\xd8Y\xef$\xc2\xc61\x90\xce\xa2\x11\xc7\xfe\xed\x16\x9a\x14}\xc9S\xe9\xc5)s\xbf\x80U\x17\xdbp\xe7\x803\xe9l\xd08\xb2\xaa\x13D\x9d\xff\xe6*5<\xb2YuF~O\xaf}\xc1\xf0,6\x1ca<\xe4\x00\x00\x00\x00\x01\x01+\x06y\x1e\x00\x00\x00\x00\x00"\x00 \x1a\xd9\xb6d\x0e\x18\xa16\xac\xeb\x10\xac\x8c\x84*\xdb\x8e\xdc\x96\x8d\xb7\xae/>\xc3-\x13F\xaf\xdd3\x07"\x02\x03h\x95r\xe2\x8b\x0f\xed\xa9\xd6\x98\x1c\x027\xd9\xe5\xde\xdb\xfe\xc1m\xe7\x14?h\n\x02\xed]\x15\x9fu\x87G0D\x02 +\xe4\x00\xa1\xcb\xf1\x87\x8b\xef\x07\x86\x89\x1aV\x99\x0b%3W\xfb\xe0v\xc2S\\\xaf\xc4T\x8ej\xe6p\x02 \x1d/\\\x9eS\x0e<\xff\xd0\x81UL\xd1\x15|\x1c}y\x8e?\xdc\xaa\xbc=6\xc1\xcc\x06ll\xca\xc9\x01\x01\x05D!\x03h\x95r\xe2\x8b\x0f\xed\xa9\xd6\x98\x1c\x027\xd9\xe5\xde\xdb\xfe\xc1m\xe7\x14?h\n\x02\xed]\x15\x9fu\x87\xacsdv\xa9\x14Pf\xd5\xb4\x9de\xad\xceB\xdd\xc8\x8f\x05\xf1D?\xec\xa9\x90\x8a\x88\xad\x03\xff\xff\x00\xb2h\x00\x00\x00\x00'
-    SIGNED_MINIS_P2WSH_PSBT_B43 = "1TFBDGI0U9N.JNF9JXZO5QI.R..ULE3SYFCOR2+C/2/N6GRF$UFW0$ONNTH.6JYIB/NLQX6H4IPU+P+BHLUB-40/ZB8IK$01$$CS3:5K6MD5R-1U7Z4Y$4QON+B9T:L3$V1OWNAAAK9PHL6:J:1FEHNJ1OV74-I*KNUCQ6G*JGP0/JC:N3Q-X-2-3+OF-:B$--I1TX8X7N+8606XP01.OV1CGGZ2R6R9+Z-KX9ZQXH-LXX75-P43.X6TO44.ARWD85RI1WHNLD903+IAV2FV6T5//T1EM9HNP*1EYDKUZN3*$U8L944W3K*Y2N0N7:AW-M:X0:PZURT:+4:ZBVOZ3$1BKQGHG1DDP8T8YO:NI7.NBVUVPN2-0-4:STS*GJM28W+B-J/T+IJTK4U.OV+MFEYLOC012A22J+L/37BE+E7PZ-2.7F:-UY/E$ZN1ZC2+P7V5FS4CIPRTDAGGCB-XBGZ7.3T7929P8$VPZQSAPU4V8/8BAR:PP/IE+DP.YWW1HJW/3JPDXE.Z90.BN91FW1HQSUVQDHL46*UXBX2BL9T23HT7F.TBS3:86MGX/I8M:YD*:+JMS$WKPWB65.T36WJP1.7A7H*K03GCUW0KGLU-H*5C6Z/0P*LQY2CL$-.P7XC1XG0HQPJM.FKGOC6S3+3KLZX:XW79I.-*4G.S6A05R:YE*6AU*UHA89R$RV.XJX5OQH:9UGKJ0X-JQ2EUTP2TBB/2B6933J.CNJW6M711I2GG-S9*8NTM*ONCBIBQ3BR87.HP17HKP*1P6$8*WRDVWUXRYRMDD9B-OG0+CZ7L3SKK0W64SUVH1-TRP8N$:.F1+6BQ0"
-    SIGNED_MINIS_P2WSH_PSBT_B58 = "3UCmDenEJ8kw38Fft6J4JkeeDFYGE139af8mZigLkDsjrthMUBvRfHGs8vFUB8R4LP71PWpogqs6qnCbALrfbFCntEtFGPUNLR4WPrZAe1NCDVwGKHiJfBhxZidHBW2AzLStnJ5utyBZaWG1EjbiPbnhjVNymwy83FQjHjJNr6cqYf71efwP1QXqM33cT5SiFiFw2ANxSKyJxbvWkvVexKqc46fBBkbBnhnPzh5ycnjjNL8v6vx2yzigCPNpRs1xXrPWvdCKf6dFQbuDneqS4uFuUvR1eWv7DfWDVoMZaxvvttKAoUhEELibnSJFkuQoh4637PRbRaAL4EeyRnYP4mqiKEXvTbT4Dp2mYBvW28eZ1irrXkWsLhNyRyuE54NahJpd9vVfpBpa7U5EDRReN83xSaiboWNJ8dxc6UdGAkKqYmDu5RmPAxKYfmTWmA2s1o1WWpNchgaqkYPygMR1VyV8jrbNc8jnhfzGiH9Jo2Wjc8snnUPHY7mGXMmcgvtZtVQqBgMpqfgo1p5JP94LdiTrvu6fPxA9a8GpRw2hXBjeZd1BszHXcPeVWWx8LLkCAn5BiVmRG4RFh8pSfz4yQd5VDWGvrSepRnToPDQNPAYLbQCMKMgUPf3m2uRQtRRqf5t7wcwnSAdCzYVqKScZV3SRWZM2aNZD8fDnj4XKd6TJmmBTuxe51h3odc7fJWqZju2MuJQqAV4grSwE24xk478pyfXSN7Jg9f54MucGTeGFuVFYyiTkozkLjfaXY9mB6SpCBP5wo1R"
-    SIGNED_MINIS_P2WSH_PSBT_B64 = "cHNidP8BAKgCAAAAAZZZFyTIyHAAHpgx4RTJClY3DBD/wvYtvHlQBWiIcZydAAAAAAD9////AyChBwAAAAAAFgAUVpExmvtni79DrSaMRaiKiM2NT2tAQg8AAAAAACIAIJ/v3lcOin2rUPE1jh1mzXq69rL7BIX/ddrN29OP3A3zq40HAAAAAAAiACDfZk57e1AVXMBz66RuW/0oR+hUhBOkRWLyvAnNpy8cagAAAAAAAQCiAgAAAAABAU8jn+rTqB80fFdKbj1CdOpWL99Sy8fOXvs6iNQCMGMmAQAAAAD9////AQZ5HgAAAAAAIgAgGtm2ZA4YoTas6xCsjIQq247clo23ri8+wy0TRq/dMwcBQD/YWe8kwsYxkM6iEcf+7RaaFH3JU+nFKXO/gFUX23DngDPpbNA4sqoTRJ3/5io1PLJZdUZ+T699wfAsNhxhPOQAAAAAAQErBnkeAAAAAAAiACAa2bZkDhihNqzrEKyMhCrbjtyWjbeuLz7DLRNGr90zByICA2iVcuKLD+2p1pgcAjfZ5d7b/sFt5xQ/aAoC7V0Vn3WHRzBEAiAr5AChy/GHi+8HhokaVpkLJTNX++B2wlNcr8RUjmrmcAIgHS9cnlMOPP/QgVVM0RV8HH15jj/cqrw9NsHMBmxsyskBAQVEIQNolXLiiw/tqdaYHAI32eXe2/7BbecUP2gKAu1dFZ91h6xzZHapFFBm1bSdZa3OQt3IjwXxRD/sqZCKiK0D//8AsmgAAAAA"
+    SIGNED_MINIS_P2WSH_PSBT = b'psbt\xff\x01\x00\xa8\x02\x00\x00\x00\x01\x96Y\x17$\xc8\xc8p\x00\x1e\x981\xe1\x14\xc9\nV7\x0c\x10\xff\xc2\xf6-\xbcyP\x05h\x88q\x9c\x9d\x00\x00\x00\x00\x00\xfd\xff\xff\xff\x03 \xa1\x07\x00\x00\x00\x00\x00\x16\x00\x14V\x911\x9a\xfbg\x8b\xbfC\xad&\x8cE\xa8\x8a\x88\xcd\x8dOk@B\x0f\x00\x00\x00\x00\x00"\x00 \x9f\xef\xdeW\x0e\x8a}\xabP\xf15\x8e\x1df\xcdz\xba\xf6\xb2\xfb\x04\x85\xffu\xda\xcd\xdb\xd3\x8f\xdc\r\xf3\xab\x8d\x07\x00\x00\x00\x00\x00"\x00 \xdffN{{P\x15\\\xc0s\xeb\xa4n[\xfd(G\xe8T\x84\x13\xa4Eb\xf2\xbc\t\xcd\xa7/\x1cj\x00\x00\x00\x00\x00\x01\x01+\x06y\x1e\x00\x00\x00\x00\x00"\x00 \x1a\xd9\xb6d\x0e\x18\xa16\xac\xeb\x10\xac\x8c\x84*\xdb\x8e\xdc\x96\x8d\xb7\xae/>\xc3-\x13F\xaf\xdd3\x07"\x02\x03h\x95r\xe2\x8b\x0f\xed\xa9\xd6\x98\x1c\x027\xd9\xe5\xde\xdb\xfe\xc1m\xe7\x14?h\n\x02\xed]\x15\x9fu\x87G0D\x02 +\xe4\x00\xa1\xcb\xf1\x87\x8b\xef\x07\x86\x89\x1aV\x99\x0b%3W\xfb\xe0v\xc2S\\\xaf\xc4T\x8ej\xe6p\x02 \x1d/\\\x9eS\x0e<\xff\xd0\x81UL\xd1\x15|\x1c}y\x8e?\xdc\xaa\xbc=6\xc1\xcc\x06ll\xca\xc9\x01\x01\x05D!\x03h\x95r\xe2\x8b\x0f\xed\xa9\xd6\x98\x1c\x027\xd9\xe5\xde\xdb\xfe\xc1m\xe7\x14?h\n\x02\xed]\x15\x9fu\x87\xacsdv\xa9\x14Pf\xd5\xb4\x9de\xad\xceB\xdd\xc8\x8f\x05\xf1D?\xec\xa9\x90\x8a\x88\xad\x03\xff\xff\x00\xb2h\x00\x00\x00\x00'
+    SIGNED_MINIS_P2WSH_PSBT_B43 = "R3P$B6$NWMQ02LYCJXDP9+I-1P8FBX:BT0/NYX+VXIJGAZ9+1265.O.Y4KYKB:BG.:LQFAAW/*TXOG:QGC8EGW.GF+-6.1:VJGHZ36.3M2AH22AC5*.CE80C4XNL.61AIZ$XPOK0+68::6EOY3-0ZY1FWGBOIJKM*/30G44-KQKK3P/ECTDXXMU3E9B-Y+-TNWGF6S8X-K-S-/41OQNRKU0FY67E27WEK+IA15-KRQX0ZO8FDQ9ID$WBMD-S+2+84CMM.I0U9R$8$8X8IR68HGL09A29KPMEG5/*TYL8WM6EN*I9X*L+X0M*F$G2KX0RQ5GZX9W:H66YSV8PA117SAES446-SJB449E:L*5QN.9H5W817O7.3P.$VL/WCG*09JO1H4YP48X9691VZBH76P+Y1HGTOV$0FT8ZZFA9LC5TEAUHOMQN+3U:-6Y521Y-/SX+5VNCTF$.-SNUPMOEX+Z81J+4A*YT$9LTEW/Y4GNC2CHCYHI8B2Z-ESR009AZZQGA.SG:9X.XEO5YDKKWY66US:T23L+./B39:KW*HDAO$/MSHUEIU:UEP3SZBZ3-*F:GJ0KNITDI0XGB:ZEOT"
+    SIGNED_MINIS_P2WSH_PSBT_B58 = "dxJdhwffFEKPZWZfrt9sykgqAByxXdaCuJHUwgN7pMTSy3AwnHx7mn1L95CpGkc2VWpvraX2qp3pgUqqLt14fZNBdHbyEQYjyVGqoifuFNtHzFmtjhUtX9wopMxuASV2At2uwa5LffSYCCG7HwLDMb7G9iGu8EcdHqBFz4M5qW99EdbsNmiRHeiih7aTvmGy6hf3UfX3cciAWae2DQhfw4BTAeP6VmyEmyx8MyZwKSdCZEEfGXiiuEggacV4zxTBJGAHCaNdxDBxRAJWfsBDxW81DuF77eqRYBFFkB7tEz2Eui36wNc9JSokQUucA8oktuUtMTsyiVj8yAPigHdpLtLrXBUBZJMw6hDwPktnobMLcStbHm32JsKdy77SzrfA44zbJHYKJ7zNCYmGCSE1m3WBd7AWF6ZYrQDZwQaSqBpSqZE4wX3WijLaEHkwuSmCungi5s6aWmR2pNbyk7m8QTUcMXW5SzbCqZwjcQ3kkdCm9PwG87VAVWggN4w1g1YwFfa61JMF4uCTLydbUpC4LLisAuped7W4c8FboAPQj"
+    SIGNED_MINIS_P2WSH_PSBT_B64 = "cHNidP8BAKgCAAAAAZZZFyTIyHAAHpgx4RTJClY3DBD/wvYtvHlQBWiIcZydAAAAAAD9////AyChBwAAAAAAFgAUVpExmvtni79DrSaMRaiKiM2NT2tAQg8AAAAAACIAIJ/v3lcOin2rUPE1jh1mzXq69rL7BIX/ddrN29OP3A3zq40HAAAAAAAiACDfZk57e1AVXMBz66RuW/0oR+hUhBOkRWLyvAnNpy8cagAAAAAAAQErBnkeAAAAAAAiACAa2bZkDhihNqzrEKyMhCrbjtyWjbeuLz7DLRNGr90zByICA2iVcuKLD+2p1pgcAjfZ5d7b/sFt5xQ/aAoC7V0Vn3WHRzBEAiAr5AChy/GHi+8HhokaVpkLJTNX++B2wlNcr8RUjmrmcAIgHS9cnlMOPP/QgVVM0RV8HH15jj/cqrw9NsHMBmxsyskBAQVEIQNolXLiiw/tqdaYHAI32eXe2/7BbecUP2gKAu1dFZ91h6xzZHapFFBm1bSdZa3OQt3IjwXxRD/sqZCKiK0D//8AsmgAAAAA"
     SIGNED_MINIS_P2WSH_PSBT_UR_PSBT = UR(
         "crypto-psbt", Types.psbt_to_cbor(SIGNED_MINIS_P2WSH_PSBT)
     )
@@ -173,15 +173,15 @@ def tdata(mocker):
     MINIS_TR_PSBT_B64 = "cHNidP8BALQCAAAAAV1wmxLC1I2zhBvb/xz9D47r6Lj1KCL0xr1jqS3yTIX/AAAAAAD9////A0BCDwAAAAAAIgAgGtm2ZA4YoTas6xCsjIQq247clo23ri8+wy0TRq/dMwcgoQcAAAAAACJRIECbDgsZc6aw71iJhjnT+24fhkwwaQcBeQzAKLfYAyKH3YgHAAAAAAAiUSBb9VQQXYabMAChLSgfclyBxe/EyI9CbdVU55TeBJFyUgAAAAAAAQEr73MeAAAAAAAiUSCKMs95fYJ22tHaq0FOis38SPVg352JZymPeaMp80ThwyIVwLGhNdUqlR4BAOLGTMrY2ZJYTQNRudp7fU7i8crRJqgEJSBxH7ZhlZP7yYLfGJ/WUNIbYrz3I9PdvXk35AmuapvqBK1WssAhFnEftmGVk/vJgt8Yn9ZQ0htivPcj0929eTfkCa5qm+oEPQH3BXv7e9eze4jSTr+PgvfiuCLkXs7bSOlAeCPQqaBnWALov/IwAACAAQAAgAAAAIACAACAAAAAAAMAAAAhFrGhNdUqlR4BAOLGTMrY2ZJYTQNRudp7fU7i8crRJqgEHQBzxdoKMAAAgAEAAIAAAACAAgAAgAAAAAADAAAAARcgsaE11SqVHgEA4sZMytjZklhNA1G52nt9TuLxytEmqAQBGCD3BXv7e9eze4jSTr+PgvfiuCLkXs7bSOlAeCPQqaBnWAAAAQUgCltZwSHuuC9ETlRoJyrNYv9NHUH8NLxR5mwpUS+4ousBBicAwCQgNCGNnpQXkylYa9f6nYj1HGwVeZN1xflZXOoQv2wj1IOtVrIhBwpbWcEh7rgvRE5UaCcqzWL/TR1B/DS8UeZsKVEvuKLrHQBzxdoKMAAAgAEAAIAAAACAAgAAgAAAAAAFAAAAIQc0IY2elBeTKVhr1/qdiPUcbBV5k3XF+Vlc6hC/bCPUgz0B+HPJ7BJ6Q0eyE8RsiTNNmOTI053J2hH40RD+MpDWZP0C6L/yMAAAgAEAAIAAAACAAgAAgAAAAAAFAAAAAAEFIPZsMKB9vP1h58W2+s9ObCf5R7r6y7P8DqKB4BZ+bpSNAQYnAMAkIHxuOjHDK8ueogVkcyIpbFujaTY/E2747lrLIcj51R5QrVayIQd8bjoxwyvLnqIFZHMiKWxbo2k2PxNu+O5ayyHI+dUeUD0Bv3zqft7M8nIO0b3NAPbE7MAFN+VV/xm4ztwJx+a3OlQC6L/yMAAAgAEAAIAAAACAAgAAgAEAAAABAAAAIQf2bDCgfbz9YefFtvrPTmwn+Ue6+suz/A6igeAWfm6UjR0Ac8XaCjAAAIABAACAAAAAgAIAAIABAAAAAQAAAAA="
     MINIS_TR_PSBT_UR_PSBT = UR("crypto-psbt", Types.psbt_to_cbor(MINIS_TR_PSBT))
 
-    IN_KEY_SIGNED_MINIS_TR_PSBT = b'psbt\xff\x01\x00\xb4\x02\x00\x00\x00\x01]p\x9b\x12\xc2\xd4\x8d\xb3\x84\x1b\xdb\xff\x1c\xfd\x0f\x8e\xeb\xe8\xb8\xf5("\xf4\xc6\xbdc\xa9-\xf2L\x85\xff\x00\x00\x00\x00\x00\xfd\xff\xff\xff\x03@B\x0f\x00\x00\x00\x00\x00"\x00 \x1a\xd9\xb6d\x0e\x18\xa16\xac\xeb\x10\xac\x8c\x84*\xdb\x8e\xdc\x96\x8d\xb7\xae/>\xc3-\x13F\xaf\xdd3\x07 \xa1\x07\x00\x00\x00\x00\x00"Q @\x9b\x0e\x0b\x19s\xa6\xb0\xefX\x89\x869\xd3\xfbn\x1f\x86L0i\x07\x01y\x0c\xc0(\xb7\xd8\x03"\x87\xdd\x88\x07\x00\x00\x00\x00\x00"Q [\xf5T\x10]\x86\x9b0\x00\xa1-(\x1fr\\\x81\xc5\xef\xc4\xc8\x8fBm\xd5T\xe7\x94\xde\x04\x91rR\x00\x00\x00\x00\x00\x01\x01+\xefs\x1e\x00\x00\x00\x00\x00"Q \x8a2\xcfy}\x82v\xda\xd1\xda\xabAN\x8a\xcd\xfcH\xf5`\xdf\x9d\x89g)\x8fy\xa3)\xf3D\xe1\xc3\x01\x08B\x01@Q3\x98\xe4[\xd0}HM\x86\x00H\xb4\xa0\x16\xb19<i\xeb\xa1\xa8?\xc4i\x8c\xba~\x8djb\'\xb8MM\x80\x97\xa4\xf44\xf0\xb1\xbb\xd4\xf7\x17i\x07Pc:z\xbc\xfar\xad\x0er\xddb\xe4\xd0zJ\x01\x13@Q3\x98\xe4[\xd0}HM\x86\x00H\xb4\xa0\x16\xb19<i\xeb\xa1\xa8?\xc4i\x8c\xba~\x8djb\'\xb8MM\x80\x97\xa4\xf44\xf0\xb1\xbb\xd4\xf7\x17i\x07Pc:z\xbc\xfar\xad\x0er\xddb\xe4\xd0zJ\x00\x00\x00\x00'
-    IN_KEY_SIGNED_MINIS_TR_PSBT_B43 = "BIOW5$16$7C7.QKRAZJCSEHQTU-XW0ZQ$+PPO66J:2K.7.LT5/ZR$Y/Z-X88.Z-UT5WQXF/12K2C0Y07B6JRFZHLOV2FD66J4AZ8IW9YJTGQKYN2DB2VMXT5XNP5Y$-7KPZ95MAWEG9CB/Q06VRY9THI8$YUQ6GB32*SDD27UVULMH/O+0PP-0IWW+R-AC$BBF88W/3RM-5G/AB$U2OD$XZ57TRQ9OHKKK:S$/YCPY4+2*A$.N6$Y55UXT4SSU+1R03V4AU87$6PH5ND034-0EXA*SX9W*OJ9$9/$ULQ6J4D$0HQ0MF1IHK41FYFY*C2OVD30PHBA8UH6D/H4BRZ6DUZB3-HFF374XQ5$3G533HZKGUO/.RQI6L6NVXMZ+8E476-L6WC:A5828*UZ91QZYM0NEM6KOV85N:OBP$1MQ./SI5-VL:Z1/5**43/6EUX2PWYSB7-QT$OLFDWS+X3T30XPHCSNJZ994PBJF-0LZ1*-0SV087T.HS$NIZN+895VDQZ*NGBW12X6N0DHJDM.1EK85/AI*6UIE9SSJ7+/"
-    IN_KEY_SIGNED_MINIS_TR_PSBT_B58 = "inScThssu4fzeEVSrUbUGPftqsZ3YRxvu8gyPzNaU8zbBHvCEhm9uzqzeZq7dQ3nYaGqq51sMxMV1goB2pk8UTRLfytypdRU1dYXnwPVfeNWExpr621st3NoTfaBwrJMMJyiHUpUTwL183nrsxGaFG9aVjt6KeGjFTX71FjkazQ5pBqdkBkwMf7MpsNxM6RbD1YSNxnF3jMCPwZnHcqTayznwfKetnfJjDh4DhLXfU5cJmgM6kS7sYkJSHbnFpz81hnQpXvvgQYv1RNjwnfbSnA2U9UzHXSSVXyco4iVL5Q9iUEzAMQ4iLPZinVGWgArBpey2eyfpHXWsyrhvnfejnuhbxcXUj1vKd7xrbUNYGXBbXgnVMBxZfHNNfcTnxHmJDk49aDKaensLRZxT8mj9yh2WyPJM6y61PG5VoZ4no453kmXVtfRq6VU2swPw6k4bPGG4Q2F3tc8iHfqhXKMTsa2UirqC592ZueMPbcAQ76TvQnRNR2UvrQVZvyBso4j"
-    IN_KEY_SIGNED_MINIS_TR_PSBT_B64 = "cHNidP8BALQCAAAAAV1wmxLC1I2zhBvb/xz9D47r6Lj1KCL0xr1jqS3yTIX/AAAAAAD9////A0BCDwAAAAAAIgAgGtm2ZA4YoTas6xCsjIQq247clo23ri8+wy0TRq/dMwcgoQcAAAAAACJRIECbDgsZc6aw71iJhjnT+24fhkwwaQcBeQzAKLfYAyKH3YgHAAAAAAAiUSBb9VQQXYabMAChLSgfclyBxe/EyI9CbdVU55TeBJFyUgAAAAAAAQEr73MeAAAAAAAiUSCKMs95fYJ22tHaq0FOis38SPVg352JZymPeaMp80ThwwEIQgFAUTOY5FvQfUhNhgBItKAWsTk8aeuhqD/EaYy6fo1qYie4TU2Al6T0NPCxu9T3F2kHUGM6erz6cq0Oct1i5NB6SgETQFEzmORb0H1ITYYASLSgFrE5PGnroag/xGmMun6NamInuE1NgJek9DTwsbvU9xdpB1BjOnq8+nKtDnLdYuTQekoAAAAA"
+    IN_KEY_SIGNED_MINIS_TR_PSBT = b'psbt\xff\x01\x00\xb4\x02\x00\x00\x00\x01]p\x9b\x12\xc2\xd4\x8d\xb3\x84\x1b\xdb\xff\x1c\xfd\x0f\x8e\xeb\xe8\xb8\xf5("\xf4\xc6\xbdc\xa9-\xf2L\x85\xff\x00\x00\x00\x00\x00\xfd\xff\xff\xff\x03@B\x0f\x00\x00\x00\x00\x00"\x00 \x1a\xd9\xb6d\x0e\x18\xa16\xac\xeb\x10\xac\x8c\x84*\xdb\x8e\xdc\x96\x8d\xb7\xae/>\xc3-\x13F\xaf\xdd3\x07 \xa1\x07\x00\x00\x00\x00\x00"Q @\x9b\x0e\x0b\x19s\xa6\xb0\xefX\x89\x869\xd3\xfbn\x1f\x86L0i\x07\x01y\x0c\xc0(\xb7\xd8\x03"\x87\xdd\x88\x07\x00\x00\x00\x00\x00"Q [\xf5T\x10]\x86\x9b0\x00\xa1-(\x1fr\\\x81\xc5\xef\xc4\xc8\x8fBm\xd5T\xe7\x94\xde\x04\x91rR\x00\x00\x00\x00\x00\x01\x01+\xefs\x1e\x00\x00\x00\x00\x00"Q \x8a2\xcfy}\x82v\xda\xd1\xda\xabAN\x8a\xcd\xfcH\xf5`\xdf\x9d\x89g)\x8fy\xa3)\xf3D\xe1\xc3\x01\x08B\x01@@\xd8o}f\xffk\x99$\xde\xd3\xb2A\xce\x03\xf5w\x04{\\\xf7\xda%X\xa7\xee\x94]\xe2\xfc\xcd\xd6\xd7\x06\xca\x1e pw\x9aIF6\xc3\xaa\x07l\x93\xa70M\x927\x13\xce6\xb2/\xcb\xfe1K\x9b\xe1\x01\x13@@\xd8o}f\xffk\x99$\xde\xd3\xb2A\xce\x03\xf5w\x04{\\\xf7\xda%X\xa7\xee\x94]\xe2\xfc\xcd\xd6\xd7\x06\xca\x1e pw\x9aIF6\xc3\xaa\x07l\x93\xa70M\x927\x13\xce6\xb2/\xcb\xfe1K\x9b\xe1\x00\x00\x00\x00'
+    IN_KEY_SIGNED_MINIS_TR_PSBT_B43 = "BIOW5$16$7C7.QKRAZJCSEHQTU-XW0ZQ$+PPO66J:2K.7.LT5/ZR$Y/Z-X88.Z-UT5WQXF/12K2C0Y07B6JRFZHLOV2FD66J4AZ8IW9YJTGQKYN2DB2VMXT5XNP5Y$-7KPZ95MAWEG9CB/Q06VRY9THI8$YUQ6GB32*SDD27UVULMH/O+0PP-0IWW+R-AC$BBF88W/3RM-5G/AB$U2OD$XZ57TRQ9OHKKK:S$/YCPY4+2*A$.N6$Y55UXT4SSU+1R03V4AU87$6PH5ND034-0EXA*SX9W*OJ9$9/$ULQ6J4D$0HQ0MF1IHK41FYFY*C2OVD30PHBA8UH6D/H4BRZ6DUZB3-HFF374XN1Q*/U*3JKEGXIGU0BBUNHB3FPVCYPKX4P$/X$0IT9780A5.ZIAN5K7GHI44.QWF+K-FR2R//+L1-RAVWOS3354YHTVQ3HM*88WY5OFKPGU-:72S:EWDH2N3+YHNG*WS:RM17NPNQ+J40L$ONLW$F4:0RW*$ZZE-Z8H7LWV*8TKPUAX5.1J9DKZSKGT.WKBK/.NN8J-"
+    IN_KEY_SIGNED_MINIS_TR_PSBT_B58 = "inScThssu4fzeEVSrUbUGPftqsZ3YRxvu8gyPzNaU8zbBHvCEhm9uzqzeZq7dQ3nYaGqq51sMxMV1goB2pk8UTRLfytypdRU1dYXnwPVfeNWExpr621st3NoTfaBwrJMMJyiHUpUTwL183nrsxGaFG9aVjt6KeGjFTX71FjkazQ5pBqdkBkwMf7MpsNxM6RbD1YSNxnF3jMCPwZnHcqTayznwfKetnfJjDh4DhLXfU5cJmgM6kS7sYkJSHbnFpz81hnQpXvvgQYv1RNjwnfbSnA2U9UzHXSSVXyco4iVL5Q9iUEzAMQ4iLPZinVGWgArBpey2eyfY3mRrLFthtDJxCs59KkUGzHmsM2NRzKXbZYrsP8sh6dyw7ZftorMVu5Q4XRJwVTz5dwovR5SyZrYfsHPfyd4EERYWV2joh5KSKsEWdL9zwotFGG2HWtLvCzEtUZ8YUWNbd7LkLzmFqQ1cfV1WV9XYJucdWxWyeaGFrRaEAHQvsFUxzKxbNyjSezT"
+    IN_KEY_SIGNED_MINIS_TR_PSBT_B64 = "cHNidP8BALQCAAAAAV1wmxLC1I2zhBvb/xz9D47r6Lj1KCL0xr1jqS3yTIX/AAAAAAD9////A0BCDwAAAAAAIgAgGtm2ZA4YoTas6xCsjIQq247clo23ri8+wy0TRq/dMwcgoQcAAAAAACJRIECbDgsZc6aw71iJhjnT+24fhkwwaQcBeQzAKLfYAyKH3YgHAAAAAAAiUSBb9VQQXYabMAChLSgfclyBxe/EyI9CbdVU55TeBJFyUgAAAAAAAQEr73MeAAAAAAAiUSCKMs95fYJ22tHaq0FOis38SPVg352JZymPeaMp80ThwwEIQgFAQNhvfWb/a5kk3tOyQc4D9XcEe1z32iVYp+6UXeL8zdbXBsoeIHB3mklGNsOqB2yTpzBNkjcTzjayL8v+MUub4QETQEDYb31m/2uZJN7TskHOA/V3BHtc99olWKfulF3i/M3W1wbKHiBwd5pJRjbDqgdsk6cwTZI3E842si/L/jFLm+EAAAAA"
     IN_KEY_SIGNED_MINIS_TR_PSBT_UR_PSBT = UR(
         "crypto-psbt", Types.psbt_to_cbor(IN_KEY_SIGNED_MINIS_TR_PSBT)
     )
-    IN_KEY_SIGNED_MINIS_TR_PSBT_SD = b'psbt\xff\x01\x00\xb4\x02\x00\x00\x00\x01]p\x9b\x12\xc2\xd4\x8d\xb3\x84\x1b\xdb\xff\x1c\xfd\x0f\x8e\xeb\xe8\xb8\xf5("\xf4\xc6\xbdc\xa9-\xf2L\x85\xff\x00\x00\x00\x00\x00\xfd\xff\xff\xff\x03@B\x0f\x00\x00\x00\x00\x00"\x00 \x1a\xd9\xb6d\x0e\x18\xa16\xac\xeb\x10\xac\x8c\x84*\xdb\x8e\xdc\x96\x8d\xb7\xae/>\xc3-\x13F\xaf\xdd3\x07 \xa1\x07\x00\x00\x00\x00\x00"Q @\x9b\x0e\x0b\x19s\xa6\xb0\xefX\x89\x869\xd3\xfbn\x1f\x86L0i\x07\x01y\x0c\xc0(\xb7\xd8\x03"\x87\xdd\x88\x07\x00\x00\x00\x00\x00"Q [\xf5T\x10]\x86\x9b0\x00\xa1-(\x1fr\\\x81\xc5\xef\xc4\xc8\x8fBm\xd5T\xe7\x94\xde\x04\x91rR\x00\x00\x00\x00\x00\x01\x01+\xefs\x1e\x00\x00\x00\x00\x00"Q \x8a2\xcfy}\x82v\xda\xd1\xda\xabAN\x8a\xcd\xfcH\xf5`\xdf\x9d\x89g)\x8fy\xa3)\xf3D\xe1\xc3\x01\x08B\x01@Q3\x98\xe4[\xd0}HM\x86\x00H\xb4\xa0\x16\xb19<i\xeb\xa1\xa8?\xc4i\x8c\xba~\x8djb\'\xb8MM\x80\x97\xa4\xf44\xf0\xb1\xbb\xd4\xf7\x17i\x07Pc:z\xbc\xfar\xad\x0er\xddb\xe4\xd0zJ\x01\x13@Q3\x98\xe4[\xd0}HM\x86\x00H\xb4\xa0\x16\xb19<i\xeb\xa1\xa8?\xc4i\x8c\xba~\x8djb\'\xb8MM\x80\x97\xa4\xf44\xf0\xb1\xbb\xd4\xf7\x17i\x07Pc:z\xbc\xfar\xad\x0er\xddb\xe4\xd0zJ"\x15\xc0\xb1\xa15\xd5*\x95\x1e\x01\x00\xe2\xc6L\xca\xd8\xd9\x92XM\x03Q\xb9\xda{}N\xe2\xf1\xca\xd1&\xa8\x04% q\x1f\xb6a\x95\x93\xfb\xc9\x82\xdf\x18\x9f\xd6P\xd2\x1bb\xbc\xf7#\xd3\xdd\xbdy7\xe4\t\xaej\x9b\xea\x04\xadV\xb2\xc0!\x16q\x1f\xb6a\x95\x93\xfb\xc9\x82\xdf\x18\x9f\xd6P\xd2\x1bb\xbc\xf7#\xd3\xdd\xbdy7\xe4\t\xaej\x9b\xea\x04=\x01\xf7\x05{\xfb{\xd7\xb3{\x88\xd2N\xbf\x8f\x82\xf7\xe2\xb8"\xe4^\xce\xdbH\xe9@x#\xd0\xa9\xa0gX\x02\xe8\xbf\xf20\x00\x00\x80\x01\x00\x00\x80\x00\x00\x00\x80\x02\x00\x00\x80\x00\x00\x00\x00\x03\x00\x00\x00!\x16\xb1\xa15\xd5*\x95\x1e\x01\x00\xe2\xc6L\xca\xd8\xd9\x92XM\x03Q\xb9\xda{}N\xe2\xf1\xca\xd1&\xa8\x04\x1d\x00s\xc5\xda\n0\x00\x00\x80\x01\x00\x00\x80\x00\x00\x00\x80\x02\x00\x00\x80\x00\x00\x00\x00\x03\x00\x00\x00\x01\x17 \xb1\xa15\xd5*\x95\x1e\x01\x00\xe2\xc6L\xca\xd8\xd9\x92XM\x03Q\xb9\xda{}N\xe2\xf1\xca\xd1&\xa8\x04\x01\x18 \xf7\x05{\xfb{\xd7\xb3{\x88\xd2N\xbf\x8f\x82\xf7\xe2\xb8"\xe4^\xce\xdbH\xe9@x#\xd0\xa9\xa0gX\x00\x00\x01\x05 \n[Y\xc1!\xee\xb8/DNTh\'*\xcdb\xffM\x1dA\xfc4\xbcQ\xe6l)Q/\xb8\xa2\xeb!\x07\n[Y\xc1!\xee\xb8/DNTh\'*\xcdb\xffM\x1dA\xfc4\xbcQ\xe6l)Q/\xb8\xa2\xeb\x1d\x00s\xc5\xda\n0\x00\x00\x80\x01\x00\x00\x80\x00\x00\x00\x80\x02\x00\x00\x80\x00\x00\x00\x00\x05\x00\x00\x00!\x074!\x8d\x9e\x94\x17\x93)Xk\xd7\xfa\x9d\x88\xf5\x1cl\x15y\x93u\xc5\xf9Y\\\xea\x10\xbfl#\xd4\x83=\x01\xf8s\xc9\xec\x12zCG\xb2\x13\xc4l\x893M\x98\xe4\xc8\xd3\x9d\xc9\xda\x11\xf8\xd1\x10\xfe2\x90\xd6d\xfd\x02\xe8\xbf\xf20\x00\x00\x80\x01\x00\x00\x80\x00\x00\x00\x80\x02\x00\x00\x80\x00\x00\x00\x00\x05\x00\x00\x00\x01\x06\'\x00\xc0$ 4!\x8d\x9e\x94\x17\x93)Xk\xd7\xfa\x9d\x88\xf5\x1cl\x15y\x93u\xc5\xf9Y\\\xea\x10\xbfl#\xd4\x83\xadV\xb2\x00\x01\x05 \xf6l0\xa0}\xbc\xfda\xe7\xc5\xb6\xfa\xcfNl\'\xf9G\xba\xfa\xcb\xb3\xfc\x0e\xa2\x81\xe0\x16~n\x94\x8d!\x07|n:1\xc3+\xcb\x9e\xa2\x05ds")l[\xa3i6?\x13n\xf8\xeeZ\xcb!\xc8\xf9\xd5\x1eP=\x01\xbf|\xea~\xde\xcc\xf2r\x0e\xd1\xbd\xcd\x00\xf6\xc4\xec\xc0\x057\xe5U\xff\x19\xb8\xce\xdc\t\xc7\xe6\xb7:T\x02\xe8\xbf\xf20\x00\x00\x80\x01\x00\x00\x80\x00\x00\x00\x80\x02\x00\x00\x80\x01\x00\x00\x00\x01\x00\x00\x00!\x07\xf6l0\xa0}\xbc\xfda\xe7\xc5\xb6\xfa\xcfNl\'\xf9G\xba\xfa\xcb\xb3\xfc\x0e\xa2\x81\xe0\x16~n\x94\x8d\x1d\x00s\xc5\xda\n0\x00\x00\x80\x01\x00\x00\x80\x00\x00\x00\x80\x02\x00\x00\x80\x01\x00\x00\x00\x01\x00\x00\x00\x01\x06\'\x00\xc0$ |n:1\xc3+\xcb\x9e\xa2\x05ds")l[\xa3i6?\x13n\xf8\xeeZ\xcb!\xc8\xf9\xd5\x1eP\xadV\xb2\x00'
-    IN_KEY_SIGNED_MINIS_TR_PSBT_B64_SD = "cHNidP8BALQCAAAAAV1wmxLC1I2zhBvb/xz9D47r6Lj1KCL0xr1jqS3yTIX/AAAAAAD9////A0BCDwAAAAAAIgAgGtm2ZA4YoTas6xCsjIQq247clo23ri8+wy0TRq/dMwcgoQcAAAAAACJRIECbDgsZc6aw71iJhjnT+24fhkwwaQcBeQzAKLfYAyKH3YgHAAAAAAAiUSBb9VQQXYabMAChLSgfclyBxe/EyI9CbdVU55TeBJFyUgAAAAAAAQEr73MeAAAAAAAiUSCKMs95fYJ22tHaq0FOis38SPVg352JZymPeaMp80ThwwEIQgFAUTOY5FvQfUhNhgBItKAWsTk8aeuhqD/EaYy6fo1qYie4TU2Al6T0NPCxu9T3F2kHUGM6erz6cq0Oct1i5NB6SgETQFEzmORb0H1ITYYASLSgFrE5PGnroag/xGmMun6NamInuE1NgJek9DTwsbvU9xdpB1BjOnq8+nKtDnLdYuTQekoiFcCxoTXVKpUeAQDixkzK2NmSWE0DUbnae31O4vHK0SaoBCUgcR+2YZWT+8mC3xif1lDSG2K89yPT3b15N+QJrmqb6gStVrLAIRZxH7ZhlZP7yYLfGJ/WUNIbYrz3I9PdvXk35AmuapvqBD0B9wV7+3vXs3uI0k6/j4L34rgi5F7O20jpQHgj0KmgZ1gC6L/yMAAAgAEAAIAAAACAAgAAgAAAAAADAAAAIRaxoTXVKpUeAQDixkzK2NmSWE0DUbnae31O4vHK0SaoBB0Ac8XaCjAAAIABAACAAAAAgAIAAIAAAAAAAwAAAAEXILGhNdUqlR4BAOLGTMrY2ZJYTQNRudp7fU7i8crRJqgEARgg9wV7+3vXs3uI0k6/j4L34rgi5F7O20jpQHgj0KmgZ1gAAAEFIApbWcEh7rgvRE5UaCcqzWL/TR1B/DS8UeZsKVEvuKLrIQcKW1nBIe64L0ROVGgnKs1i/00dQfw0vFHmbClRL7ii6x0Ac8XaCjAAAIABAACAAAAAgAIAAIAAAAAABQAAACEHNCGNnpQXkylYa9f6nYj1HGwVeZN1xflZXOoQv2wj1IM9AfhzyewSekNHshPEbIkzTZjkyNOdydoR+NEQ/jKQ1mT9Aui/8jAAAIABAACAAAAAgAIAAIAAAAAABQAAAAEGJwDAJCA0IY2elBeTKVhr1/qdiPUcbBV5k3XF+Vlc6hC/bCPUg61WsgABBSD2bDCgfbz9YefFtvrPTmwn+Ue6+suz/A6igeAWfm6UjSEHfG46McMry56iBWRzIilsW6NpNj8TbvjuWsshyPnVHlA9Ab986n7ezPJyDtG9zQD2xOzABTflVf8ZuM7cCcfmtzpUAui/8jAAAIABAACAAAAAgAIAAIABAAAAAQAAACEH9mwwoH28/WHnxbb6z05sJ/lHuvrLs/wOooHgFn5ulI0dAHPF2gowAACAAQAAgAAAAIACAACAAQAAAAEAAAABBicAwCQgfG46McMry56iBWRzIilsW6NpNj8TbvjuWsshyPnVHlCtVrIA"
+    IN_KEY_SIGNED_MINIS_TR_PSBT_SD = b'psbt\xff\x01\x00\xb4\x02\x00\x00\x00\x01]p\x9b\x12\xc2\xd4\x8d\xb3\x84\x1b\xdb\xff\x1c\xfd\x0f\x8e\xeb\xe8\xb8\xf5("\xf4\xc6\xbdc\xa9-\xf2L\x85\xff\x00\x00\x00\x00\x00\xfd\xff\xff\xff\x03@B\x0f\x00\x00\x00\x00\x00"\x00 \x1a\xd9\xb6d\x0e\x18\xa16\xac\xeb\x10\xac\x8c\x84*\xdb\x8e\xdc\x96\x8d\xb7\xae/>\xc3-\x13F\xaf\xdd3\x07 \xa1\x07\x00\x00\x00\x00\x00"Q @\x9b\x0e\x0b\x19s\xa6\xb0\xefX\x89\x869\xd3\xfbn\x1f\x86L0i\x07\x01y\x0c\xc0(\xb7\xd8\x03"\x87\xdd\x88\x07\x00\x00\x00\x00\x00"Q [\xf5T\x10]\x86\x9b0\x00\xa1-(\x1fr\\\x81\xc5\xef\xc4\xc8\x8fBm\xd5T\xe7\x94\xde\x04\x91rR\x00\x00\x00\x00\x00\x01\x01+\xefs\x1e\x00\x00\x00\x00\x00"Q \x8a2\xcfy}\x82v\xda\xd1\xda\xabAN\x8a\xcd\xfcH\xf5`\xdf\x9d\x89g)\x8fy\xa3)\xf3D\xe1\xc3\x01\x08B\x01@@\xd8o}f\xffk\x99$\xde\xd3\xb2A\xce\x03\xf5w\x04{\\\xf7\xda%X\xa7\xee\x94]\xe2\xfc\xcd\xd6\xd7\x06\xca\x1e pw\x9aIF6\xc3\xaa\x07l\x93\xa70M\x927\x13\xce6\xb2/\xcb\xfe1K\x9b\xe1\x01\x13@@\xd8o}f\xffk\x99$\xde\xd3\xb2A\xce\x03\xf5w\x04{\\\xf7\xda%X\xa7\xee\x94]\xe2\xfc\xcd\xd6\xd7\x06\xca\x1e pw\x9aIF6\xc3\xaa\x07l\x93\xa70M\x927\x13\xce6\xb2/\xcb\xfe1K\x9b\xe1"\x15\xc0\xb1\xa15\xd5*\x95\x1e\x01\x00\xe2\xc6L\xca\xd8\xd9\x92XM\x03Q\xb9\xda{}N\xe2\xf1\xca\xd1&\xa8\x04% q\x1f\xb6a\x95\x93\xfb\xc9\x82\xdf\x18\x9f\xd6P\xd2\x1bb\xbc\xf7#\xd3\xdd\xbdy7\xe4\t\xaej\x9b\xea\x04\xadV\xb2\xc0!\x16q\x1f\xb6a\x95\x93\xfb\xc9\x82\xdf\x18\x9f\xd6P\xd2\x1bb\xbc\xf7#\xd3\xdd\xbdy7\xe4\t\xaej\x9b\xea\x04=\x01\xf7\x05{\xfb{\xd7\xb3{\x88\xd2N\xbf\x8f\x82\xf7\xe2\xb8"\xe4^\xce\xdbH\xe9@x#\xd0\xa9\xa0gX\x02\xe8\xbf\xf20\x00\x00\x80\x01\x00\x00\x80\x00\x00\x00\x80\x02\x00\x00\x80\x00\x00\x00\x00\x03\x00\x00\x00!\x16\xb1\xa15\xd5*\x95\x1e\x01\x00\xe2\xc6L\xca\xd8\xd9\x92XM\x03Q\xb9\xda{}N\xe2\xf1\xca\xd1&\xa8\x04\x1d\x00s\xc5\xda\n0\x00\x00\x80\x01\x00\x00\x80\x00\x00\x00\x80\x02\x00\x00\x80\x00\x00\x00\x00\x03\x00\x00\x00\x01\x17 \xb1\xa15\xd5*\x95\x1e\x01\x00\xe2\xc6L\xca\xd8\xd9\x92XM\x03Q\xb9\xda{}N\xe2\xf1\xca\xd1&\xa8\x04\x01\x18 \xf7\x05{\xfb{\xd7\xb3{\x88\xd2N\xbf\x8f\x82\xf7\xe2\xb8"\xe4^\xce\xdbH\xe9@x#\xd0\xa9\xa0gX\x00\x00\x01\x05 \n[Y\xc1!\xee\xb8/DNTh\'*\xcdb\xffM\x1dA\xfc4\xbcQ\xe6l)Q/\xb8\xa2\xeb!\x07\n[Y\xc1!\xee\xb8/DNTh\'*\xcdb\xffM\x1dA\xfc4\xbcQ\xe6l)Q/\xb8\xa2\xeb\x1d\x00s\xc5\xda\n0\x00\x00\x80\x01\x00\x00\x80\x00\x00\x00\x80\x02\x00\x00\x80\x00\x00\x00\x00\x05\x00\x00\x00!\x074!\x8d\x9e\x94\x17\x93)Xk\xd7\xfa\x9d\x88\xf5\x1cl\x15y\x93u\xc5\xf9Y\\\xea\x10\xbfl#\xd4\x83=\x01\xf8s\xc9\xec\x12zCG\xb2\x13\xc4l\x893M\x98\xe4\xc8\xd3\x9d\xc9\xda\x11\xf8\xd1\x10\xfe2\x90\xd6d\xfd\x02\xe8\xbf\xf20\x00\x00\x80\x01\x00\x00\x80\x00\x00\x00\x80\x02\x00\x00\x80\x00\x00\x00\x00\x05\x00\x00\x00\x01\x06\'\x00\xc0$ 4!\x8d\x9e\x94\x17\x93)Xk\xd7\xfa\x9d\x88\xf5\x1cl\x15y\x93u\xc5\xf9Y\\\xea\x10\xbfl#\xd4\x83\xadV\xb2\x00\x01\x05 \xf6l0\xa0}\xbc\xfda\xe7\xc5\xb6\xfa\xcfNl\'\xf9G\xba\xfa\xcb\xb3\xfc\x0e\xa2\x81\xe0\x16~n\x94\x8d!\x07|n:1\xc3+\xcb\x9e\xa2\x05ds")l[\xa3i6?\x13n\xf8\xeeZ\xcb!\xc8\xf9\xd5\x1eP=\x01\xbf|\xea~\xde\xcc\xf2r\x0e\xd1\xbd\xcd\x00\xf6\xc4\xec\xc0\x057\xe5U\xff\x19\xb8\xce\xdc\t\xc7\xe6\xb7:T\x02\xe8\xbf\xf20\x00\x00\x80\x01\x00\x00\x80\x00\x00\x00\x80\x02\x00\x00\x80\x01\x00\x00\x00\x01\x00\x00\x00!\x07\xf6l0\xa0}\xbc\xfda\xe7\xc5\xb6\xfa\xcfNl\'\xf9G\xba\xfa\xcb\xb3\xfc\x0e\xa2\x81\xe0\x16~n\x94\x8d\x1d\x00s\xc5\xda\n0\x00\x00\x80\x01\x00\x00\x80\x00\x00\x00\x80\x02\x00\x00\x80\x01\x00\x00\x00\x01\x00\x00\x00\x01\x06\'\x00\xc0$ |n:1\xc3+\xcb\x9e\xa2\x05ds")l[\xa3i6?\x13n\xf8\xeeZ\xcb!\xc8\xf9\xd5\x1eP\xadV\xb2\x00'
+    IN_KEY_SIGNED_MINIS_TR_PSBT_B64_SD = "cHNidP8BALQCAAAAAV1wmxLC1I2zhBvb/xz9D47r6Lj1KCL0xr1jqS3yTIX/AAAAAAD9////A0BCDwAAAAAAIgAgGtm2ZA4YoTas6xCsjIQq247clo23ri8+wy0TRq/dMwcgoQcAAAAAACJRIECbDgsZc6aw71iJhjnT+24fhkwwaQcBeQzAKLfYAyKH3YgHAAAAAAAiUSBb9VQQXYabMAChLSgfclyBxe/EyI9CbdVU55TeBJFyUgAAAAAAAQEr73MeAAAAAAAiUSCKMs95fYJ22tHaq0FOis38SPVg352JZymPeaMp80ThwwEIQgFAQNhvfWb/a5kk3tOyQc4D9XcEe1z32iVYp+6UXeL8zdbXBsoeIHB3mklGNsOqB2yTpzBNkjcTzjayL8v+MUub4QETQEDYb31m/2uZJN7TskHOA/V3BHtc99olWKfulF3i/M3W1wbKHiBwd5pJRjbDqgdsk6cwTZI3E842si/L/jFLm+EiFcCxoTXVKpUeAQDixkzK2NmSWE0DUbnae31O4vHK0SaoBCUgcR+2YZWT+8mC3xif1lDSG2K89yPT3b15N+QJrmqb6gStVrLAIRZxH7ZhlZP7yYLfGJ/WUNIbYrz3I9PdvXk35AmuapvqBD0B9wV7+3vXs3uI0k6/j4L34rgi5F7O20jpQHgj0KmgZ1gC6L/yMAAAgAEAAIAAAACAAgAAgAAAAAADAAAAIRaxoTXVKpUeAQDixkzK2NmSWE0DUbnae31O4vHK0SaoBB0Ac8XaCjAAAIABAACAAAAAgAIAAIAAAAAAAwAAAAEXILGhNdUqlR4BAOLGTMrY2ZJYTQNRudp7fU7i8crRJqgEARgg9wV7+3vXs3uI0k6/j4L34rgi5F7O20jpQHgj0KmgZ1gAAAEFIApbWcEh7rgvRE5UaCcqzWL/TR1B/DS8UeZsKVEvuKLrIQcKW1nBIe64L0ROVGgnKs1i/00dQfw0vFHmbClRL7ii6x0Ac8XaCjAAAIABAACAAAAAgAIAAIAAAAAABQAAACEHNCGNnpQXkylYa9f6nYj1HGwVeZN1xflZXOoQv2wj1IM9AfhzyewSekNHshPEbIkzTZjkyNOdydoR+NEQ/jKQ1mT9Aui/8jAAAIABAACAAAAAgAIAAIAAAAAABQAAAAEGJwDAJCA0IY2elBeTKVhr1/qdiPUcbBV5k3XF+Vlc6hC/bCPUg61WsgABBSD2bDCgfbz9YefFtvrPTmwn+Ue6+suz/A6igeAWfm6UjSEHfG46McMry56iBWRzIilsW6NpNj8TbvjuWsshyPnVHlA9Ab986n7ezPJyDtG9zQD2xOzABTflVf8ZuM7cCcfmtzpUAui/8jAAAIABAACAAAAAgAIAAIABAAAAAQAAACEH9mwwoH28/WHnxbb6z05sJ/lHuvrLs/wOooHgFn5ulI0dAHPF2gowAACAAQAAgAAAAIACAACAAQAAAAEAAAABBicAwCQgfG46McMry56iBWRzIilsW6NpNj8TbvjuWsshyPnVHlCtVrIA"
 
     # Liana simple inheritance recovery PSBT - Tap tree signed
     RECOV_M_TR_PSBT = b'psbt\xff\x01\x00^\x02\x00\x00\x00\x01]p\x9b\x12\xc2\xd4\x8d\xb3\x84\x1b\xdb\xff\x1c\xfd\x0f\x8e\xeb\xe8\xb8\xf5("\xf4\xc6\xbdc\xa9-\xf2L\x85\xff\x00\x00\x00\x00\x00\x06\x00\x00\x00\x01\xe5n\x1e\x00\x00\x00\x00\x00"Q S+\x82\x18\xb4|S\xa2\xf3\x15\xb1RH\xd0\xc3\x1d\xde)\xb3\xe2\xd6M\r\xeaP\xdb\xce\xae\x13g\xf5\xfb\x00\x00\x00\x00\x00\x01\x01+\xefs\x1e\x00\x00\x00\x00\x00"Q \x8a2\xcfy}\x82v\xda\xd1\xda\xabAN\x8a\xcd\xfcH\xf5`\xdf\x9d\x89g)\x8fy\xa3)\xf3D\xe1\xc3"\x15\xc0\xb1\xa15\xd5*\x95\x1e\x01\x00\xe2\xc6L\xca\xd8\xd9\x92XM\x03Q\xb9\xda{}N\xe2\xf1\xca\xd1&\xa8\x04% q\x1f\xb6a\x95\x93\xfb\xc9\x82\xdf\x18\x9f\xd6P\xd2\x1bb\xbc\xf7#\xd3\xdd\xbdy7\xe4\t\xaej\x9b\xea\x04\xadV\xb2\xc0!\x16q\x1f\xb6a\x95\x93\xfb\xc9\x82\xdf\x18\x9f\xd6P\xd2\x1bb\xbc\xf7#\xd3\xdd\xbdy7\xe4\t\xaej\x9b\xea\x04=\x01\xf7\x05{\xfb{\xd7\xb3{\x88\xd2N\xbf\x8f\x82\xf7\xe2\xb8"\xe4^\xce\xdbH\xe9@x#\xd0\xa9\xa0gX\x02\xe8\xbf\xf20\x00\x00\x80\x01\x00\x00\x80\x00\x00\x00\x80\x02\x00\x00\x80\x00\x00\x00\x00\x03\x00\x00\x00!\x16\xb1\xa15\xd5*\x95\x1e\x01\x00\xe2\xc6L\xca\xd8\xd9\x92XM\x03Q\xb9\xda{}N\xe2\xf1\xca\xd1&\xa8\x04\x1d\x00s\xc5\xda\n0\x00\x00\x80\x01\x00\x00\x80\x00\x00\x00\x80\x02\x00\x00\x80\x00\x00\x00\x00\x03\x00\x00\x00\x01\x17 \xb1\xa15\xd5*\x95\x1e\x01\x00\xe2\xc6L\xca\xd8\xd9\x92XM\x03Q\xb9\xda{}N\xe2\xf1\xca\xd1&\xa8\x04\x01\x18 \xf7\x05{\xfb{\xd7\xb3{\x88\xd2N\xbf\x8f\x82\xf7\xe2\xb8"\xe4^\xce\xdbH\xe9@x#\xd0\xa9\xa0gX\x00\x00'
@@ -190,15 +190,15 @@ def tdata(mocker):
     RECOV_M_TR_PSBT_B64 = "cHNidP8BAF4CAAAAAV1wmxLC1I2zhBvb/xz9D47r6Lj1KCL0xr1jqS3yTIX/AAAAAAAGAAAAAeVuHgAAAAAAIlEgUyuCGLR8U6LzFbFSSNDDHd4ps+LWTQ3qUNvOrhNn9fsAAAAAAAEBK+9zHgAAAAAAIlEgijLPeX2CdtrR2qtBTorN/Ej1YN+diWcpj3mjKfNE4cMiFcCxoTXVKpUeAQDixkzK2NmSWE0DUbnae31O4vHK0SaoBCUgcR+2YZWT+8mC3xif1lDSG2K89yPT3b15N+QJrmqb6gStVrLAIRZxH7ZhlZP7yYLfGJ/WUNIbYrz3I9PdvXk35AmuapvqBD0B9wV7+3vXs3uI0k6/j4L34rgi5F7O20jpQHgj0KmgZ1gC6L/yMAAAgAEAAIAAAACAAgAAgAAAAAADAAAAIRaxoTXVKpUeAQDixkzK2NmSWE0DUbnae31O4vHK0SaoBB0Ac8XaCjAAAIABAACAAAAAgAIAAIAAAAAAAwAAAAEXILGhNdUqlR4BAOLGTMrY2ZJYTQNRudp7fU7i8crRJqgEARgg9wV7+3vXs3uI0k6/j4L34rgi5F7O20jpQHgj0KmgZ1gAAA=="
     RECOV_M_TR_PSBT_UR_PSBT = UR("crypto-psbt", Types.psbt_to_cbor(RECOV_M_TR_PSBT))
 
-    TAP_TREE_SIGNED_RECOV_PSBT = b'psbt\xff\x01\x00\xb4\x02\x00\x00\x00\x01]p\x9b\x12\xc2\xd4\x8d\xb3\x84\x1b\xdb\xff\x1c\xfd\x0f\x8e\xeb\xe8\xb8\xf5("\xf4\xc6\xbdc\xa9-\xf2L\x85\xff\x00\x00\x00\x00\x00\xfd\xff\xff\xff\x03@B\x0f\x00\x00\x00\x00\x00"\x00 \x1a\xd9\xb6d\x0e\x18\xa16\xac\xeb\x10\xac\x8c\x84*\xdb\x8e\xdc\x96\x8d\xb7\xae/>\xc3-\x13F\xaf\xdd3\x07 \xa1\x07\x00\x00\x00\x00\x00"Q @\x9b\x0e\x0b\x19s\xa6\xb0\xefX\x89\x869\xd3\xfbn\x1f\x86L0i\x07\x01y\x0c\xc0(\xb7\xd8\x03"\x87\xdd\x88\x07\x00\x00\x00\x00\x00"Q [\xf5T\x10]\x86\x9b0\x00\xa1-(\x1fr\\\x81\xc5\xef\xc4\xc8\x8fBm\xd5T\xe7\x94\xde\x04\x91rR\x00\x00\x00\x00\x00\x01\x01+\xefs\x1e\x00\x00\x00\x00\x00"Q \x8a2\xcfy}\x82v\xda\xd1\xda\xabAN\x8a\xcd\xfcH\xf5`\xdf\x9d\x89g)\x8fy\xa3)\xf3D\xe1\xc3A\x14q\x1f\xb6a\x95\x93\xfb\xc9\x82\xdf\x18\x9f\xd6P\xd2\x1bb\xbc\xf7#\xd3\xdd\xbdy7\xe4\t\xaej\x9b\xea\x04\xf7\x05{\xfb{\xd7\xb3{\x88\xd2N\xbf\x8f\x82\xf7\xe2\xb8"\xe4^\xce\xdbH\xe9@x#\xd0\xa9\xa0gX@\xe0\xf3\n\xf0\x1b;\xf6\xde\x1d@X\xc0o\xe1s`\xea\xe2\x0bJ(\xbc4\xc1H\xa9%\xd7`q\xddC\x8b\xd3\xcd\xeb\x1d\xcc"w\x93\xcbj\x02[hW\xf0\xcd\xbc3>\xd3S\xf0a\xce\xfd\x92\x14\\\x9e\x1a\x17\x00\x00\x00\x00'
-    TAP_TREE_SIGNED_RECOV_PSBT_B43 = "2ZMQXUW070H/C$O912IUP38PY-B:Y$-RMWPWCEVH4INJ0O18-TBJ48CZOD$TWI4I/NE8VN6KM12$5ZSVRTAG309P5CUJ2C2//V/10X86GODPB2R6A.-1F03RUUBF1+7YE8I/JYD4EB9C+U2E*ECO6IS/FAIE8CSCDLXC3$O$N*WQ9M1R*V*AKQ0$1T9RPNVBEVDGRPOJH8W.+6WV5M8.F3BOON/VSH39A5Z17$:50YW8.QS+AO7ZR.:RO*PD-DZPBFCDLJY*9QV/+BT1W9PT7JQ0XX81B::I9YOOIUKCJ$V*39Q$GYUKV887917VA-S7U1*4RHVHP64V$L6+Y0Y-S-8MTY99L*VA*$C*IA1YRVZ.A85M07KQF:CUR1RYODG6IXQHI*J/LWU$I46Y*6OIR*B40O-0+7U6.B:..O*YZZHA-*UAKA3J.DJBUP9ZYOV34+9K4-5R074W7NP$ZSXH*YL1B0YFUBQSLB:LE*K7UM.$L-8L759$8R/A8NZQLYMHBAAK/Y8MDL.17RIOJE4$:QD+N4HTN3BOL+"
-    TAP_TREE_SIGNED_RECOV_PSBT_B58 = "2SudmehyNb1LkDuASe1chZCVpPJRP43zF2Ub1pehVv1WnSr4xckuEfFbCXCeSVuL2r43s6voxZbf4k8JeqvVwsVseK557UvqnpJ45Nts2vs274zxo1Pw1kEpZcKsMpsnaxp1rscFNrorxYGBQFBa3phYf39obkfjBcdTFuH724TJp95dPy3m66uegpNzCbWd3UnGbdXmALngVxMtZf26T4jEJrthxXZCDgQMM3ucGuYoVU1qdsGVCKvYo9NawBmRHsQGxxbEAdVkjDShJMMcpH9TpyVo8QUq28MNAMQYiBGFTTNGtm1iuQ118Tu37YAzCMtsEFL18hWNGjVGLPzednoie9iwxUrmm1fvHuxoZnjeop6h5aEJkksqZZESo8AYJXwVnv2NGvUn3KDMrRpEwWNp5m3Uj61UEeLWxav5kbf86x1rKukjpqA2GJBf3GqDvXHDf8EVoGTcNW7aAc3Edccd5dA4sy2QwfX2Ht1RHsfgVSWVRgfjZNUJGo"
-    TAP_TREE_SIGNED_RECOV_PSBT_B64 = "cHNidP8BALQCAAAAAV1wmxLC1I2zhBvb/xz9D47r6Lj1KCL0xr1jqS3yTIX/AAAAAAD9////A0BCDwAAAAAAIgAgGtm2ZA4YoTas6xCsjIQq247clo23ri8+wy0TRq/dMwcgoQcAAAAAACJRIECbDgsZc6aw71iJhjnT+24fhkwwaQcBeQzAKLfYAyKH3YgHAAAAAAAiUSBb9VQQXYabMAChLSgfclyBxe/EyI9CbdVU55TeBJFyUgAAAAAAAQEr73MeAAAAAAAiUSCKMs95fYJ22tHaq0FOis38SPVg352JZymPeaMp80Thw0EUcR+2YZWT+8mC3xif1lDSG2K89yPT3b15N+QJrmqb6gT3BXv7e9eze4jSTr+PgvfiuCLkXs7bSOlAeCPQqaBnWEDg8wrwGzv23h1AWMBv4XNg6uILSii8NMFIqSXXYHHdQ4vTzesdzCJ3k8tqAltoV/DNvDM+01PwYc79khRcnhoXAAAAAA=="
+    TAP_TREE_SIGNED_RECOV_PSBT = b'psbt\xff\x01\x00\xb4\x02\x00\x00\x00\x01]p\x9b\x12\xc2\xd4\x8d\xb3\x84\x1b\xdb\xff\x1c\xfd\x0f\x8e\xeb\xe8\xb8\xf5("\xf4\xc6\xbdc\xa9-\xf2L\x85\xff\x00\x00\x00\x00\x00\xfd\xff\xff\xff\x03@B\x0f\x00\x00\x00\x00\x00"\x00 \x1a\xd9\xb6d\x0e\x18\xa16\xac\xeb\x10\xac\x8c\x84*\xdb\x8e\xdc\x96\x8d\xb7\xae/>\xc3-\x13F\xaf\xdd3\x07 \xa1\x07\x00\x00\x00\x00\x00"Q @\x9b\x0e\x0b\x19s\xa6\xb0\xefX\x89\x869\xd3\xfbn\x1f\x86L0i\x07\x01y\x0c\xc0(\xb7\xd8\x03"\x87\xdd\x88\x07\x00\x00\x00\x00\x00"Q [\xf5T\x10]\x86\x9b0\x00\xa1-(\x1fr\\\x81\xc5\xef\xc4\xc8\x8fBm\xd5T\xe7\x94\xde\x04\x91rR\x00\x00\x00\x00\x00\x01\x01+\xefs\x1e\x00\x00\x00\x00\x00"Q \x8a2\xcfy}\x82v\xda\xd1\xda\xabAN\x8a\xcd\xfcH\xf5`\xdf\x9d\x89g)\x8fy\xa3)\xf3D\xe1\xc3A\x14q\x1f\xb6a\x95\x93\xfb\xc9\x82\xdf\x18\x9f\xd6P\xd2\x1bb\xbc\xf7#\xd3\xdd\xbdy7\xe4\t\xaej\x9b\xea\x04\xf7\x05{\xfb{\xd7\xb3{\x88\xd2N\xbf\x8f\x82\xf7\xe2\xb8"\xe4^\xce\xdbH\xe9@x#\xd0\xa9\xa0gX@6\xcb\n\xcd!\xf5l\x9f\x85*\xca\x90\x01|\xd0\x1d\x1d\xbd\x8bB\x11\xa2\xd0X\xea\xeb\xa4\xfb\x12$\x99P\xfdY\x06\xeeH\xcf)\x94\xa9\xda\xbaM\xc54VO\xdbd\xa0S\x15\xfa\xd2\x1aj\x9c\xed\xe5\xef\xb8\xc4\xcf\x00\x00\x00\x00'
+    TAP_TREE_SIGNED_RECOV_PSBT_B43 = "2ZMQXUW070H/C$O912IUP38PY-B:Y$-RMWPWCEVH4INJ0O18-TBJ48CZOD$TWI4I/NE8VN6KM12$5ZSVRTAG309P5CUJ2C2//V/10X86GODPB2R6A.-1F03RUUBF1+7YE8I/JYD4EB9C+U2E*ECO6IS/FAIE8CSCDLXC3$O$N*WQ9M1R*V*AKQ0$1T9RPNVBEVDGRPOJH8W.+6WV5M8.F3BOON/VSH39A5Z17$:50YW8.QS+AO7ZR.:RO*PD-DZPBFCDLJY*9QV/+BT1W9PT7JQ0XX81B::I9YOOIUKCJ$V*39Q$GYUKV887917VA-S7U1*4RHVHP64V$L6+Y0Y-S-8MTY99L*VA*$C*IA1YRVZ.A85M07KQF:CUR1RYODG6IXQHI*J/LWU$I46Y*6OIR*B40O-0+7U6.B:..O*YZZHA-*UAKA3J.DJBUP9ZYN00Y2E*B1YV5SMA5RM.8S.AZKO8A2*DDIDELGDI0GU11O.QET7SA-N789N2L$E1X9MX:CRFOM0E3377Q$YNMZON-33GJHT$8-$J4Q"
+    TAP_TREE_SIGNED_RECOV_PSBT_B58 = "2SudmehyNb1LkDuASe1chZCVpPJRP43zF2Ub1pehVv1WnSr4xckuEfFbCXCeSVuL2r43s6voxZbf4k8JeqvVwsVseK557UvqnpJ45Nts2vs274zxo1Pw1kEpZcKsMpsnaxp1rscFNrorxYGBQFBa3phYf39obkfjBcdTFuH724TJp95dPy3m66uegpNzCbWd3UnGbdXmALngVxMtZf26T4jEJrthxXZCDgQMM3ucGuYoVU1qdsGVCKvYo9NawBmRHsQGxxbEAdVkjDShJMMcpH9TpyVo8QUq28MNAMQYiBGFTTNGtm1iuQ118Tu37YAzCMtsEFL18hWNGjVGLPzednoie9iwxUrmm1fvHuxoZnjeop6h5aEJkksqZZESo8AYJXwVnv2NGvUn3KDMrRpEwWNp5m3UihkKHJzfozRpPFM2XQgV3QgHGrcpk1wf3qKENcafmo3cQ3Tft9k8hh2ppocpY24EP4iQfzX2vLm5QXvxya2H891p4NcHs5"
+    TAP_TREE_SIGNED_RECOV_PSBT_B64 = "cHNidP8BALQCAAAAAV1wmxLC1I2zhBvb/xz9D47r6Lj1KCL0xr1jqS3yTIX/AAAAAAD9////A0BCDwAAAAAAIgAgGtm2ZA4YoTas6xCsjIQq247clo23ri8+wy0TRq/dMwcgoQcAAAAAACJRIECbDgsZc6aw71iJhjnT+24fhkwwaQcBeQzAKLfYAyKH3YgHAAAAAAAiUSBb9VQQXYabMAChLSgfclyBxe/EyI9CbdVU55TeBJFyUgAAAAAAAQEr73MeAAAAAAAiUSCKMs95fYJ22tHaq0FOis38SPVg352JZymPeaMp80Thw0EUcR+2YZWT+8mC3xif1lDSG2K89yPT3b15N+QJrmqb6gT3BXv7e9eze4jSTr+PgvfiuCLkXs7bSOlAeCPQqaBnWEA2ywrNIfVsn4UqypABfNAdHb2LQhGi0Fjq66T7EiSZUP1ZBu5IzymUqdq6TcU0Vk/bZKBTFfrSGmqc7eXvuMTPAAAAAA=="
     TAP_TREE_SIGNED_RECOV_PSBT_UR_PSBT = UR(
         "crypto-psbt", Types.psbt_to_cbor(TAP_TREE_SIGNED_RECOV_PSBT)
     )
-    TAP_TREE_SIGNED_RECOV_PSBT_SD = b'psbt\xff\x01\x00\xb4\x02\x00\x00\x00\x01]p\x9b\x12\xc2\xd4\x8d\xb3\x84\x1b\xdb\xff\x1c\xfd\x0f\x8e\xeb\xe8\xb8\xf5("\xf4\xc6\xbdc\xa9-\xf2L\x85\xff\x00\x00\x00\x00\x00\xfd\xff\xff\xff\x03@B\x0f\x00\x00\x00\x00\x00"\x00 \x1a\xd9\xb6d\x0e\x18\xa16\xac\xeb\x10\xac\x8c\x84*\xdb\x8e\xdc\x96\x8d\xb7\xae/>\xc3-\x13F\xaf\xdd3\x07 \xa1\x07\x00\x00\x00\x00\x00"Q @\x9b\x0e\x0b\x19s\xa6\xb0\xefX\x89\x869\xd3\xfbn\x1f\x86L0i\x07\x01y\x0c\xc0(\xb7\xd8\x03"\x87\xdd\x88\x07\x00\x00\x00\x00\x00"Q [\xf5T\x10]\x86\x9b0\x00\xa1-(\x1fr\\\x81\xc5\xef\xc4\xc8\x8fBm\xd5T\xe7\x94\xde\x04\x91rR\x00\x00\x00\x00\x00\x01\x01+\xefs\x1e\x00\x00\x00\x00\x00"Q \x8a2\xcfy}\x82v\xda\xd1\xda\xabAN\x8a\xcd\xfcH\xf5`\xdf\x9d\x89g)\x8fy\xa3)\xf3D\xe1\xc3A\x14q\x1f\xb6a\x95\x93\xfb\xc9\x82\xdf\x18\x9f\xd6P\xd2\x1bb\xbc\xf7#\xd3\xdd\xbdy7\xe4\t\xaej\x9b\xea\x04\xf7\x05{\xfb{\xd7\xb3{\x88\xd2N\xbf\x8f\x82\xf7\xe2\xb8"\xe4^\xce\xdbH\xe9@x#\xd0\xa9\xa0gX@\xe0\xf3\n\xf0\x1b;\xf6\xde\x1d@X\xc0o\xe1s`\xea\xe2\x0bJ(\xbc4\xc1H\xa9%\xd7`q\xddC\x8b\xd3\xcd\xeb\x1d\xcc"w\x93\xcbj\x02[hW\xf0\xcd\xbc3>\xd3S\xf0a\xce\xfd\x92\x14\\\x9e\x1a\x17"\x15\xc0\xb1\xa15\xd5*\x95\x1e\x01\x00\xe2\xc6L\xca\xd8\xd9\x92XM\x03Q\xb9\xda{}N\xe2\xf1\xca\xd1&\xa8\x04% q\x1f\xb6a\x95\x93\xfb\xc9\x82\xdf\x18\x9f\xd6P\xd2\x1bb\xbc\xf7#\xd3\xdd\xbdy7\xe4\t\xaej\x9b\xea\x04\xadV\xb2\xc0!\x16q\x1f\xb6a\x95\x93\xfb\xc9\x82\xdf\x18\x9f\xd6P\xd2\x1bb\xbc\xf7#\xd3\xdd\xbdy7\xe4\t\xaej\x9b\xea\x04=\x01\xf7\x05{\xfb{\xd7\xb3{\x88\xd2N\xbf\x8f\x82\xf7\xe2\xb8"\xe4^\xce\xdbH\xe9@x#\xd0\xa9\xa0gX\x02\xe8\xbf\xf20\x00\x00\x80\x01\x00\x00\x80\x00\x00\x00\x80\x02\x00\x00\x80\x00\x00\x00\x00\x03\x00\x00\x00!\x16\xb1\xa15\xd5*\x95\x1e\x01\x00\xe2\xc6L\xca\xd8\xd9\x92XM\x03Q\xb9\xda{}N\xe2\xf1\xca\xd1&\xa8\x04\x1d\x00s\xc5\xda\n0\x00\x00\x80\x01\x00\x00\x80\x00\x00\x00\x80\x02\x00\x00\x80\x00\x00\x00\x00\x03\x00\x00\x00\x01\x17 \xb1\xa15\xd5*\x95\x1e\x01\x00\xe2\xc6L\xca\xd8\xd9\x92XM\x03Q\xb9\xda{}N\xe2\xf1\xca\xd1&\xa8\x04\x01\x18 \xf7\x05{\xfb{\xd7\xb3{\x88\xd2N\xbf\x8f\x82\xf7\xe2\xb8"\xe4^\xce\xdbH\xe9@x#\xd0\xa9\xa0gX\x00\x00\x01\x05 \n[Y\xc1!\xee\xb8/DNTh\'*\xcdb\xffM\x1dA\xfc4\xbcQ\xe6l)Q/\xb8\xa2\xeb!\x07\n[Y\xc1!\xee\xb8/DNTh\'*\xcdb\xffM\x1dA\xfc4\xbcQ\xe6l)Q/\xb8\xa2\xeb\x1d\x00s\xc5\xda\n0\x00\x00\x80\x01\x00\x00\x80\x00\x00\x00\x80\x02\x00\x00\x80\x00\x00\x00\x00\x05\x00\x00\x00!\x074!\x8d\x9e\x94\x17\x93)Xk\xd7\xfa\x9d\x88\xf5\x1cl\x15y\x93u\xc5\xf9Y\\\xea\x10\xbfl#\xd4\x83=\x01\xf8s\xc9\xec\x12zCG\xb2\x13\xc4l\x893M\x98\xe4\xc8\xd3\x9d\xc9\xda\x11\xf8\xd1\x10\xfe2\x90\xd6d\xfd\x02\xe8\xbf\xf20\x00\x00\x80\x01\x00\x00\x80\x00\x00\x00\x80\x02\x00\x00\x80\x00\x00\x00\x00\x05\x00\x00\x00\x01\x06\'\x00\xc0$ 4!\x8d\x9e\x94\x17\x93)Xk\xd7\xfa\x9d\x88\xf5\x1cl\x15y\x93u\xc5\xf9Y\\\xea\x10\xbfl#\xd4\x83\xadV\xb2\x00\x01\x05 \xf6l0\xa0}\xbc\xfda\xe7\xc5\xb6\xfa\xcfNl\'\xf9G\xba\xfa\xcb\xb3\xfc\x0e\xa2\x81\xe0\x16~n\x94\x8d!\x07|n:1\xc3+\xcb\x9e\xa2\x05ds")l[\xa3i6?\x13n\xf8\xeeZ\xcb!\xc8\xf9\xd5\x1eP=\x01\xbf|\xea~\xde\xcc\xf2r\x0e\xd1\xbd\xcd\x00\xf6\xc4\xec\xc0\x057\xe5U\xff\x19\xb8\xce\xdc\t\xc7\xe6\xb7:T\x02\xe8\xbf\xf20\x00\x00\x80\x01\x00\x00\x80\x00\x00\x00\x80\x02\x00\x00\x80\x01\x00\x00\x00\x01\x00\x00\x00!\x07\xf6l0\xa0}\xbc\xfda\xe7\xc5\xb6\xfa\xcfNl\'\xf9G\xba\xfa\xcb\xb3\xfc\x0e\xa2\x81\xe0\x16~n\x94\x8d\x1d\x00s\xc5\xda\n0\x00\x00\x80\x01\x00\x00\x80\x00\x00\x00\x80\x02\x00\x00\x80\x01\x00\x00\x00\x01\x00\x00\x00\x01\x06\'\x00\xc0$ |n:1\xc3+\xcb\x9e\xa2\x05ds")l[\xa3i6?\x13n\xf8\xeeZ\xcb!\xc8\xf9\xd5\x1eP\xadV\xb2\x00'
-    TAP_TREE_SIGNED_RECOV_PSBT_B64_SD = "cHNidP8BALQCAAAAAV1wmxLC1I2zhBvb/xz9D47r6Lj1KCL0xr1jqS3yTIX/AAAAAAD9////A0BCDwAAAAAAIgAgGtm2ZA4YoTas6xCsjIQq247clo23ri8+wy0TRq/dMwcgoQcAAAAAACJRIECbDgsZc6aw71iJhjnT+24fhkwwaQcBeQzAKLfYAyKH3YgHAAAAAAAiUSBb9VQQXYabMAChLSgfclyBxe/EyI9CbdVU55TeBJFyUgAAAAAAAQEr73MeAAAAAAAiUSCKMs95fYJ22tHaq0FOis38SPVg352JZymPeaMp80Thw0EUcR+2YZWT+8mC3xif1lDSG2K89yPT3b15N+QJrmqb6gT3BXv7e9eze4jSTr+PgvfiuCLkXs7bSOlAeCPQqaBnWEDg8wrwGzv23h1AWMBv4XNg6uILSii8NMFIqSXXYHHdQ4vTzesdzCJ3k8tqAltoV/DNvDM+01PwYc79khRcnhoXIhXAsaE11SqVHgEA4sZMytjZklhNA1G52nt9TuLxytEmqAQlIHEftmGVk/vJgt8Yn9ZQ0htivPcj0929eTfkCa5qm+oErVaywCEWcR+2YZWT+8mC3xif1lDSG2K89yPT3b15N+QJrmqb6gQ9AfcFe/t717N7iNJOv4+C9+K4IuRezttI6UB4I9CpoGdYAui/8jAAAIABAACAAAAAgAIAAIAAAAAAAwAAACEWsaE11SqVHgEA4sZMytjZklhNA1G52nt9TuLxytEmqAQdAHPF2gowAACAAQAAgAAAAIACAACAAAAAAAMAAAABFyCxoTXVKpUeAQDixkzK2NmSWE0DUbnae31O4vHK0SaoBAEYIPcFe/t717N7iNJOv4+C9+K4IuRezttI6UB4I9CpoGdYAAABBSAKW1nBIe64L0ROVGgnKs1i/00dQfw0vFHmbClRL7ii6yEHCltZwSHuuC9ETlRoJyrNYv9NHUH8NLxR5mwpUS+4ousdAHPF2gowAACAAQAAgAAAAIACAACAAAAAAAUAAAAhBzQhjZ6UF5MpWGvX+p2I9RxsFXmTdcX5WVzqEL9sI9SDPQH4c8nsEnpDR7ITxGyJM02Y5MjTncnaEfjREP4ykNZk/QLov/IwAACAAQAAgAAAAIACAACAAAAAAAUAAAABBicAwCQgNCGNnpQXkylYa9f6nYj1HGwVeZN1xflZXOoQv2wj1IOtVrIAAQUg9mwwoH28/WHnxbb6z05sJ/lHuvrLs/wOooHgFn5ulI0hB3xuOjHDK8ueogVkcyIpbFujaTY/E2747lrLIcj51R5QPQG/fOp+3szycg7Rvc0A9sTswAU35VX/GbjO3AnH5rc6VALov/IwAACAAQAAgAAAAIACAACAAQAAAAEAAAAhB/ZsMKB9vP1h58W2+s9ObCf5R7r6y7P8DqKB4BZ+bpSNHQBzxdoKMAAAgAEAAIAAAACAAgAAgAEAAAABAAAAAQYnAMAkIHxuOjHDK8ueogVkcyIpbFujaTY/E2747lrLIcj51R5QrVayAA=="
+    TAP_TREE_SIGNED_RECOV_PSBT_SD = b'psbt\xff\x01\x00\xb4\x02\x00\x00\x00\x01]p\x9b\x12\xc2\xd4\x8d\xb3\x84\x1b\xdb\xff\x1c\xfd\x0f\x8e\xeb\xe8\xb8\xf5("\xf4\xc6\xbdc\xa9-\xf2L\x85\xff\x00\x00\x00\x00\x00\xfd\xff\xff\xff\x03@B\x0f\x00\x00\x00\x00\x00"\x00 \x1a\xd9\xb6d\x0e\x18\xa16\xac\xeb\x10\xac\x8c\x84*\xdb\x8e\xdc\x96\x8d\xb7\xae/>\xc3-\x13F\xaf\xdd3\x07 \xa1\x07\x00\x00\x00\x00\x00"Q @\x9b\x0e\x0b\x19s\xa6\xb0\xefX\x89\x869\xd3\xfbn\x1f\x86L0i\x07\x01y\x0c\xc0(\xb7\xd8\x03"\x87\xdd\x88\x07\x00\x00\x00\x00\x00"Q [\xf5T\x10]\x86\x9b0\x00\xa1-(\x1fr\\\x81\xc5\xef\xc4\xc8\x8fBm\xd5T\xe7\x94\xde\x04\x91rR\x00\x00\x00\x00\x00\x01\x01+\xefs\x1e\x00\x00\x00\x00\x00"Q \x8a2\xcfy}\x82v\xda\xd1\xda\xabAN\x8a\xcd\xfcH\xf5`\xdf\x9d\x89g)\x8fy\xa3)\xf3D\xe1\xc3A\x14q\x1f\xb6a\x95\x93\xfb\xc9\x82\xdf\x18\x9f\xd6P\xd2\x1bb\xbc\xf7#\xd3\xdd\xbdy7\xe4\t\xaej\x9b\xea\x04\xf7\x05{\xfb{\xd7\xb3{\x88\xd2N\xbf\x8f\x82\xf7\xe2\xb8"\xe4^\xce\xdbH\xe9@x#\xd0\xa9\xa0gX@6\xcb\n\xcd!\xf5l\x9f\x85*\xca\x90\x01|\xd0\x1d\x1d\xbd\x8bB\x11\xa2\xd0X\xea\xeb\xa4\xfb\x12$\x99P\xfdY\x06\xeeH\xcf)\x94\xa9\xda\xbaM\xc54VO\xdbd\xa0S\x15\xfa\xd2\x1aj\x9c\xed\xe5\xef\xb8\xc4\xcf"\x15\xc0\xb1\xa15\xd5*\x95\x1e\x01\x00\xe2\xc6L\xca\xd8\xd9\x92XM\x03Q\xb9\xda{}N\xe2\xf1\xca\xd1&\xa8\x04% q\x1f\xb6a\x95\x93\xfb\xc9\x82\xdf\x18\x9f\xd6P\xd2\x1bb\xbc\xf7#\xd3\xdd\xbdy7\xe4\t\xaej\x9b\xea\x04\xadV\xb2\xc0!\x16q\x1f\xb6a\x95\x93\xfb\xc9\x82\xdf\x18\x9f\xd6P\xd2\x1bb\xbc\xf7#\xd3\xdd\xbdy7\xe4\t\xaej\x9b\xea\x04=\x01\xf7\x05{\xfb{\xd7\xb3{\x88\xd2N\xbf\x8f\x82\xf7\xe2\xb8"\xe4^\xce\xdbH\xe9@x#\xd0\xa9\xa0gX\x02\xe8\xbf\xf20\x00\x00\x80\x01\x00\x00\x80\x00\x00\x00\x80\x02\x00\x00\x80\x00\x00\x00\x00\x03\x00\x00\x00!\x16\xb1\xa15\xd5*\x95\x1e\x01\x00\xe2\xc6L\xca\xd8\xd9\x92XM\x03Q\xb9\xda{}N\xe2\xf1\xca\xd1&\xa8\x04\x1d\x00s\xc5\xda\n0\x00\x00\x80\x01\x00\x00\x80\x00\x00\x00\x80\x02\x00\x00\x80\x00\x00\x00\x00\x03\x00\x00\x00\x01\x17 \xb1\xa15\xd5*\x95\x1e\x01\x00\xe2\xc6L\xca\xd8\xd9\x92XM\x03Q\xb9\xda{}N\xe2\xf1\xca\xd1&\xa8\x04\x01\x18 \xf7\x05{\xfb{\xd7\xb3{\x88\xd2N\xbf\x8f\x82\xf7\xe2\xb8"\xe4^\xce\xdbH\xe9@x#\xd0\xa9\xa0gX\x00\x00\x01\x05 \n[Y\xc1!\xee\xb8/DNTh\'*\xcdb\xffM\x1dA\xfc4\xbcQ\xe6l)Q/\xb8\xa2\xeb!\x07\n[Y\xc1!\xee\xb8/DNTh\'*\xcdb\xffM\x1dA\xfc4\xbcQ\xe6l)Q/\xb8\xa2\xeb\x1d\x00s\xc5\xda\n0\x00\x00\x80\x01\x00\x00\x80\x00\x00\x00\x80\x02\x00\x00\x80\x00\x00\x00\x00\x05\x00\x00\x00!\x074!\x8d\x9e\x94\x17\x93)Xk\xd7\xfa\x9d\x88\xf5\x1cl\x15y\x93u\xc5\xf9Y\\\xea\x10\xbfl#\xd4\x83=\x01\xf8s\xc9\xec\x12zCG\xb2\x13\xc4l\x893M\x98\xe4\xc8\xd3\x9d\xc9\xda\x11\xf8\xd1\x10\xfe2\x90\xd6d\xfd\x02\xe8\xbf\xf20\x00\x00\x80\x01\x00\x00\x80\x00\x00\x00\x80\x02\x00\x00\x80\x00\x00\x00\x00\x05\x00\x00\x00\x01\x06\'\x00\xc0$ 4!\x8d\x9e\x94\x17\x93)Xk\xd7\xfa\x9d\x88\xf5\x1cl\x15y\x93u\xc5\xf9Y\\\xea\x10\xbfl#\xd4\x83\xadV\xb2\x00\x01\x05 \xf6l0\xa0}\xbc\xfda\xe7\xc5\xb6\xfa\xcfNl\'\xf9G\xba\xfa\xcb\xb3\xfc\x0e\xa2\x81\xe0\x16~n\x94\x8d!\x07|n:1\xc3+\xcb\x9e\xa2\x05ds")l[\xa3i6?\x13n\xf8\xeeZ\xcb!\xc8\xf9\xd5\x1eP=\x01\xbf|\xea~\xde\xcc\xf2r\x0e\xd1\xbd\xcd\x00\xf6\xc4\xec\xc0\x057\xe5U\xff\x19\xb8\xce\xdc\t\xc7\xe6\xb7:T\x02\xe8\xbf\xf20\x00\x00\x80\x01\x00\x00\x80\x00\x00\x00\x80\x02\x00\x00\x80\x01\x00\x00\x00\x01\x00\x00\x00!\x07\xf6l0\xa0}\xbc\xfda\xe7\xc5\xb6\xfa\xcfNl\'\xf9G\xba\xfa\xcb\xb3\xfc\x0e\xa2\x81\xe0\x16~n\x94\x8d\x1d\x00s\xc5\xda\n0\x00\x00\x80\x01\x00\x00\x80\x00\x00\x00\x80\x02\x00\x00\x80\x01\x00\x00\x00\x01\x00\x00\x00\x01\x06\'\x00\xc0$ |n:1\xc3+\xcb\x9e\xa2\x05ds")l[\xa3i6?\x13n\xf8\xeeZ\xcb!\xc8\xf9\xd5\x1eP\xadV\xb2\x00'
+    TAP_TREE_SIGNED_RECOV_PSBT_B64_SD = "cHNidP8BALQCAAAAAV1wmxLC1I2zhBvb/xz9D47r6Lj1KCL0xr1jqS3yTIX/AAAAAAD9////A0BCDwAAAAAAIgAgGtm2ZA4YoTas6xCsjIQq247clo23ri8+wy0TRq/dMwcgoQcAAAAAACJRIECbDgsZc6aw71iJhjnT+24fhkwwaQcBeQzAKLfYAyKH3YgHAAAAAAAiUSBb9VQQXYabMAChLSgfclyBxe/EyI9CbdVU55TeBJFyUgAAAAAAAQEr73MeAAAAAAAiUSCKMs95fYJ22tHaq0FOis38SPVg352JZymPeaMp80Thw0EUcR+2YZWT+8mC3xif1lDSG2K89yPT3b15N+QJrmqb6gT3BXv7e9eze4jSTr+PgvfiuCLkXs7bSOlAeCPQqaBnWEA2ywrNIfVsn4UqypABfNAdHb2LQhGi0Fjq66T7EiSZUP1ZBu5IzymUqdq6TcU0Vk/bZKBTFfrSGmqc7eXvuMTPIhXAsaE11SqVHgEA4sZMytjZklhNA1G52nt9TuLxytEmqAQlIHEftmGVk/vJgt8Yn9ZQ0htivPcj0929eTfkCa5qm+oErVaywCEWcR+2YZWT+8mC3xif1lDSG2K89yPT3b15N+QJrmqb6gQ9AfcFe/t717N7iNJOv4+C9+K4IuRezttI6UB4I9CpoGdYAui/8jAAAIABAACAAAAAgAIAAIAAAAAAAwAAACEWsaE11SqVHgEA4sZMytjZklhNA1G52nt9TuLxytEmqAQdAHPF2gowAACAAQAAgAAAAIACAACAAAAAAAMAAAABFyCxoTXVKpUeAQDixkzK2NmSWE0DUbnae31O4vHK0SaoBAEYIPcFe/t717N7iNJOv4+C9+K4IuRezttI6UB4I9CpoGdYAAABBSAKW1nBIe64L0ROVGgnKs1i/00dQfw0vFHmbClRL7ii6yEHCltZwSHuuC9ETlRoJyrNYv9NHUH8NLxR5mwpUS+4ousdAHPF2gowAACAAQAAgAAAAIACAACAAAAAAAUAAAAhBzQhjZ6UF5MpWGvX+p2I9RxsFXmTdcX5WVzqEL9sI9SDPQH4c8nsEnpDR7ITxGyJM02Y5MjTncnaEfjREP4ykNZk/QLov/IwAACAAQAAgAAAAIACAACAAAAAAAUAAAABBicAwCQgNCGNnpQXkylYa9f6nYj1HGwVeZN1xflZXOoQv2wj1IOtVrIAAQUg9mwwoH28/WHnxbb6z05sJ/lHuvrLs/wOooHgFn5ulI0hB3xuOjHDK8ueogVkcyIpbFujaTY/E2747lrLIcj51R5QPQG/fOp+3szycg7Rvc0A9sTswAU35VX/GbjO3AnH5rc6VALov/IwAACAAQAAgAAAAIACAACAAQAAAAEAAAAhB/ZsMKB9vP1h58W2+s9ObCf5R7r6y7P8DqKB4BZ+bpSNHQBzxdoKMAAAgAEAAIAAAACAAgAAgAEAAAABAAAAAQYnAMAkIHxuOjHDK8ueogVkcyIpbFujaTY/E2747lrLIcj51R5QrVayAA=="
 
     # TR expanding multisig - tr(tpubD6NzVbkrYhZ4YYQjuKXFp85eRGCk4oA94MXbbHJW6zNAibMfkwZh7JQNVHEhpcQYaRCUs3b5PhvKPKESGoAJptiLvF8Rm1jhoFsryyFuR1P/<0;1>/*,{and_v(v:multi_a(2,[73c5da0a/48h/1h/0h/2h]tpubDFH9dgzveyD8zTbPUFuLrGmCydNvxehyNdUXKJAQN8x4aZ4j6UZqGfnqFrD4NqyaTVGKbvEW54tsvPTK2UoSbCC1PJY8iCNiwTL3RWZEheQ/<2;3>/*,[02e8bff2/48h/1h/0h/2h]tpubDESmyzX6RMHRHvzxgLVXymd193CSYYT6C9M9wa4XK649tbAy2WeEvkPwBgoC7i76MypQxpuruUazQjqibbCogTZuENJX6YiuZ5Fy8sf7GNi/<2;3>/*,[8cb36b38/48h/1h/0h/2h]tpubDESTVwqbbaSoN2mPq7tcWkPBpRBkaEADrUzUhRTVnNef6oVn6w2PHL4zoUjUAJSPLJQRBetkgX4sDRcoaCyFHxqHGyWyaiV8REKDkh7zQac/<0;1>/*),older(6)),multi_a(2,[73c5da0a/48h/1h/0h/2h]tpubDFH9dgzveyD8zTbPUFuLrGmCydNvxehyNdUXKJAQN8x4aZ4j6UZqGfnqFrD4NqyaTVGKbvEW54tsvPTK2UoSbCC1PJY8iCNiwTL3RWZEheQ/<0;1>/*,[02e8bff2/48h/1h/0h/2h]tpubDESmyzX6RMHRHvzxgLVXymd193CSYYT6C9M9wa4XK649tbAy2WeEvkPwBgoC7i76MypQxpuruUazQjqibbCogTZuENJX6YiuZ5Fy8sf7GNi/<0;1>/*)})#6ga85u82
     # tb1p2v4cyx9503f69uc4k9fy35xrrh0znvlz6exsm6jsm082uym87hasr4urrx
@@ -209,15 +209,15 @@ def tdata(mocker):
     EXP_TR_MINIS_PSBT_B64 = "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"
     EXP_TR_MINIS_PSBT_UR_PSBT = UR("crypto-psbt", Types.psbt_to_cbor(EXP_TR_MINIS_PSBT))
 
-    SIGNED_EXP_TR_MINIS_PSBT = b'psbt\xff\x01\x00\xb4\x02\x00\x00\x00\x01\x7f\xca\x84\x9d\xd9\x85\xd8s\xa9Lz\xbd\x95\x05b\x1f<\xb1\xf3\x01:\x05j\xcda;\xc1\x8d\x88G\\\xf1\x00\x00\x00\x00\x00\xfd\xff\xff\xff\x03 \xa1\x07\x00\x00\x00\x00\x00"Q \x87\\?;;\x80\x10\xc0\xfe\x06\xe3\xdc\xcbj\xed\x00\xc4\x9a\r\x91?\x8d\xc3\x1a\xb1\xda%;\ne\x8a\x82@B\x0f\x00\x00\x00\x00\x00"Q \x8a2\xcfy}\x82v\xda\xd1\xda\xabAN\x8a\xcd\xfcH\xf5`\xdf\x9d\x89g)\x8fy\xa3)\xf3D\xe1\xc3\xda\x81\x07\x00\x00\x00\x00\x00"Q \x12Z\xa5\xd2\xc5\x8bR\xc8~\xbd\x8d\xbb\x1dK\r,\xea\x10\xf2\x16G\x98\x90g<\x88\xa4\x0cP\'\xff:\x00\x00\x00\x00\x00\x01\x01+\xe5n\x1e\x00\x00\x00\x00\x00"Q S+\x82\x18\xb4|S\xa2\xf3\x15\xb1RH\xd0\xc3\x1d\xde)\xb3\xe2\xd6M\r\xeaP\xdb\xce\xae\x13g\xf5\xfbA\x14R\xb1/\x9c\xc6\xcd5\x8b\x97\xfa\xa0\xf1\xd0\x92F\xe3&\xe1\x1d\x07o`\x0e\xa7pns\xb7<n\x12e\xcbN\x85\xff6c|k\x1a\xe4\xf9K\xd6S\xe7km58\xa6&=\x9b\xc4\x83\xe1\x98\xf8\xf6\x8d\xfdz@\x04<\xc8F"\x889\xc5\x99\xa5G\xff;\x8f\xdd\x18MVG;\xcf\x1f\xd1]\x1634\xa4\xb8D\x1a\x08\x92\n1N\xea\xdd\xcd\x86\x96\x96\x80\x02^W\x7f#\xc6s\xb4Lp\xb2\x02\x8fMx\xc5\x14vy\xf7\x86A\x14h\x95r\xe2\x8b\x0f\xed\xa9\xd6\x98\x1c\x027\xd9\xe5\xde\xdb\xfe\xc1m\xe7\x14?h\n\x02\xed]\x15\x9fu\x87W\xbbd\x83\x10\xd8\xec\xd4H\x13\xda\x12\xc0!jXcWp\x08o\\/^j?\x182\x85U\xc4\xa9@\xf9:GjU\xfb$9\xa8>\xc8\xf3\xde@f\x8b\x87\x96I\x17\xe7\xaa\xc8y\xeb\x97\xf9GSX:\xf5+\x11eJ\x9bx\x18x\xaa\x1ax\xb8\x1d\xe9R\x0e\xe2jK\x8e\xadr\xcd\xc5VV\x1f\t\x11\xad\xcf\x93\x00\x00\x00\x00'
-    SIGNED_EXP_TR_MINIS_PSBT_B43 = "4TT$EW2BC750K0.EQ*OESR*TGYF.-DD/LNKXNKCH-6XECST3IQQE+:F6.Y/0JLF7F+GJN5RT*NFF:IV5+NZPT63T2:7-N/5Z67XO/QU*-Y5A/*5HX89U7DJWQ0I-6YIYT15-50EHV:4HD0T5J+M:FBO80S+V8R.NKPC86Y:EM/J8WSHFX$S$IQD.Q0/GQHLNY$R8$MRS6V*Y5VE6TMNMZU4$$AL/0P1*0VIWH:F5SI/UIRS46O64DL:VURGAY39L/FWKSPR9FWE6I43KBC27/1GSJN+FXOX*:Q3O-6BYTXWK5Z93Y3979VKYOP8VE/EQ6XUV14$J06O.NMPACBX/N.2-V+ODBBY-R8.6NPDSYJ:/XX0RWZ2:*P.BRF+9C*XQT.LBNN-DVA7.Q14LGOOENSM/I6$43M5271UL/Q+HM.-9-HV2:4Q6+WMP*IOWFIN.CA0ZR/414P7Y8$J41RYF11YMQ8.+8CFL:*W43S$DBC$JHKG8G*8UW*QTJ9R:JR42.W0DZ2RUW+MWIJ/YG6:XVR8V$594TU0QO0PDG-AAFEA+S/1ONG*05SNXP29T34$:-0OMFMUL:ZN330:GFKIT9RVMO$FT+Y8/*1C9JTU61R5661+-.WZ.U/8F9F:9ECFSHWS4$Z4-T*NK1LYPB1P7JJ8MJYD/6L+8.+/RZ6JGM$14Q$AA+*G29W$3.7OZMAH$HYVXUC9$NLMLYXG1352L..SF-+F-Q573B7*"
-    SIGNED_EXP_TR_MINIS_PSBT_B58 = "yBmUhxPER5LACMorWNH5G7qrTgLkwgd6sudwBgzFT78eurc9c2xwb7bhjyY7codASWJZsTU7tAAo51pgQMghHf64iBgA4V18jHKvEUSV9c47uTVoug7uZsx6DxcSSCnduUrh9L5oxoScPMkBR2dUjkEJYL9tJfZdtfztPy8m2MP587kj375NhNu3vHPb5mNrDaLtLC2rh5DZ6cASa4Vt1taRtpGLquwJE9NPQ7V6eEYvhpagxZvCvErNQZaSnhQQ3hgbHQgwQegmHehkXpVLTV3NqLh3uEWUosqNNhZesCRP9BTwp41dGETHi2Ksz8YRmjnyoFrL8g6xrX4j4YCMxkmf2tXY1XCPdMaLPJAmKu9f8o9MdJQrzHJCi6VuuvkfBKG6R9MAAPPkWE1Prj3GicD4aU7wWmo8A7eRZPpHbxwWxC3DMgveT4XPsGpe3MyMkzs6yG3Wfi3v5ae47oLhQuKexbwzDHtcNcNYsocS3d1fEAMW3SshGYpBzSY5YJiPX2JUZJ3Hr7QchnZmvAh37LAJRHHWELufq3xHpkGaWUExomR26eVFWyMwLjvpgUGxkuET9u4ByTwx1SWbygqmmtUsv15yLcnuoeuGVJr6KutdoWRShLdUDYQ8iHXgxSWFfMre75Ac6Ko9xzaarwKvGPcSxjtA18ZbyHyeP7xoYumZ"
-    SIGNED_EXP_TR_MINIS_PSBT_B64 = "cHNidP8BALQCAAAAAX/KhJ3ZhdhzqUx6vZUFYh88sfMBOgVqzWE7wY2IR1zxAAAAAAD9////AyChBwAAAAAAIlEgh1w/OzuAEMD+BuPcy2rtAMSaDZE/jcMasdolOwplioJAQg8AAAAAACJRIIoyz3l9gnba0dqrQU6KzfxI9WDfnYlnKY95oynzROHD2oEHAAAAAAAiUSASWqXSxYtSyH69jbsdSw0s6hDyFkeYkGc8iKQMUCf/OgAAAAAAAQEr5W4eAAAAAAAiUSBTK4IYtHxTovMVsVJI0MMd3imz4tZNDepQ286uE2f1+0EUUrEvnMbNNYuX+qDx0JJG4ybhHQdvYA6ncG5ztzxuEmXLToX/NmN8axrk+UvWU+drbTU4piY9m8SD4Zj49o39ekAEPMhGIog5xZmlR/87j90YTVZHO88f0V0WMzSkuEQaCJIKMU7q3c2GlpaAAl5XfyPGc7RMcLICj014xRR2efeGQRRolXLiiw/tqdaYHAI32eXe2/7BbecUP2gKAu1dFZ91h1e7ZIMQ2OzUSBPaEsAhalhjV3AIb1wvXmo/GDKFVcSpQPk6R2pV+yQ5qD7I895AZouHlkkX56rIeeuX+UdTWDr1KxFlSpt4GHiqGni4HelSDuJqS46tcs3FVlYfCRGtz5MAAAAA"
+    SIGNED_EXP_TR_MINIS_PSBT = b'psbt\xff\x01\x00\xb4\x02\x00\x00\x00\x01\x7f\xca\x84\x9d\xd9\x85\xd8s\xa9Lz\xbd\x95\x05b\x1f<\xb1\xf3\x01:\x05j\xcda;\xc1\x8d\x88G\\\xf1\x00\x00\x00\x00\x00\xfd\xff\xff\xff\x03 \xa1\x07\x00\x00\x00\x00\x00"Q \x87\\?;;\x80\x10\xc0\xfe\x06\xe3\xdc\xcbj\xed\x00\xc4\x9a\r\x91?\x8d\xc3\x1a\xb1\xda%;\ne\x8a\x82@B\x0f\x00\x00\x00\x00\x00"Q \x8a2\xcfy}\x82v\xda\xd1\xda\xabAN\x8a\xcd\xfcH\xf5`\xdf\x9d\x89g)\x8fy\xa3)\xf3D\xe1\xc3\xda\x81\x07\x00\x00\x00\x00\x00"Q \x12Z\xa5\xd2\xc5\x8bR\xc8~\xbd\x8d\xbb\x1dK\r,\xea\x10\xf2\x16G\x98\x90g<\x88\xa4\x0cP\'\xff:\x00\x00\x00\x00\x00\x01\x01+\xe5n\x1e\x00\x00\x00\x00\x00"Q S+\x82\x18\xb4|S\xa2\xf3\x15\xb1RH\xd0\xc3\x1d\xde)\xb3\xe2\xd6M\r\xeaP\xdb\xce\xae\x13g\xf5\xfbA\x14R\xb1/\x9c\xc6\xcd5\x8b\x97\xfa\xa0\xf1\xd0\x92F\xe3&\xe1\x1d\x07o`\x0e\xa7pns\xb7<n\x12e\xcbN\x85\xff6c|k\x1a\xe4\xf9K\xd6S\xe7km58\xa6&=\x9b\xc4\x83\xe1\x98\xf8\xf6\x8d\xfdz@\x8f^\xa1\x97P\x01\xa8!\xe1\x02\xf6\x94\x1e\xa8\xef\xb4\xde\x10\x0fD\x9a\xbc\x9c\x9a\xa8\xcf\xa3?\xfa\xca\xcb\x89\x87\xc3\xdd\xb7\xb7\x17\xdc\xb1\x85\x02(\xff:\xb9\x17\xe8Z\xe7\xb6&{r\x125\xba,\xe3\xff{fH\xfeA\x14h\x95r\xe2\x8b\x0f\xed\xa9\xd6\x98\x1c\x027\xd9\xe5\xde\xdb\xfe\xc1m\xe7\x14?h\n\x02\xed]\x15\x9fu\x87W\xbbd\x83\x10\xd8\xec\xd4H\x13\xda\x12\xc0!jXcWp\x08o\\/^j?\x182\x85U\xc4\xa9@\xe2;\xcb/\xdeb\x85p\x91\x81\xc5yC\xdaG\xc1\xe2\xfd\x1c*\xe0\xb8\x91|)#q\x97c\xf9@\xb0C\x14%$\xe2\xb1\x05\x97@PX\n\xa2\xd7\xd2tnkt\x86u\xa4\x11i\xb0\xd0H\x9a(E\x83\xb0\x00\x00\x00\x00'
+    SIGNED_EXP_TR_MINIS_PSBT_B43 = "4TT$EW2BC750K0.EQ*OESR*TGYF.-DD/LNKXNKCH-6XECST3IQQE+:F6.Y/0JLF7F+GJN5RT*NFF:IV5+NZPT63T2:7-N/5Z67XO/QU*-Y5A/*5HX89U7DJWQ0I-6YIYT15-50EHV:4HD0T5J+M:FBO80S+V8R.NKPC86Y:EM/J8WSHFX$S$IQD.Q0/GQHLNY$R8$MRS6V*Y5VE6TMNMZU4$$AL/0P1*0VIWH:F5SI/UIRS46O64DL:VURGAY39L/FWKSPR9FWE6I43KBC27/1GSJN+FXOX*:Q3O-6BYTXWK5Z93Y3979VKYOP8VE/EQ6XUV14$J06O.NMPACBX/N.2-V+ODBBY-R8.6NPDSYJ:/XX0RWZ2:*P.BRF+9C*XQT.LBNN-DVA7.Q14LGOOENSM/I6$43M5271UL/Q+HM.-9-HV2:4Q6+WMP*IOWFK+IRROS5GNS75:NII9Y$LCU0OZ.DG1YU6C5CKRH1GV1XVWR1ZJ4JL5G6010$GG1QESBG:L:-MNGMM0CRG520YN:3M9HC1W$32D.8VFCQ*1KZK56NWTQNR.M83HUDGEF+ZLK*U-QKN9+7*2*W/9$M+1U-4L4/ERSYTP+BQL8/Z/973W2RM8YTPPVB40R:XY.5CROP:O+4G87M$+:NVI2S.5OUV*IXOVBAM8$K*9J5OV6TSDH+EB//06ACB+NQOMZFL18440:O2J4FP*OIVYPBL0XJ:MMCY2EGDK8*X8"
+    SIGNED_EXP_TR_MINIS_PSBT_B58 = "yBmUhxPER5LACMorWNH5G7qrTgLkwgd6sudwBgzFT78eurc9c2xwb7bhjyY7codASWJZsTU7tAAo51pgQMghHf64iBgA4V18jHKvEUSV9c47uTVoug7uZsx6DxcSSCnduUrh9L5oxoScPMkBR2dUjkEJYL9tJfZdtfztPy8m2MP587kj375NhNu3vHPb5mNrDaLtLC2rh5DZ6cASa4Vt1taRtpGLquwJE9NPQ7V6eEYvhpagxZvCvErNQZaSnhQQ3hgbHQgwQegmHehkXpVLTV3NqLh3uEWUosqNNhZesCRP9BTwp41dGETHi2Ksz8YRmjnyoFrL8g6xrX4j4YCMxkmf2tXY1XCPdMaLPJAmKu9f8o9MdJQrzHJCi6VuuvkfBKG6R9MAAPPkWE1Prj3GicD4aU7wixjeWqGaYCuy6oQ6pWBYGKjF6iGcQ6aKuMjg9jbdQwsUAvsHoLQj52MuwiiC7m9XBUTLG2A2rZ77XwToxSFgqFhi3ZDv5YCjk7Zk4GCkZSgSQ3Dr7ZhjKULU33jDBMDdCXm2os5jFJZp9BDyQwKfzBxX1jyf6ExC9k4PApVtsHkqPTxzsCUMSNm7QymQBYXdWqVY6aWiByAp2CGFgBh1GvNRMHWLAReUsFsX2CmavW4Us8mnVP9FQtt7PZiwKW6WbHjcqz94oadLEQDM"
+    SIGNED_EXP_TR_MINIS_PSBT_B64 = "cHNidP8BALQCAAAAAX/KhJ3ZhdhzqUx6vZUFYh88sfMBOgVqzWE7wY2IR1zxAAAAAAD9////AyChBwAAAAAAIlEgh1w/OzuAEMD+BuPcy2rtAMSaDZE/jcMasdolOwplioJAQg8AAAAAACJRIIoyz3l9gnba0dqrQU6KzfxI9WDfnYlnKY95oynzROHD2oEHAAAAAAAiUSASWqXSxYtSyH69jbsdSw0s6hDyFkeYkGc8iKQMUCf/OgAAAAAAAQEr5W4eAAAAAAAiUSBTK4IYtHxTovMVsVJI0MMd3imz4tZNDepQ286uE2f1+0EUUrEvnMbNNYuX+qDx0JJG4ybhHQdvYA6ncG5ztzxuEmXLToX/NmN8axrk+UvWU+drbTU4piY9m8SD4Zj49o39ekCPXqGXUAGoIeEC9pQeqO+03hAPRJq8nJqoz6M/+srLiYfD3be3F9yxhQIo/zq5F+ha57Yme3ISNbos4/97Zkj+QRRolXLiiw/tqdaYHAI32eXe2/7BbecUP2gKAu1dFZ91h1e7ZIMQ2OzUSBPaEsAhalhjV3AIb1wvXmo/GDKFVcSpQOI7yy/eYoVwkYHFeUPaR8Hi/Rwq4LiRfCkjcZdj+UCwQxQlJOKxBZdAUFgKotfSdG5rdIZ1pBFpsNBImihFg7AAAAAA"
     SIGNED_EXP_TR_MINIS_PSBT_UR_PSBT = UR(
         "crypto-psbt", Types.psbt_to_cbor(SIGNED_EXP_TR_MINIS_PSBT)
     )
-    SIGNED_EXP_TR_MINIS_PSBT_SD = b'psbt\xff\x01\x00\xb4\x02\x00\x00\x00\x01\x7f\xca\x84\x9d\xd9\x85\xd8s\xa9Lz\xbd\x95\x05b\x1f<\xb1\xf3\x01:\x05j\xcda;\xc1\x8d\x88G\\\xf1\x00\x00\x00\x00\x00\xfd\xff\xff\xff\x03 \xa1\x07\x00\x00\x00\x00\x00"Q \x87\\?;;\x80\x10\xc0\xfe\x06\xe3\xdc\xcbj\xed\x00\xc4\x9a\r\x91?\x8d\xc3\x1a\xb1\xda%;\ne\x8a\x82@B\x0f\x00\x00\x00\x00\x00"Q \x8a2\xcfy}\x82v\xda\xd1\xda\xabAN\x8a\xcd\xfcH\xf5`\xdf\x9d\x89g)\x8fy\xa3)\xf3D\xe1\xc3\xda\x81\x07\x00\x00\x00\x00\x00"Q \x12Z\xa5\xd2\xc5\x8bR\xc8~\xbd\x8d\xbb\x1dK\r,\xea\x10\xf2\x16G\x98\x90g<\x88\xa4\x0cP\'\xff:\x00\x00\x00\x00\x00\x01\x01+\xe5n\x1e\x00\x00\x00\x00\x00"Q S+\x82\x18\xb4|S\xa2\xf3\x15\xb1RH\xd0\xc3\x1d\xde)\xb3\xe2\xd6M\r\xeaP\xdb\xce\xae\x13g\xf5\xfbA\x14R\xb1/\x9c\xc6\xcd5\x8b\x97\xfa\xa0\xf1\xd0\x92F\xe3&\xe1\x1d\x07o`\x0e\xa7pns\xb7<n\x12e\xcbN\x85\xff6c|k\x1a\xe4\xf9K\xd6S\xe7km58\xa6&=\x9b\xc4\x83\xe1\x98\xf8\xf6\x8d\xfdz@\x04<\xc8F"\x889\xc5\x99\xa5G\xff;\x8f\xdd\x18MVG;\xcf\x1f\xd1]\x1634\xa4\xb8D\x1a\x08\x92\n1N\xea\xdd\xcd\x86\x96\x96\x80\x02^W\x7f#\xc6s\xb4Lp\xb2\x02\x8fMx\xc5\x14vy\xf7\x86A\x14h\x95r\xe2\x8b\x0f\xed\xa9\xd6\x98\x1c\x027\xd9\xe5\xde\xdb\xfe\xc1m\xe7\x14?h\n\x02\xed]\x15\x9fu\x87W\xbbd\x83\x10\xd8\xec\xd4H\x13\xda\x12\xc0!jXcWp\x08o\\/^j?\x182\x85U\xc4\xa9@\xf9:GjU\xfb$9\xa8>\xc8\xf3\xde@f\x8b\x87\x96I\x17\xe7\xaa\xc8y\xeb\x97\xf9GSX:\xf5+\x11eJ\x9bx\x18x\xaa\x1ax\xb8\x1d\xe9R\x0e\xe2jK\x8e\xadr\xcd\xc5VV\x1f\t\x11\xad\xcf\x93B\x15\xc1\x12\x97\x80=D@o\x05S\xab\xcbu\x93h\xb7\xb05\r\xa3\xa6!\x04[G\x8dtVX\x87\xaan\x99W\xbbd\x83\x10\xd8\xec\xd4H\x13\xda\x12\xc0!jXcWp\x08o\\/^j?\x182\x85U\xc4\xa9k R\xb1/\x9c\xc6\xcd5\x8b\x97\xfa\xa0\xf1\xd0\x92F\xe3&\xe1\x1d\x07o`\x0e\xa7pns\xb7<n\x12e\xac w\xb7\xdf\x08\xb0a\xca\xeb\xa5\xc0\xc4YE\x16q\x88 \x00\xdaG\x12\x9aWN6C\r\xa4\xfb\xa7\xe4A\xba \x12q\x1a\x15(m\xd0<\'G\xfb\x13\xb5h\x9aq$\xbcE11\xfc\x13D\xce\xc7\xfa\xc4\x82\xe9\x1b\xdd\xbaR\x9dV\xb2\xc0B\x15\xc1\x12\x97\x80=D@o\x05S\xab\xcbu\x93h\xb7\xb05\r\xa3\xa6!\x04[G\x8dtVX\x87\xaan\x99\xcbN\x85\xff6c|k\x1a\xe4\xf9K\xd6S\xe7km58\xa6&=\x9b\xc4\x83\xe1\x98\xf8\xf6\x8d\xfdzG h\x95r\xe2\x8b\x0f\xed\xa9\xd6\x98\x1c\x027\xd9\xe5\xde\xdb\xfe\xc1m\xe7\x14?h\n\x02\xed]\x15\x9fu\x87\xac ,\xc4Rd\x176!k\xcaX\x9c\x0c\xc1\x018\xddWsSu3\x98\xb3\x12\x9c\x15\x1a\xf4\x7f\xf96\x92\xbaR\x9c\xc0!\x16\x12q\x1a\x15(m\xd0<\'G\xfb\x13\xb5h\x9aq$\xbcE11\xfc\x13D\xce\xc7\xfa\xc4\x82\xe9\x1b\xdd=\x01\xcbN\x85\xff6c|k\x1a\xe4\xf9K\xd6S\xe7km58\xa6&=\x9b\xc4\x83\xe1\x98\xf8\xf6\x8d\xfdz\x8c\xb3k80\x00\x00\x80\x01\x00\x00\x80\x00\x00\x00\x80\x02\x00\x00\x80\x00\x00\x00\x00\x01\x00\x00\x00!\x16\x12\x97\x80=D@o\x05S\xab\xcbu\x93h\xb7\xb05\r\xa3\xa6!\x04[G\x8dtVX\x87\xaan\x99\r\x00|F\x1e]\x00\x00\x00\x00\x01\x00\x00\x00!\x16,\xc4Rd\x176!k\xcaX\x9c\x0c\xc1\x018\xddWsSu3\x98\xb3\x12\x9c\x15\x1a\xf4\x7f\xf96\x92=\x01W\xbbd\x83\x10\xd8\xec\xd4H\x13\xda\x12\xc0!jXcWp\x08o\\/^j?\x182\x85U\xc4\xa9\x02\xe8\xbf\xf20\x00\x00\x80\x01\x00\x00\x80\x00\x00\x00\x80\x02\x00\x00\x80\x00\x00\x00\x00\x01\x00\x00\x00!\x16R\xb1/\x9c\xc6\xcd5\x8b\x97\xfa\xa0\xf1\xd0\x92F\xe3&\xe1\x1d\x07o`\x0e\xa7pns\xb7<n\x12e=\x01\xcbN\x85\xff6c|k\x1a\xe4\xf9K\xd6S\xe7km58\xa6&=\x9b\xc4\x83\xe1\x98\xf8\xf6\x8d\xfdzs\xc5\xda\n0\x00\x00\x80\x01\x00\x00\x80\x00\x00\x00\x80\x02\x00\x00\x80\x02\x00\x00\x00\x01\x00\x00\x00!\x16h\x95r\xe2\x8b\x0f\xed\xa9\xd6\x98\x1c\x027\xd9\xe5\xde\xdb\xfe\xc1m\xe7\x14?h\n\x02\xed]\x15\x9fu\x87=\x01W\xbbd\x83\x10\xd8\xec\xd4H\x13\xda\x12\xc0!jXcWp\x08o\\/^j?\x182\x85U\xc4\xa9s\xc5\xda\n0\x00\x00\x80\x01\x00\x00\x80\x00\x00\x00\x80\x02\x00\x00\x80\x00\x00\x00\x00\x01\x00\x00\x00!\x16w\xb7\xdf\x08\xb0a\xca\xeb\xa5\xc0\xc4YE\x16q\x88 \x00\xdaG\x12\x9aWN6C\r\xa4\xfb\xa7\xe4A=\x01\xcbN\x85\xff6c|k\x1a\xe4\xf9K\xd6S\xe7km58\xa6&=\x9b\xc4\x83\xe1\x98\xf8\xf6\x8d\xfdz\x02\xe8\xbf\xf20\x00\x00\x80\x01\x00\x00\x80\x00\x00\x00\x80\x02\x00\x00\x80\x02\x00\x00\x00\x01\x00\x00\x00\x01\x17 \x12\x97\x80=D@o\x05S\xab\xcbu\x93h\xb7\xb05\r\xa3\xa6!\x04[G\x8dtVX\x87\xaan\x99\x01\x18 \x97J\x82\x1dSk\x03O\xd0\xce\xdf~\xfbw0\x83\xccb\xfcY\x06_L\x9b\xd3|\xd3\xb7\xcd\\\x9b3\x00\x01\x05 \xb2\x8d\xb420\x90=\xed\x82\xf8\xdf\xe3\xa3\xd5\xae\xe3\xbe\xad\x88\xe3o\xa9\xb0\xe6x\x90\xf3W\xbeo\xee#!\x07q\x1f\xb6a\x95\x93\xfb\xc9\x82\xdf\x18\x9f\xd6P\xd2\x1bb\xbc\xf7#\xd3\xdd\xbdy7\xe4\t\xaej\x9b\xea\x04=\x01Br\xf1\xe7\xf2\xd3\\|\xaf\x01\xc6\x11\x820\xde\x0e]BaL|&\x8b`\x993\x8b\\\x82S\x0e\xb8\x02\xe8\xbf\xf20\x00\x00\x80\x01\x00\x00\x80\x00\x00\x00\x80\x02\x00\x00\x80\x00\x00\x00\x00\x03\x00\x00\x00!\x07\x8d\x14\xa0!lo\xaf\x02(\xba\xba\x88\x96\xfd-k\x8a\xea\x06\x80\xcf\xe7\x16\xe5\xd0L\x9e1Q\x82\xefl=\x01[m\x83v\xc1v\xdcT\xa5/,-\xa4\x0ci=\xf4\xd9\xd18\xe0O\x96\x829\x87\x9b\x9c\x96Dt\xaas\xc5\xda\n0\x00\x00\x80\x01\x00\x00\x80\x00\x00\x00\x80\x02\x00\x00\x80\x02\x00\x00\x00\x03\x00\x00\x00!\x07\x93L3\xca\x11c(=\xc5\xed\x8aRl\xfez\xd3\x9e\xea\xce)\x0c\x8c\xe2\xffy\x03`[\xea\x7f?.=\x01[m\x83v\xc1v\xdcT\xa5/,-\xa4\x0ci=\xf4\xd9\xd18\xe0O\x96\x829\x87\x9b\x9c\x96Dt\xaa\x02\xe8\xbf\xf20\x00\x00\x80\x01\x00\x00\x80\x00\x00\x00\x80\x02\x00\x00\x80\x02\x00\x00\x00\x03\x00\x00\x00!\x07\xb1\xa15\xd5*\x95\x1e\x01\x00\xe2\xc6L\xca\xd8\xd9\x92XM\x03Q\xb9\xda{}N\xe2\xf1\xca\xd1&\xa8\x04=\x01Br\xf1\xe7\xf2\xd3\\|\xaf\x01\xc6\x11\x820\xde\x0e]BaL|&\x8b`\x993\x8b\\\x82S\x0e\xb8s\xc5\xda\n0\x00\x00\x80\x01\x00\x00\x80\x00\x00\x00\x80\x02\x00\x00\x80\x00\x00\x00\x00\x03\x00\x00\x00!\x07\xb2\x8d\xb420\x90=\xed\x82\xf8\xdf\xe3\xa3\xd5\xae\xe3\xbe\xad\x88\xe3o\xa9\xb0\xe6x\x90\xf3W\xbeo\xee#\r\x00|F\x1e]\x00\x00\x00\x00\x03\x00\x00\x00!\x07\xb7O\xab\x0f\xe3{\x8b\xac\x8a7$\x9cH\xf6x\xd9f\xbe\x8a\x97\xc6~\x17\x91\x97j\x0f\x00\x0f"\xd52=\x01[m\x83v\xc1v\xdcT\xa5/,-\xa4\x0ci=\xf4\xd9\xd18\xe0O\x96\x829\x87\x9b\x9c\x96Dt\xaa\x8c\xb3k80\x00\x00\x80\x01\x00\x00\x80\x00\x00\x00\x80\x02\x00\x00\x80\x00\x00\x00\x00\x03\x00\x00\x00\x01\x06\xb6\x01\xc0F \xb1\xa15\xd5*\x95\x1e\x01\x00\xe2\xc6L\xca\xd8\xd9\x92XM\x03Q\xb9\xda{}N\xe2\xf1\xca\xd1&\xa8\x04\xac q\x1f\xb6a\x95\x93\xfb\xc9\x82\xdf\x18\x9f\xd6P\xd2\x1bb\xbc\xf7#\xd3\xdd\xbdy7\xe4\t\xaej\x9b\xea\x04\xbaR\x9c\x01\xc0j \x8d\x14\xa0!lo\xaf\x02(\xba\xba\x88\x96\xfd-k\x8a\xea\x06\x80\xcf\xe7\x16\xe5\xd0L\x9e1Q\x82\xefl\xac \x93L3\xca\x11c(=\xc5\xed\x8aRl\xfez\xd3\x9e\xea\xce)\x0c\x8c\xe2\xffy\x03`[\xea\x7f?.\xba \xb7O\xab\x0f\xe3{\x8b\xac\x8a7$\x9cH\xf6x\xd9f\xbe\x8a\x97\xc6~\x17\x91\x97j\x0f\x00\x0f"\xd52\xbaR\x9dV\xb2\x00\x00\x01\x05 \x05/\x9b\x92\xfe\x84)\xe3L\x1c\x11\x07\x7f`!\x8c.\n\xaa\x84\xe3\xf2\xec|\xe26\x0e\xb4\x9b\xe550!\x07\x05/\x9b\x92\xfe\x84)\xe3L\x1c\x11\x07\x7f`!\x8c.\n\xaa\x84\xe3\xf2\xec|\xe26\x0e\xb4\x9b\xe550\r\x00|F\x1e]\x01\x00\x00\x00\x01\x00\x00\x00!\x07i\x94\x0c\x81\xcd\xb2\x17\xab\x86A\xc8\xbb!\x9fL\xad\xc9\r\xf1J\xa5\xc1l11\xac\xb7\x9f|\x11\xb4\xf6=\x01\xd6\xa0\xf1\xa1\x89\xe3\x84\t\xbe\xcaV\xd7\x97g/e\xb3\x7f\x99{\x8b)\x9axZ\xeb\x06\x9e\x13\xdft\xe2\x02\xe8\xbf\xf20\x00\x00\x80\x01\x00\x00\x80\x00\x00\x00\x80\x02\x00\x00\x80\x03\x00\x00\x00\x01\x00\x00\x00!\x07|n:1\xc3+\xcb\x9e\xa2\x05ds")l[\xa3i6?\x13n\xf8\xeeZ\xcb!\xc8\xf9\xd5\x1eP=\x01\x08\xbeb^\x87gy\x83fF\xa6T\xed\x08\xca|C\x11\x9b\x03EP\x98\x14\xa0O\xde\x066\x7f\xfb\x08\x02\xe8\xbf\xf20\x00\x00\x80\x01\x00\x00\x80\x00\x00\x00\x80\x02\x00\x00\x80\x01\x00\x00\x00\x01\x00\x00\x00!\x07\x9b\x105\xbc\xba\x1b\x96o\xff6\xa2\xc1\xb1R7\xbc\x99Q\xb9\x91Zr\xbd\xf4%/\xae_\x9a\x08\xb5\xff=\x01\xd6\xa0\xf1\xa1\x89\xe3\x84\t\xbe\xcaV\xd7\x97g/e\xb3\x7f\x99{\x8b)\x9axZ\xeb\x06\x9e\x13\xdft\xe2\x8c\xb3k80\x00\x00\x80\x01\x00\x00\x80\x00\x00\x00\x80\x02\x00\x00\x80\x01\x00\x00\x00\x01\x00\x00\x00!\x07\xe6r\x85\xe7\\\x8a\xe5tB\x90\xef\xdf-C\x14\x8a\x8a\xd3{\xda[!\xf3\x89\xf1X;\xa6\xe6(\x96\xee=\x01\xd6\xa0\xf1\xa1\x89\xe3\x84\t\xbe\xcaV\xd7\x97g/e\xb3\x7f\x99{\x8b)\x9axZ\xeb\x06\x9e\x13\xdft\xe2s\xc5\xda\n0\x00\x00\x80\x01\x00\x00\x80\x00\x00\x00\x80\x02\x00\x00\x80\x03\x00\x00\x00\x01\x00\x00\x00!\x07\xf6l0\xa0}\xbc\xfda\xe7\xc5\xb6\xfa\xcfNl\'\xf9G\xba\xfa\xcb\xb3\xfc\x0e\xa2\x81\xe0\x16~n\x94\x8d=\x01\x08\xbeb^\x87gy\x83fF\xa6T\xed\x08\xca|C\x11\x9b\x03EP\x98\x14\xa0O\xde\x066\x7f\xfb\x08s\xc5\xda\n0\x00\x00\x80\x01\x00\x00\x80\x00\x00\x00\x80\x02\x00\x00\x80\x01\x00\x00\x00\x01\x00\x00\x00\x01\x06\xb6\x01\xc0F \xf6l0\xa0}\xbc\xfda\xe7\xc5\xb6\xfa\xcfNl\'\xf9G\xba\xfa\xcb\xb3\xfc\x0e\xa2\x81\xe0\x16~n\x94\x8d\xac |n:1\xc3+\xcb\x9e\xa2\x05ds")l[\xa3i6?\x13n\xf8\xeeZ\xcb!\xc8\xf9\xd5\x1eP\xbaR\x9c\x01\xc0j \xe6r\x85\xe7\\\x8a\xe5tB\x90\xef\xdf-C\x14\x8a\x8a\xd3{\xda[!\xf3\x89\xf1X;\xa6\xe6(\x96\xee\xac i\x94\x0c\x81\xcd\xb2\x17\xab\x86A\xc8\xbb!\x9fL\xad\xc9\r\xf1J\xa5\xc1l11\xac\xb7\x9f|\x11\xb4\xf6\xba \x9b\x105\xbc\xba\x1b\x96o\xff6\xa2\xc1\xb1R7\xbc\x99Q\xb9\x91Zr\xbd\xf4%/\xae_\x9a\x08\xb5\xff\xbaR\x9dV\xb2\x00'
-    SIGNED_EXP_TR_MINIS_PSBT_B64_SD = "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"
+    SIGNED_EXP_TR_MINIS_PSBT_SD = b'psbt\xff\x01\x00\xb4\x02\x00\x00\x00\x01\x7f\xca\x84\x9d\xd9\x85\xd8s\xa9Lz\xbd\x95\x05b\x1f<\xb1\xf3\x01:\x05j\xcda;\xc1\x8d\x88G\\\xf1\x00\x00\x00\x00\x00\xfd\xff\xff\xff\x03 \xa1\x07\x00\x00\x00\x00\x00"Q \x87\\?;;\x80\x10\xc0\xfe\x06\xe3\xdc\xcbj\xed\x00\xc4\x9a\r\x91?\x8d\xc3\x1a\xb1\xda%;\ne\x8a\x82@B\x0f\x00\x00\x00\x00\x00"Q \x8a2\xcfy}\x82v\xda\xd1\xda\xabAN\x8a\xcd\xfcH\xf5`\xdf\x9d\x89g)\x8fy\xa3)\xf3D\xe1\xc3\xda\x81\x07\x00\x00\x00\x00\x00"Q \x12Z\xa5\xd2\xc5\x8bR\xc8~\xbd\x8d\xbb\x1dK\r,\xea\x10\xf2\x16G\x98\x90g<\x88\xa4\x0cP\'\xff:\x00\x00\x00\x00\x00\x01\x01+\xe5n\x1e\x00\x00\x00\x00\x00"Q S+\x82\x18\xb4|S\xa2\xf3\x15\xb1RH\xd0\xc3\x1d\xde)\xb3\xe2\xd6M\r\xeaP\xdb\xce\xae\x13g\xf5\xfbA\x14R\xb1/\x9c\xc6\xcd5\x8b\x97\xfa\xa0\xf1\xd0\x92F\xe3&\xe1\x1d\x07o`\x0e\xa7pns\xb7<n\x12e\xcbN\x85\xff6c|k\x1a\xe4\xf9K\xd6S\xe7km58\xa6&=\x9b\xc4\x83\xe1\x98\xf8\xf6\x8d\xfdz@\x8f^\xa1\x97P\x01\xa8!\xe1\x02\xf6\x94\x1e\xa8\xef\xb4\xde\x10\x0fD\x9a\xbc\x9c\x9a\xa8\xcf\xa3?\xfa\xca\xcb\x89\x87\xc3\xdd\xb7\xb7\x17\xdc\xb1\x85\x02(\xff:\xb9\x17\xe8Z\xe7\xb6&{r\x125\xba,\xe3\xff{fH\xfeA\x14h\x95r\xe2\x8b\x0f\xed\xa9\xd6\x98\x1c\x027\xd9\xe5\xde\xdb\xfe\xc1m\xe7\x14?h\n\x02\xed]\x15\x9fu\x87W\xbbd\x83\x10\xd8\xec\xd4H\x13\xda\x12\xc0!jXcWp\x08o\\/^j?\x182\x85U\xc4\xa9@\xe2;\xcb/\xdeb\x85p\x91\x81\xc5yC\xdaG\xc1\xe2\xfd\x1c*\xe0\xb8\x91|)#q\x97c\xf9@\xb0C\x14%$\xe2\xb1\x05\x97@PX\n\xa2\xd7\xd2tnkt\x86u\xa4\x11i\xb0\xd0H\x9a(E\x83\xb0B\x15\xc1\x12\x97\x80=D@o\x05S\xab\xcbu\x93h\xb7\xb05\r\xa3\xa6!\x04[G\x8dtVX\x87\xaan\x99W\xbbd\x83\x10\xd8\xec\xd4H\x13\xda\x12\xc0!jXcWp\x08o\\/^j?\x182\x85U\xc4\xa9k R\xb1/\x9c\xc6\xcd5\x8b\x97\xfa\xa0\xf1\xd0\x92F\xe3&\xe1\x1d\x07o`\x0e\xa7pns\xb7<n\x12e\xac w\xb7\xdf\x08\xb0a\xca\xeb\xa5\xc0\xc4YE\x16q\x88 \x00\xdaG\x12\x9aWN6C\r\xa4\xfb\xa7\xe4A\xba \x12q\x1a\x15(m\xd0<\'G\xfb\x13\xb5h\x9aq$\xbcE11\xfc\x13D\xce\xc7\xfa\xc4\x82\xe9\x1b\xdd\xbaR\x9dV\xb2\xc0B\x15\xc1\x12\x97\x80=D@o\x05S\xab\xcbu\x93h\xb7\xb05\r\xa3\xa6!\x04[G\x8dtVX\x87\xaan\x99\xcbN\x85\xff6c|k\x1a\xe4\xf9K\xd6S\xe7km58\xa6&=\x9b\xc4\x83\xe1\x98\xf8\xf6\x8d\xfdzG h\x95r\xe2\x8b\x0f\xed\xa9\xd6\x98\x1c\x027\xd9\xe5\xde\xdb\xfe\xc1m\xe7\x14?h\n\x02\xed]\x15\x9fu\x87\xac ,\xc4Rd\x176!k\xcaX\x9c\x0c\xc1\x018\xddWsSu3\x98\xb3\x12\x9c\x15\x1a\xf4\x7f\xf96\x92\xbaR\x9c\xc0!\x16\x12q\x1a\x15(m\xd0<\'G\xfb\x13\xb5h\x9aq$\xbcE11\xfc\x13D\xce\xc7\xfa\xc4\x82\xe9\x1b\xdd=\x01\xcbN\x85\xff6c|k\x1a\xe4\xf9K\xd6S\xe7km58\xa6&=\x9b\xc4\x83\xe1\x98\xf8\xf6\x8d\xfdz\x8c\xb3k80\x00\x00\x80\x01\x00\x00\x80\x00\x00\x00\x80\x02\x00\x00\x80\x00\x00\x00\x00\x01\x00\x00\x00!\x16\x12\x97\x80=D@o\x05S\xab\xcbu\x93h\xb7\xb05\r\xa3\xa6!\x04[G\x8dtVX\x87\xaan\x99\r\x00|F\x1e]\x00\x00\x00\x00\x01\x00\x00\x00!\x16,\xc4Rd\x176!k\xcaX\x9c\x0c\xc1\x018\xddWsSu3\x98\xb3\x12\x9c\x15\x1a\xf4\x7f\xf96\x92=\x01W\xbbd\x83\x10\xd8\xec\xd4H\x13\xda\x12\xc0!jXcWp\x08o\\/^j?\x182\x85U\xc4\xa9\x02\xe8\xbf\xf20\x00\x00\x80\x01\x00\x00\x80\x00\x00\x00\x80\x02\x00\x00\x80\x00\x00\x00\x00\x01\x00\x00\x00!\x16R\xb1/\x9c\xc6\xcd5\x8b\x97\xfa\xa0\xf1\xd0\x92F\xe3&\xe1\x1d\x07o`\x0e\xa7pns\xb7<n\x12e=\x01\xcbN\x85\xff6c|k\x1a\xe4\xf9K\xd6S\xe7km58\xa6&=\x9b\xc4\x83\xe1\x98\xf8\xf6\x8d\xfdzs\xc5\xda\n0\x00\x00\x80\x01\x00\x00\x80\x00\x00\x00\x80\x02\x00\x00\x80\x02\x00\x00\x00\x01\x00\x00\x00!\x16h\x95r\xe2\x8b\x0f\xed\xa9\xd6\x98\x1c\x027\xd9\xe5\xde\xdb\xfe\xc1m\xe7\x14?h\n\x02\xed]\x15\x9fu\x87=\x01W\xbbd\x83\x10\xd8\xec\xd4H\x13\xda\x12\xc0!jXcWp\x08o\\/^j?\x182\x85U\xc4\xa9s\xc5\xda\n0\x00\x00\x80\x01\x00\x00\x80\x00\x00\x00\x80\x02\x00\x00\x80\x00\x00\x00\x00\x01\x00\x00\x00!\x16w\xb7\xdf\x08\xb0a\xca\xeb\xa5\xc0\xc4YE\x16q\x88 \x00\xdaG\x12\x9aWN6C\r\xa4\xfb\xa7\xe4A=\x01\xcbN\x85\xff6c|k\x1a\xe4\xf9K\xd6S\xe7km58\xa6&=\x9b\xc4\x83\xe1\x98\xf8\xf6\x8d\xfdz\x02\xe8\xbf\xf20\x00\x00\x80\x01\x00\x00\x80\x00\x00\x00\x80\x02\x00\x00\x80\x02\x00\x00\x00\x01\x00\x00\x00\x01\x17 \x12\x97\x80=D@o\x05S\xab\xcbu\x93h\xb7\xb05\r\xa3\xa6!\x04[G\x8dtVX\x87\xaan\x99\x01\x18 \x97J\x82\x1dSk\x03O\xd0\xce\xdf~\xfbw0\x83\xccb\xfcY\x06_L\x9b\xd3|\xd3\xb7\xcd\\\x9b3\x00\x01\x05 \xb2\x8d\xb420\x90=\xed\x82\xf8\xdf\xe3\xa3\xd5\xae\xe3\xbe\xad\x88\xe3o\xa9\xb0\xe6x\x90\xf3W\xbeo\xee#!\x07q\x1f\xb6a\x95\x93\xfb\xc9\x82\xdf\x18\x9f\xd6P\xd2\x1bb\xbc\xf7#\xd3\xdd\xbdy7\xe4\t\xaej\x9b\xea\x04=\x01Br\xf1\xe7\xf2\xd3\\|\xaf\x01\xc6\x11\x820\xde\x0e]BaL|&\x8b`\x993\x8b\\\x82S\x0e\xb8\x02\xe8\xbf\xf20\x00\x00\x80\x01\x00\x00\x80\x00\x00\x00\x80\x02\x00\x00\x80\x00\x00\x00\x00\x03\x00\x00\x00!\x07\x8d\x14\xa0!lo\xaf\x02(\xba\xba\x88\x96\xfd-k\x8a\xea\x06\x80\xcf\xe7\x16\xe5\xd0L\x9e1Q\x82\xefl=\x01[m\x83v\xc1v\xdcT\xa5/,-\xa4\x0ci=\xf4\xd9\xd18\xe0O\x96\x829\x87\x9b\x9c\x96Dt\xaas\xc5\xda\n0\x00\x00\x80\x01\x00\x00\x80\x00\x00\x00\x80\x02\x00\x00\x80\x02\x00\x00\x00\x03\x00\x00\x00!\x07\x93L3\xca\x11c(=\xc5\xed\x8aRl\xfez\xd3\x9e\xea\xce)\x0c\x8c\xe2\xffy\x03`[\xea\x7f?.=\x01[m\x83v\xc1v\xdcT\xa5/,-\xa4\x0ci=\xf4\xd9\xd18\xe0O\x96\x829\x87\x9b\x9c\x96Dt\xaa\x02\xe8\xbf\xf20\x00\x00\x80\x01\x00\x00\x80\x00\x00\x00\x80\x02\x00\x00\x80\x02\x00\x00\x00\x03\x00\x00\x00!\x07\xb1\xa15\xd5*\x95\x1e\x01\x00\xe2\xc6L\xca\xd8\xd9\x92XM\x03Q\xb9\xda{}N\xe2\xf1\xca\xd1&\xa8\x04=\x01Br\xf1\xe7\xf2\xd3\\|\xaf\x01\xc6\x11\x820\xde\x0e]BaL|&\x8b`\x993\x8b\\\x82S\x0e\xb8s\xc5\xda\n0\x00\x00\x80\x01\x00\x00\x80\x00\x00\x00\x80\x02\x00\x00\x80\x00\x00\x00\x00\x03\x00\x00\x00!\x07\xb2\x8d\xb420\x90=\xed\x82\xf8\xdf\xe3\xa3\xd5\xae\xe3\xbe\xad\x88\xe3o\xa9\xb0\xe6x\x90\xf3W\xbeo\xee#\r\x00|F\x1e]\x00\x00\x00\x00\x03\x00\x00\x00!\x07\xb7O\xab\x0f\xe3{\x8b\xac\x8a7$\x9cH\xf6x\xd9f\xbe\x8a\x97\xc6~\x17\x91\x97j\x0f\x00\x0f"\xd52=\x01[m\x83v\xc1v\xdcT\xa5/,-\xa4\x0ci=\xf4\xd9\xd18\xe0O\x96\x829\x87\x9b\x9c\x96Dt\xaa\x8c\xb3k80\x00\x00\x80\x01\x00\x00\x80\x00\x00\x00\x80\x02\x00\x00\x80\x00\x00\x00\x00\x03\x00\x00\x00\x01\x06\xb6\x01\xc0F \xb1\xa15\xd5*\x95\x1e\x01\x00\xe2\xc6L\xca\xd8\xd9\x92XM\x03Q\xb9\xda{}N\xe2\xf1\xca\xd1&\xa8\x04\xac q\x1f\xb6a\x95\x93\xfb\xc9\x82\xdf\x18\x9f\xd6P\xd2\x1bb\xbc\xf7#\xd3\xdd\xbdy7\xe4\t\xaej\x9b\xea\x04\xbaR\x9c\x01\xc0j \x8d\x14\xa0!lo\xaf\x02(\xba\xba\x88\x96\xfd-k\x8a\xea\x06\x80\xcf\xe7\x16\xe5\xd0L\x9e1Q\x82\xefl\xac \x93L3\xca\x11c(=\xc5\xed\x8aRl\xfez\xd3\x9e\xea\xce)\x0c\x8c\xe2\xffy\x03`[\xea\x7f?.\xba \xb7O\xab\x0f\xe3{\x8b\xac\x8a7$\x9cH\xf6x\xd9f\xbe\x8a\x97\xc6~\x17\x91\x97j\x0f\x00\x0f"\xd52\xbaR\x9dV\xb2\x00\x00\x01\x05 \x05/\x9b\x92\xfe\x84)\xe3L\x1c\x11\x07\x7f`!\x8c.\n\xaa\x84\xe3\xf2\xec|\xe26\x0e\xb4\x9b\xe550!\x07\x05/\x9b\x92\xfe\x84)\xe3L\x1c\x11\x07\x7f`!\x8c.\n\xaa\x84\xe3\xf2\xec|\xe26\x0e\xb4\x9b\xe550\r\x00|F\x1e]\x01\x00\x00\x00\x01\x00\x00\x00!\x07i\x94\x0c\x81\xcd\xb2\x17\xab\x86A\xc8\xbb!\x9fL\xad\xc9\r\xf1J\xa5\xc1l11\xac\xb7\x9f|\x11\xb4\xf6=\x01\xd6\xa0\xf1\xa1\x89\xe3\x84\t\xbe\xcaV\xd7\x97g/e\xb3\x7f\x99{\x8b)\x9axZ\xeb\x06\x9e\x13\xdft\xe2\x02\xe8\xbf\xf20\x00\x00\x80\x01\x00\x00\x80\x00\x00\x00\x80\x02\x00\x00\x80\x03\x00\x00\x00\x01\x00\x00\x00!\x07|n:1\xc3+\xcb\x9e\xa2\x05ds")l[\xa3i6?\x13n\xf8\xeeZ\xcb!\xc8\xf9\xd5\x1eP=\x01\x08\xbeb^\x87gy\x83fF\xa6T\xed\x08\xca|C\x11\x9b\x03EP\x98\x14\xa0O\xde\x066\x7f\xfb\x08\x02\xe8\xbf\xf20\x00\x00\x80\x01\x00\x00\x80\x00\x00\x00\x80\x02\x00\x00\x80\x01\x00\x00\x00\x01\x00\x00\x00!\x07\x9b\x105\xbc\xba\x1b\x96o\xff6\xa2\xc1\xb1R7\xbc\x99Q\xb9\x91Zr\xbd\xf4%/\xae_\x9a\x08\xb5\xff=\x01\xd6\xa0\xf1\xa1\x89\xe3\x84\t\xbe\xcaV\xd7\x97g/e\xb3\x7f\x99{\x8b)\x9axZ\xeb\x06\x9e\x13\xdft\xe2\x8c\xb3k80\x00\x00\x80\x01\x00\x00\x80\x00\x00\x00\x80\x02\x00\x00\x80\x01\x00\x00\x00\x01\x00\x00\x00!\x07\xe6r\x85\xe7\\\x8a\xe5tB\x90\xef\xdf-C\x14\x8a\x8a\xd3{\xda[!\xf3\x89\xf1X;\xa6\xe6(\x96\xee=\x01\xd6\xa0\xf1\xa1\x89\xe3\x84\t\xbe\xcaV\xd7\x97g/e\xb3\x7f\x99{\x8b)\x9axZ\xeb\x06\x9e\x13\xdft\xe2s\xc5\xda\n0\x00\x00\x80\x01\x00\x00\x80\x00\x00\x00\x80\x02\x00\x00\x80\x03\x00\x00\x00\x01\x00\x00\x00!\x07\xf6l0\xa0}\xbc\xfda\xe7\xc5\xb6\xfa\xcfNl\'\xf9G\xba\xfa\xcb\xb3\xfc\x0e\xa2\x81\xe0\x16~n\x94\x8d=\x01\x08\xbeb^\x87gy\x83fF\xa6T\xed\x08\xca|C\x11\x9b\x03EP\x98\x14\xa0O\xde\x066\x7f\xfb\x08s\xc5\xda\n0\x00\x00\x80\x01\x00\x00\x80\x00\x00\x00\x80\x02\x00\x00\x80\x01\x00\x00\x00\x01\x00\x00\x00\x01\x06\xb6\x01\xc0F \xf6l0\xa0}\xbc\xfda\xe7\xc5\xb6\xfa\xcfNl\'\xf9G\xba\xfa\xcb\xb3\xfc\x0e\xa2\x81\xe0\x16~n\x94\x8d\xac |n:1\xc3+\xcb\x9e\xa2\x05ds")l[\xa3i6?\x13n\xf8\xeeZ\xcb!\xc8\xf9\xd5\x1eP\xbaR\x9c\x01\xc0j \xe6r\x85\xe7\\\x8a\xe5tB\x90\xef\xdf-C\x14\x8a\x8a\xd3{\xda[!\xf3\x89\xf1X;\xa6\xe6(\x96\xee\xac i\x94\x0c\x81\xcd\xb2\x17\xab\x86A\xc8\xbb!\x9fL\xad\xc9\r\xf1J\xa5\xc1l11\xac\xb7\x9f|\x11\xb4\xf6\xba \x9b\x105\xbc\xba\x1b\x96o\xff6\xa2\xc1\xb1R7\xbc\x99Q\xb9\x91Zr\xbd\xf4%/\xae_\x9a\x08\xb5\xff\xbaR\x9dV\xb2\x00'
+    SIGNED_EXP_TR_MINIS_PSBT_B64_SD = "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"
 
     return namedtuple(
         "TestData",
@@ -689,6 +689,35 @@ def test_init_multisig(mocker, m5stickv, tdata):
         n += 1
 
 
+def test_psbt_policy_string_lists_multisig_cosigners(mocker, m5stickv, tdata):
+    """The policy shown before signing without a descriptor names the
+    cosigners, whichever script type the multisig uses"""
+    from embit.networks import NETWORKS
+    from krux.psbt import PSBTSigner
+    from krux.key import Key, TYPE_MULTISIG, P2SH, P2SH_P2WSH, P2WSH
+    from krux.wallet import Wallet
+    from krux.qr import FORMAT_NONE
+
+    cases = [
+        (P2SH, tdata.P2SH_PSBT),
+        (P2SH_P2WSH, tdata.P2SH_P2WSH_PSBT),
+        (P2WSH, tdata.P2WSH_PSBT),
+    ]
+    for script_type, psbt in cases:
+        key = Key(
+            tdata.TEST_MNEMONIC, TYPE_MULTISIG, NETWORKS["test"], "", 0, script_type
+        )
+        signer = PSBTSigner(Wallet(key), psbt, FORMAT_NONE)
+        lines = signer.psbt_policy_string().split("\n")
+
+        assert lines[:3] == ["PSBT policy:", script_type, "2 of 3"]
+        # one line for each cosigner in the inputs, ours among them
+        fingerprints = lines[3:]
+        assert len(fingerprints) == 3
+        assert len(set(fingerprints)) == 3
+        assert Key.format_fingerprint(key.fingerprint, True) in fingerprints
+
+
 def test_init_multisig_from_sdcard(mocker, m5stickv, tdata):
     from embit.networks import NETWORKS
     from krux.psbt import PSBTSigner
@@ -860,6 +889,28 @@ def test_init_singlesig_fails_not_singlesig(mocker, m5stickv, tdata):
     for case in cases:
         with pytest.raises(ValueError, match="Invalid PSBT: Not a single-sig PSBT"):
             PSBTSigner(wallet, case, FORMAT_NONE)
+
+
+def test_init_fails_with_op_return_output(mocker, m5stickv, tdata):
+    from embit.networks import NETWORKS
+    from embit.psbt import PSBT, OutputScope
+    from embit.script import Script
+    from embit.transaction import TransactionOutput
+    from krux.psbt import PSBTSigner
+    from krux.key import Key, TYPE_SINGLESIG, P2WPKH
+    from krux.wallet import Wallet
+    from krux.qr import FORMAT_NONE
+
+    wallet = Wallet(
+        Key(tdata.TEST_MNEMONIC, TYPE_SINGLESIG, NETWORKS["test"], script_type=P2WPKH)
+    )
+    for script, value in [(b"\x6a\x05hello", 0), (b"\x6a", 1000)]:
+        psbt = PSBT.parse(tdata.P2WPKH_PSBT)
+        psbt.outputs.append(OutputScope(vout=TransactionOutput(value, Script(script))))
+        with pytest.raises(
+            ValueError, match="Invalid PSBT: OP_RETURN outputs are not supported"
+        ):
+            PSBTSigner(wallet, psbt.serialize(), FORMAT_NONE)
 
 
 def test_init_multisig_fails_not_multisig(mocker, m5stickv, tdata):
@@ -1259,6 +1310,37 @@ def test_sign_miniscript(mocker, m5stickv, tdata):
         assert signer.psbt_qr() == (case[2], case[1])
 
 
+def test_sign_trims_previous_tx_from_segwit_inputs(mocker, m5stickv, tdata):
+    """The previous transaction verifies a segwit input's amount, but only
+    legacy inputs carry it back in the signed QR PSBT"""
+    from embit.networks import NETWORKS
+    from krux.psbt import PSBTSigner
+    from krux.key import Key, TYPE_SINGLESIG, TYPE_MINISCRIPT
+    from krux.wallet import Wallet
+    from krux.qr import FORMAT_NONE
+
+    # Segwit input that carries both UTXO fields
+    wallet = Wallet(Key(tdata.TEST_MNEMONIC, TYPE_MINISCRIPT, NETWORKS["test"]))
+    signer = PSBTSigner(wallet, tdata.MINIS_P2WSH_PSBT, FORMAT_NONE)
+    assert signer.psbt.inputs[0].witness_utxo
+    assert signer.psbt.inputs[0].non_witness_utxo
+    signer.sign()
+    assert signer.psbt.inputs[0].partial_sigs
+    assert signer.psbt.inputs[0].witness_utxo
+    assert signer.psbt.inputs[0].non_witness_utxo is None
+
+    # Untrimmed, as saved to SD card, it stays
+    signer = PSBTSigner(wallet, tdata.MINIS_P2WSH_PSBT, FORMAT_NONE)
+    signer.sign(trim=False)
+    assert signer.psbt.inputs[0].non_witness_utxo
+
+    # Legacy inputs: the previous transaction is their only UTXO field
+    wallet = Wallet(Key(tdata.TEST_MNEMONIC, TYPE_SINGLESIG, NETWORKS["test"]))
+    signer = PSBTSigner(wallet, tdata.P2PKH_PSBT, FORMAT_NONE)
+    signer.sign()
+    assert all(inp.non_witness_utxo for inp in signer.psbt.inputs)
+
+
 def test_sign_miniscript_from_sdcard(mocker, m5stickv, tdata):
     from embit.networks import NETWORKS
     from krux.psbt import PSBTSigner
@@ -1627,7 +1709,7 @@ def test_outputs_singlesig(mocker, m5stickv, tdata):
         (
             tdata.P2PKH_PSBT,
             [
-                "Inputs (3): ₿ 0.00 001 856\n\nSpend (1): ₿ 0.00 001 000\n\nFee: ₿ 0.00 000 856 (85.6%) ~1.8 sat/vB",
+                "Inputs (3): ₿ 0.00 001 856\n\nSpend (1): ₿ 0.00 001 000\n\nFee: ₿ 0.00 000 856 (85.6%) ~1.8 sat/vB\n\nLocked until: Block 2821978",
                 "1. Spend: \n\n"
                 + format_address("tb1q4mx3ahp7laj65gyaqg27w0tsjpwuz6rvaxx3tl")
                 + "\n\n₿ 0.00 001 000",
@@ -1648,7 +1730,7 @@ def test_outputs_singlesig(mocker, m5stickv, tdata):
                 "1. Spend: \n\n"
                 + format_address("tb1que40al7rsw88ru9z0vr78vqwme4w3ctqj694kx")
                 + "\n\n₿ 0.10 000 000",
-                "1. Change: \n\n"
+                "1. Change: 1/0\n\n"
                 + format_address("tb1q9u62588spffmq4dzjxsr5l297znf3z6j5p2688")
                 + "\n\n₿ 0.89 997 180",
             ],
@@ -1668,7 +1750,7 @@ def test_outputs_singlesig(mocker, m5stickv, tdata):
                 "1. Spend: \n\n"
                 + format_address("tb1que40al7rsw88ru9z0vr78vqwme4w3ctqj694kx")
                 + "\n\n₿ 0.10 000 000",
-                "1. Change: \n\n"
+                "1. Change: 1/0\n\n"
                 + format_address("2MvdUi5o3f2tnEFh9yGvta6FzptTZtkPJC8")
                 + "\n\n₿ 0.89 996 700",
             ],
@@ -1684,16 +1766,16 @@ def test_outputs_singlesig(mocker, m5stickv, tdata):
         (
             tdata.P2TR_PSBT,
             [
-                "Inputs (1): ₿ 0.00 010 111\n\nSpend (1): ₿ 0.00 001 000\n\nSelf-transfer or Change (2): ₿ 0.00 008 738\n\nFee: ₿ 0.00 000 373 (3.9%) ~2.0 sat/vB",
+                "Inputs (1): ₿ 0.00 010 111\n\nSpend (1): ₿ 0.00 001 000\n\nSelf-transfer or Change (2): ₿ 0.00 008 738\n\nFee: ₿ 0.00 000 373 (3.9%) ~2.0 sat/vB\n\nLocked until: Block 2867075",
                 "1. Spend: \n\n"
                 + format_address("tb1q4mx3ahp7laj65gyaqg27w0tsjpwuz6rvaxx3tl")
                 + "\n\n₿ 0.00 001 000",
-                "1. Self-transfer: \n\n"
+                "1. Self-transfer: 0/10\n\n"
                 + format_address(
                     "tb1pn5kekm0xpnwd6kg8c8qfvv2fr0w5xnhw42927wem7xwk84f7gzvsvctkhp"
                 )
                 + "\n\n₿ 0.00 001 000",
-                "1. Change: \n\n"
+                "1. Change: 1/1\n\n"
                 + format_address(
                     "tb1pwhn9lzpaukrjwvwe365x7hcgvtcfywwsaxcq7j04jgrfcxzdq23qhzr7wt"
                 )
@@ -1718,6 +1800,153 @@ def test_outputs_singlesig(mocker, m5stickv, tdata):
         case_num += 1
 
 
+FORGED_OWNERSHIP_CASES = [
+    "p2wpkh_keeps_our_key",
+    "p2wpkh_lists_other_key",
+    "p2wpkh_paying_key_first",
+    "p2wpkh_paying_key_last",
+    "p2wpkh_receive_path",
+    "p2sh_p2wpkh_keeps_our_key",
+    "p2sh_p2wpkh_lists_other_key",
+    "p2pkh_keeps_our_key",
+    "p2pkh_lists_other_key",
+    "p2tr_keeps_our_key",
+    "p2tr_lists_other_key",
+]
+
+
+@pytest.mark.parametrize("case", FORGED_OWNERSHIP_CASES)
+def test_outputs_singlesig_forged_ownership(mocker, m5stickv, tdata, case):
+    """An output whose script our descriptor does not derive is a spend,
+    whatever fingerprint, path and key its derivation claims"""
+    from embit import bip32, bip39, ec
+    from embit.networks import NETWORKS
+    from embit.psbt import PSBT, DerivationPath, OutputScope
+    from embit.script import p2pkh, p2sh, p2tr, p2wpkh
+    from embit.transaction import TransactionOutput
+    from krux.psbt import PSBTSigner
+    from krux.key import Key, TYPE_SINGLESIG, P2PKH, P2SH_P2WPKH, P2WPKH, P2TR
+    from krux.wallet import Wallet
+    from krux.qr import FORMAT_NONE
+    from krux.format import format_address
+
+    network = NETWORKS["test"]
+    root = bip32.HDKey.from_seed(
+        bip39.mnemonic_to_seed(tdata.TEST_MNEMONIC), version=network["xprv"]
+    )
+    other_key = ec.PrivateKey(b"\x11" * 32).get_public_key()
+    other_origin = DerivationPath(
+        b"\xde\xad\xbe\xef", bip32.parse_path("m/84h/1h/0h/1/0")
+    )
+
+    def ours(path):
+        derivation = bip32.parse_path(path)
+        pubkey = root.derive(derivation).to_public().key
+        return pubkey, DerivationPath(root.my_fingerprint, derivation)
+
+    recipient = "tb1que40al7rsw88ru9z0vr78vqwme4w3ctqj694kx"
+    self_transfers = []
+    if case.startswith("p2wpkh"):
+        # Output 0 is the change, output 1 pays the recipient
+        script_type = P2WPKH
+        psbt = PSBT.parse(tdata.P2WPKH_PSBT)
+        forged = psbt.outputs[0]
+        forged.script_pubkey = p2wpkh(other_key)
+        ((our_key, our_derivation),) = forged.bip32_derivations.items()
+        # Our real entry next to an entry for the key that is paid
+        if case == "p2wpkh_paying_key_first":
+            forged.bip32_derivations = {
+                other_key: other_origin,
+                our_key: our_derivation,
+            }
+        elif case == "p2wpkh_paying_key_last":
+            forged.bip32_derivations = {
+                our_key: our_derivation,
+                other_key: other_origin,
+            }
+        elif case == "p2wpkh_receive_path":
+            forged.bip32_derivations = dict([ours("m/84h/1h/0h/0/5")])
+        spends = [(forged, "0.89 997 180"), (recipient, "0.10 000 000")]
+        spend_total = "0.99 997 180"
+    elif case.startswith("p2sh_p2wpkh"):
+        # Output 0 is the change, output 1 pays the recipient
+        script_type = P2SH_P2WPKH
+        psbt = PSBT.parse(tdata.P2SH_P2WPKH_PSBT)
+        forged = psbt.outputs[0]
+        forged.redeem_script = p2wpkh(other_key)
+        forged.script_pubkey = p2sh(forged.redeem_script)
+        spends = [(forged, "0.89 996 700"), (recipient, "0.10 000 000")]
+        spend_total = "0.99 996 700"
+    elif case.startswith("p2pkh"):
+        # The honest PSBT has no change, so add one paid from the fee
+        script_type = P2PKH
+        psbt = PSBT.parse(tdata.P2PKH_PSBT)
+        forged = OutputScope(vout=TransactionOutput(500, p2pkh(other_key)))
+        forged.bip32_derivations = dict([ours("m/44h/1h/0h/1/0")])
+        psbt.outputs.append(forged)
+        spends = [
+            ("tb1q4mx3ahp7laj65gyaqg27w0tsjpwuz6rvaxx3tl", "0.00 001 000"),
+            (forged, "0.00 000 500"),
+        ]
+        spend_total = "0.00 001 500"
+    else:
+        # Output 0 is the change, 1 a self transfer, 2 pays the recipient
+        script_type = P2TR
+        psbt = PSBT.parse(tdata.P2TR_PSBT)
+        forged = psbt.outputs[0]
+        forged.script_pubkey = p2tr(other_key)
+        if case == "p2tr_lists_other_key":
+            forged.taproot_internal_key = other_key
+            (leaves_and_derivation,) = forged.taproot_bip32_derivations.values()
+            forged.taproot_bip32_derivations = {other_key: leaves_and_derivation}
+        spends = [
+            (forged, "0.00 007 738"),
+            ("tb1q4mx3ahp7laj65gyaqg27w0tsjpwuz6rvaxx3tl", "0.00 001 000"),
+        ]
+        spend_total = "0.00 008 738"
+        self_transfers = [
+            (
+                "tb1pn5kekm0xpnwd6kg8c8qfvv2fr0w5xnhw42927wem7xwk84f7gzvsvctkhp",
+                "0.00 001 000",
+                "0/10",
+            )
+        ]
+
+    if case.endswith("lists_other_key") and not case.startswith("p2tr"):
+        # Our fingerprint and path, but the key that is paid
+        ((_, derivation),) = forged.bip32_derivations.items()
+        forged.bip32_derivations = {other_key: derivation}
+
+    def address(output):
+        if isinstance(output, str):
+            return output
+        return output.script_pubkey.address(network)
+
+    summary = ["Spend (%d): ₿ %s" % (len(spends), spend_total)]
+    if self_transfers:
+        summary.append("Self-transfer or Change (1): ₿ 0.00 001 000")
+    screens = [
+        "%d. Spend: \n\n%s\n\n₿ %s" % (i + 1, format_address(address(out)), amount)
+        for i, (out, amount) in enumerate(spends)
+    ] + [
+        "%d. Self-transfer: %s\n\n%s\n\n₿ %s"
+        % (i + 1, path, format_address(out), amount)
+        for i, (out, amount, path) in enumerate(self_transfers)
+    ]
+
+    wallet = Wallet(
+        Key(tdata.TEST_MNEMONIC, TYPE_SINGLESIG, network, script_type=script_type)
+    )
+    signer = PSBTSigner(wallet, psbt.serialize(), FORMAT_NONE)
+    outputs, _ = signer.outputs()
+
+    # The summary is inputs, spend, any self transfer or change, then fee
+    sections = outputs[0].split("\n\n")[1:]
+    assert sections[: len(summary)] == summary
+    assert sections[len(summary)].startswith("Fee: ")
+    assert outputs[1:] == screens
+
+
 def test_outputs_multisig(mocker, m5stickv, tdata):
     from embit.networks import NETWORKS
     from krux.psbt import PSBTSigner
@@ -1735,7 +1964,7 @@ def test_outputs_multisig(mocker, m5stickv, tdata):
         (
             tdata.P2WSH_PSBT,
             [
-                "Inputs (2): ₿ 0.20 000 000\n\nSpend (2): ₿ 0.19 993 880\n\nFee: ₿ 0.00 006 120 (0.1%) ~20.1 sat/vB",
+                "Inputs (2): ₿ 0.20 000 000\n\nSpend (2): ₿ 0.19 993 880\n\nFee: ₿ 0.00 006 120 (0.1%) ~20.0 sat/vB",
                 "1. Spend: \n\n"
                 + format_address(
                     "tb1q4xgr8suxvgenukgf4c7r6qaawxxmy9zelh24q8hg5pfxzn2ekn3qfw808t"
@@ -1783,7 +2012,7 @@ def test_outputs_multisig(mocker, m5stickv, tdata):
         (
             tdata.DESC_P2WSH_PSBT,
             [
-                "Inputs (1): ₿ 0.01 000 000\n\nSpend (3): ₿ 0.00 938 408\n\nFee: ₿ 0.00 061 592 (6.6%) ~265.5 sat/vB",
+                "Inputs (1): ₿ 0.01 000 000\n\nSpend (3): ₿ 0.00 938 408\n\nFee: ₿ 0.00 061 592 (6.6%) ~265.5 sat/vB\n\nLocked until: Block 67134",
                 "1. Spend: \n\n"
                 + format_address("tb1qs9q8afpd6nc78r8l7456agajhpde657uzn9uh4")
                 + "\n\n₿ 0.00 100 000",
@@ -1808,16 +2037,16 @@ def test_outputs_multisig(mocker, m5stickv, tdata):
             ),
             WSH_MULTISIG,
             [
-                "Inputs (1): ₿ 0.01 000 000\n\nSpend (1): ₿ 0.00 100 000\n\nSelf-transfer or Change (2): ₿ 0.00 838 408\n\nFee: ₿ 0.00 061 592 (6.6%) ~265.5 sat/vB",
+                "Inputs (1): ₿ 0.01 000 000\n\nSpend (1): ₿ 0.00 100 000\n\nSelf-transfer or Change (2): ₿ 0.00 838 408\n\nFee: ₿ 0.00 061 592 (6.6%) ~265.5 sat/vB\n\nLocked until: Block 67134",
                 "1. Spend: \n\n"
                 + format_address("tb1qs9q8afpd6nc78r8l7456agajhpde657uzn9uh4")
                 + "\n\n₿ 0.00 100 000",
-                "1. Self-transfer: \n\n"
+                "1. Self-transfer: 0/1\n\n"
                 + format_address(
                     "tb1q6dac4cdyf9sfuln0kzfgswc96nlh2g98s4uyez5tvm7ymhq9ua0sa0z6h7"
                 )
                 + "\n\n₿ 0.00 200 000",
-                "1. Change: \n\n"
+                "1. Change: 1/0\n\n"
                 + format_address(
                     "tb1q0xmw6txz6lp2aakdujwhhrel0m7grfvvn00nzwjda7ps06c3jwnqk7m0ww"
                 )
@@ -1885,12 +2114,12 @@ def test_outputs_miniscript(mocker, m5stickv, tdata):
                 "1. Spend: \n\n"
                 + format_address("tb1q26gnrxhmv79m7sady6xyt2y23rxc6nmt50dfyq")
                 + "\n\n₿ 0.00 500 000",
-                "1. Self-transfer: \n\n"
+                "1. Self-transfer: 0/3\n\n"
                 + format_address(
                     "tb1qnlhau4cw3f76k583xk8p6ekd02a0dvhmqjzl7aw6ehda8r7upheskzwzea"
                 )
                 + "\n\n₿ 0.01 000 000",
-                "1. Change: \n\n"
+                "1. Change: 1/1\n\n"
                 + format_address(
                     "tb1qmanyu7mm2q24esrnawjxukla9pr7s4yyzwjy2chjhsyumfe0r34q5dzsug"
                 )
@@ -1960,12 +2189,12 @@ def test_outputs_tr_miniscript(mocker, m5stickv, tdata):
                     "tb1qrtvmveqwrzsndt8tzzkgepp2mw8de95dk7hz70kr95f5dt7axvrsgq8lcp"
                 )
                 + "\n\n₿ 0.01 000 000",
-                "1. Self-transfer: \n\n"
+                "1. Self-transfer: 0/5\n\n"
                 + format_address(
                     "tb1pgzdsuzcewwntpm6c3xrrn5lmdc0cvnpsdyrsz7gvcq5t0kqry2rswl8vnz"
                 )
                 + "\n\n₿ 0.00 500 000",
-                "1. Change: \n\n"
+                "1. Change: 1/1\n\n"
                 + format_address(
                     "tb1pt064gyzas6dnqq9p955p7ujus8z7l3xg3apxm425u72dupy3wffqjzkszd"
                 )
@@ -2035,12 +2264,12 @@ def test_outputs_tr_miniscript_provably_unspendable(mocker, m5stickv, tdata):
                     "tb1p3gev77tasfmd45w64dq5azkdl3y02cxlnkykw2v00x3jnu6yu8pskn06gu"
                 )
                 + "\n\n₿ 0.01 000 000",
-                "1. Self-transfer: \n\n"
+                "1. Self-transfer: 0/3\n\n"
                 + format_address(
                     "tb1psawr7wemsqgvplsxu0wvk6hdqrzf5rv387xuxx43mgjnkzn932pqne6l2c"
                 )
                 + "\n\n₿ 0.00 500 000",
-                "1. Change: \n\n"
+                "1. Change: 1/1\n\n"
                 + format_address(
                     "tb1pzfd2t5k93dfvsl4a3ka36jcd9n4ppuskg7vfqeeu3zjqc5p8luaqs7f0ct"
                 )
@@ -2105,6 +2334,53 @@ def test_xpubs_rejects_multiple_origin_less_keys(mocker, m5stickv):
         signer.xpubs()
 
 
+def test_tr_miniscript_global_xpubs_with_origin_less_internal_key(m5stickv, tdata):
+    # Coordinators like Nunchuk add PSBT_GLOBAL_XPUB only for keys with origin,
+    # the NUMS internal key must still be resolved from the loaded descriptor
+    from embit.bip32 import HDKey
+    from embit.descriptor import Descriptor
+    from embit.networks import NETWORKS
+    from embit.psbt import PSBT, DerivationPath
+    from krux.psbt import PSBTSigner
+    from krux.key import Key, TYPE_MINISCRIPT, P2TR
+    from krux.wallet import Wallet
+    from krux.qr import FORMAT_NONE
+
+    wallet = Wallet(
+        Key(tdata.TEST_MNEMONIC, TYPE_MINISCRIPT, NETWORKS["test"], script_type=P2TR)
+    )
+    wallet.load(TR_EXP_MULTI_MINISCRIPT, FORMAT_NONE)
+    descriptor = Descriptor.from_string(TR_EXP_MULTI_MINISCRIPT)
+
+    psbt = PSBT.parse(tdata.EXP_TR_MINIS_PSBT)
+    for key in descriptor.keys:
+        if key.origin:
+            psbt.xpubs[key.key] = DerivationPath(
+                key.origin.fingerprint, key.origin.derivation
+            )
+    signer = PSBTSigner(wallet, psbt.serialize(), FORMAT_NONE)
+    assert signer.policy == wallet.policy
+    signer.sign()
+    assert signer.psbt_qr() == (tdata.SIGNED_EXP_TR_MINIS_PSBT, FORMAT_NONE)
+
+    # Internal key also present in global xpubs must not be counted twice
+    nums = HDKey.from_string(descriptor.key.key.to_base58())
+    psbt.xpubs[nums] = DerivationPath(nums.my_fingerprint, [])
+    signer = PSBTSigner(wallet, psbt.serialize(), FORMAT_NONE)
+    assert signer.policy == wallet.policy
+
+    # Internal key derivation that doesn't derive from the descriptor key
+    del psbt.xpubs[nums]
+    internal_key = psbt.inputs[0].taproot_internal_key
+    leafs, der = psbt.inputs[0].taproot_bip32_derivations[internal_key]
+    psbt.inputs[0].taproot_bip32_derivations[internal_key] = (
+        leafs,
+        DerivationPath(der.fingerprint, [0, 5]),
+    )
+    with pytest.raises(ValueError, match="policy mismatch"):
+        PSBTSigner(wallet, psbt.serialize(), FORMAT_NONE)
+
+
 def test_sign_single_1_input_1_output_no_change(m5stickv):
     from embit.networks import NETWORKS
     from krux.psbt import PSBTSigner
@@ -2116,7 +2392,7 @@ def test_sign_single_1_input_1_output_no_change(m5stickv):
     MNEMONIC = "action action action action action action action action action action action action"
     PSBT_B64 = "cHNidP8BAFMCAAAAAcfPlS2RvKvXxP/UxRmlAzMZcpLPKTOsBNbFM1JpT5Q7BwAAAAD9////AXAXAAAAAAAAF6kUK7ey9d8Pcw7ufsChrS3L5Ays13SHEgQlAE8BBDWHzwNOAaDGgAAAAA6sE2xHBRocbxB2m7sG3JvBy6PH2P+6FU8Xz26TLNf+Ax8/bmYn6gHZ6KY5opTh2Ajf+3sKBpZ40s59aYtcEnY+EODFlcVUAACAAQAAgAAAAIAAAQD9fQECAAAAAwZh04JGb3rJ3RJGINf/5lNG3RFk9DQyfqaKJK336OcaAQAAAAD9////pZE7Tecrp3E9O5JGSLma4D5TCG5N3uD4deLODBvkt4EAAAAAAP3///+lkTtN5yuncT07kkZIuZrgPlMIbk3e4Ph14s4MG+S3gQEAAAAA/f///wgsAQAAAAAAABYAFARbVWJaVJuYh2b3/HFtU3tQ9eoCLAEAAAAAAAAWABT4gSb5k7/g3ZrEXLyHFlP/C11NFCwBAAAAAAAAFgAU04NlSannloiWwZHvG1uf9aL0NPosAQAAAAAAABYAFNDJ5cj/6H72UNT95nAOLylXp/S5LAEAAAAAAAAWABTj8DqdkD3qZujRRRl4HlpWaADUBywBAAAAAAAAFgAUmPKKcthXsgBlI5AZbJtdEUrFe6gsAQAAAAAAABYAFF1lFcZm2E/gjALNKEfBtzGMsrsqmRgAAAAAAAAWABRk/PxLrogzR/Meytzu0v72RMgGh878JAABAR+ZGAAAAAAAABYAFGT8/EuuiDNH8x7K3O7S/vZEyAaHAQMEAQAAACIGAloQH2tjbm2ayZtJb2Gb0juSNIH9MIoEfX2UW0zE3l/SGODFlcVUAACAAQAAgAAAAIAAAAAAYwAAAAAA"
     OUTPUT = [
-        "Inputs (1): ₿ 0.00 006 297\n\nSpend (1): ₿ 0.00 006 000\n\nFee: ₿ 0.00 000 297 (5.0%) ~2.7 sat/vB",
+        "Inputs (1): ₿ 0.00 006 297\n\nSpend (1): ₿ 0.00 006 000\n\nFee: ₿ 0.00 000 297 (5.0%) ~2.7 sat/vB\n\nLocked until: Block 2425874",
         "1. Spend: \n\n"
         + format_address("2MwEP7AfPt8NC65ACmcUhUtDZgGSxYiWUy4")
         + "\n\n₿ 0.00 006 000",
@@ -2227,7 +2503,7 @@ def test_sign_sats_vB(m5stickv):
     outputs, _ = signer.outputs()
     assert (
         outputs[0]
-        == "Inputs (5): ₿ 0.00 001 500\n\nSpend (1): ₿ 0.00 001 000\n\nFee: ₿ 0.00 000 500 (50.0%) ~1.3 sat/vB"
+        == "Inputs (5): ₿ 0.00 001 500\n\nSpend (1): ₿ 0.00 001 000\n\nFee: ₿ 0.00 000 500 (50.0%) ~1.3 sat/vB\n\nLocked until: Block 2816442"
     )
 
     PSBT_satvB_28_04 = "cHNidP8BAH4CAAAAAcfPlS2RvKvXxP/UxRmlAzMZcpLPKTOsBNbFM1JpT5Q7BwAAAAD9////AugDAAAAAAAAIgAguKIqvP6jJ6Lj5PVWAoa1nazfyQ8DzfgI34hQnNxYStPoAwAAAAAAABepFGJYgmsnwywOzlosjYc84fGiiGPTh7r5KgBPAQQ1h88DTgGgxoAAAAAOrBNsRwUaHG8Qdpu7Btybwcujx9j/uhVPF89ukyzX/gMfP25mJ+oB2eimOaKU4dgI3/t7CgaWeNLOfWmLXBJ2PhDgxZXFVAAAgAEAAIAAAACAAAEA/X0BAgAAAAMGYdOCRm96yd0SRiDX/+ZTRt0RZPQ0Mn6miiSt9+jnGgEAAAAA/f///6WRO03nK6dxPTuSRki5muA+UwhuTd7g+HXizgwb5LeBAAAAAAD9////pZE7Tecrp3E9O5JGSLma4D5TCG5N3uD4deLODBvkt4EBAAAAAP3///8ILAEAAAAAAAAWABQEW1ViWlSbmIdm9/xxbVN7UPXqAiwBAAAAAAAAFgAU+IEm+ZO/4N2axFy8hxZT/wtdTRQsAQAAAAAAABYAFNODZUmp55aIlsGR7xtbn/Wi9DT6LAEAAAAAAAAWABTQyeXI/+h+9lDU/eZwDi8pV6f0uSwBAAAAAAAAFgAU4/A6nZA96mbo0UUZeB5aVmgA1AcsAQAAAAAAABYAFJjyinLYV7IAZSOQGWybXRFKxXuoLAEAAAAAAAAWABRdZRXGZthP4IwCzShHwbcxjLK7KpkYAAAAAAAAFgAUZPz8S66IM0fzHsrc7tL+9kTIBofO/CQAAQEfmRgAAAAAAAAWABRk/PxLrogzR/Meytzu0v72RMgGhwEDBAEAAAAiBgJaEB9rY25tmsmbSW9hm9I7kjSB/TCKBH19lFtMxN5f0hjgxZXFVAAAgAEAAIAAAACAAAAAAGMAAAAAAAA="
@@ -2235,7 +2511,7 @@ def test_sign_sats_vB(m5stickv):
     outputs, _ = signer.outputs()
     assert (
         outputs[0]
-        == "Inputs (1): ₿ 0.00 006 297\n\nSpend (2): ₿ 0.00 002 000\n\nFee: ₿ 0.00 004 297 (214.9%) ~27.9 sat/vB"
+        == "Inputs (1): ₿ 0.00 006 297\n\nSpend (2): ₿ 0.00 002 000\n\nFee: ₿ 0.00 004 297 (214.9%) ~27.9 sat/vB\n\nLocked until: Block 2816442"
     )
 
     PSBT_satvB_12_03 = "cHNidP8BAP0WAQIAAAABx8+VLZG8q9fE/9TFGaUDMxlyks8pM6wE1sUzUmlPlDsHAAAAAP3///8GTAEAAAAAAAAiACC4oiq8/qMnouPk9VYChrWdrN/JDwPN+AjfiFCc3FhK0xwCAAAAAAAAF6kUYliCayfDLA7OWiyNhzzh8aKIY9OHTAEAAAAAAAAiACDwabzM44F/2f9evGkQqXxhFwjzErVHgJfc2IE2I91E/U0BAAAAAAAAIlEgJeBfcLU573hJOaYb6XQGR/eOKVSvBR9TW3+FoxRQEWIkAgAAAAAAABl2qRRrgQv3nFAPaNKPYAXmsjT7Ru6DJoisHAIAAAAAAAAXqRSDAQVKg8ZQzf3pc5CIXtSjjvybt4e/+SoATwEENYfPA04BoMaAAAAADqwTbEcFGhxvEHabuwbcm8HLo8fY/7oVTxfPbpMs1/4DHz9uZifqAdnopjmilOHYCN/7ewoGlnjSzn1pi1wSdj4Q4MWVxVQAAIABAACAAAAAgAABAP19AQIAAAADBmHTgkZvesndEkYg1//mU0bdEWT0NDJ+pookrffo5xoBAAAAAP3///+lkTtN5yuncT07kkZIuZrgPlMIbk3e4Ph14s4MG+S3gQAAAAAA/f///6WRO03nK6dxPTuSRki5muA+UwhuTd7g+HXizgwb5LeBAQAAAAD9////CCwBAAAAAAAAFgAUBFtVYlpUm5iHZvf8cW1Te1D16gIsAQAAAAAAABYAFPiBJvmTv+DdmsRcvIcWU/8LXU0ULAEAAAAAAAAWABTTg2VJqeeWiJbBke8bW5/1ovQ0+iwBAAAAAAAAFgAU0MnlyP/ofvZQ1P3mcA4vKVen9LksAQAAAAAAABYAFOPwOp2QPepm6NFFGXgeWlZoANQHLAEAAAAAAAAWABSY8opy2FeyAGUjkBlsm10RSsV7qCwBAAAAAAAAFgAUXWUVxmbYT+CMAs0oR8G3MYyyuyqZGAAAAAAAABYAFGT8/EuuiDNH8x7K3O7S/vZEyAaHzvwkAAEBH5kYAAAAAAAAFgAUZPz8S66IM0fzHsrc7tL+9kTIBocBAwQBAAAAIgYCWhAfa2NubZrJm0lvYZvSO5I0gf0wigR9fZRbTMTeX9IY4MWVxVQAAIABAACAAAAAgAAAAABjAAAAAAAAAAAAAA=="
@@ -2243,7 +2519,7 @@ def test_sign_sats_vB(m5stickv):
     outputs, _ = signer.outputs()
     assert (
         outputs[0]
-        == "Inputs (1): ₿ 0.00 006 297\n\nSpend (6): ₿ 0.00 002 625\n\nFee: ₿ 0.00 003 672 (139.9%) ~12.0 sat/vB"
+        == "Inputs (1): ₿ 0.00 006 297\n\nSpend (6): ₿ 0.00 002 625\n\nFee: ₿ 0.00 003 672 (139.9%) ~12.0 sat/vB\n\nLocked until: Block 2816447"
     )
 
     PSBT_satvB_8_75 = "cHNidP8BAP0WAQIAAAABx8+VLZG8q9fE/9TFGaUDMxlyks8pM6wE1sUzUmlPlDsHAAAAAP3///8GJAIAAAAAAAAZdqkUa4EL95xQD2jSj2AF5rI0+0bugyaIrDUFAAAAAAAAIlEgJeBfcLU573hJOaYb6XQGR/eOKVSvBR9TW3+FoxRQEWIcAgAAAAAAABepFIMBBUqDxlDN/elzkIhe1KOO/Ju3hxwCAAAAAAAAF6kUYliCayfDLA7OWiyNhzzh8aKIY9OHTAEAAAAAAAAiACC4oiq8/qMnouPk9VYChrWdrN/JDwPN+AjfiFCc3FhK00wBAAAAAAAAIgAg8Gm8zOOBf9n/XrxpEKl8YRcI8xK1R4CX3NiBNiPdRP2/+SoATwEENYfPA04BoMaAAAAADqwTbEcFGhxvEHabuwbcm8HLo8fY/7oVTxfPbpMs1/4DHz9uZifqAdnopjmilOHYCN/7ewoGlnjSzn1pi1wSdj4Q4MWVxVQAAIABAACAAAAAgAABAP19AQIAAAADBmHTgkZvesndEkYg1//mU0bdEWT0NDJ+pookrffo5xoBAAAAAP3///+lkTtN5yuncT07kkZIuZrgPlMIbk3e4Ph14s4MG+S3gQAAAAAA/f///6WRO03nK6dxPTuSRki5muA+UwhuTd7g+HXizgwb5LeBAQAAAAD9////CCwBAAAAAAAAFgAUBFtVYlpUm5iHZvf8cW1Te1D16gIsAQAAAAAAABYAFPiBJvmTv+DdmsRcvIcWU/8LXU0ULAEAAAAAAAAWABTTg2VJqeeWiJbBke8bW5/1ovQ0+iwBAAAAAAAAFgAU0MnlyP/ofvZQ1P3mcA4vKVen9LksAQAAAAAAABYAFOPwOp2QPepm6NFFGXgeWlZoANQHLAEAAAAAAAAWABSY8opy2FeyAGUjkBlsm10RSsV7qCwBAAAAAAAAFgAUXWUVxmbYT+CMAs0oR8G3MYyyuyqZGAAAAAAAABYAFGT8/EuuiDNH8x7K3O7S/vZEyAaHzvwkAAEBH5kYAAAAAAAAFgAUZPz8S66IM0fzHsrc7tL+9kTIBocBAwQBAAAAIgYCWhAfa2NubZrJm0lvYZvSO5I0gf0wigR9fZRbTMTeX9IY4MWVxVQAAIABAACAAAAAgAAAAABjAAAAAAAAAAAAAA=="
@@ -2251,7 +2527,7 @@ def test_sign_sats_vB(m5stickv):
     outputs, _ = signer.outputs()
     assert (
         outputs[0]
-        == "Inputs (1): ₿ 0.00 006 297\n\nSpend (6): ₿ 0.00 003 625\n\nFee: ₿ 0.00 002 672 (73.8%) ~8.7 sat/vB"
+        == "Inputs (1): ₿ 0.00 006 297\n\nSpend (6): ₿ 0.00 003 625\n\nFee: ₿ 0.00 002 672 (73.8%) ~8.7 sat/vB\n\nLocked until: Block 2816447"
     )
 
     PSBT_satvB_5_48 = "cHNidP8BAP0WAQIAAAABx8+VLZG8q9fE/9TFGaUDMxlyks8pM6wE1sUzUmlPlDsHAAAAAP3///8GJAIAAAAAAAAZdqkUa4EL95xQD2jSj2AF5rI0+0bugyaIrBwCAAAAAAAAF6kUYliCayfDLA7OWiyNhzzh8aKIY9OHHAIAAAAAAAAXqRSDAQVKg8ZQzf3pc5CIXtSjjvybt4dMAQAAAAAAACIAIPBpvMzjgX/Z/168aRCpfGEXCPMStUeAl9zYgTYj3UT9TAEAAAAAAAAiACC4oiq8/qMnouPk9VYChrWdrN/JDwPN+AjfiFCc3FhK0x0JAAAAAAAAIlEgJeBfcLU573hJOaYb6XQGR/eOKVSvBR9TW3+FoxRQEWK/+SoATwEENYfPA04BoMaAAAAADqwTbEcFGhxvEHabuwbcm8HLo8fY/7oVTxfPbpMs1/4DHz9uZifqAdnopjmilOHYCN/7ewoGlnjSzn1pi1wSdj4Q4MWVxVQAAIABAACAAAAAgAABAP19AQIAAAADBmHTgkZvesndEkYg1//mU0bdEWT0NDJ+pookrffo5xoBAAAAAP3///+lkTtN5yuncT07kkZIuZrgPlMIbk3e4Ph14s4MG+S3gQAAAAAA/f///6WRO03nK6dxPTuSRki5muA+UwhuTd7g+HXizgwb5LeBAQAAAAD9////CCwBAAAAAAAAFgAUBFtVYlpUm5iHZvf8cW1Te1D16gIsAQAAAAAAABYAFPiBJvmTv+DdmsRcvIcWU/8LXU0ULAEAAAAAAAAWABTTg2VJqeeWiJbBke8bW5/1ovQ0+iwBAAAAAAAAFgAU0MnlyP/ofvZQ1P3mcA4vKVen9LksAQAAAAAAABYAFOPwOp2QPepm6NFFGXgeWlZoANQHLAEAAAAAAAAWABSY8opy2FeyAGUjkBlsm10RSsV7qCwBAAAAAAAAFgAUXWUVxmbYT+CMAs0oR8G3MYyyuyqZGAAAAAAAABYAFGT8/EuuiDNH8x7K3O7S/vZEyAaHzvwkAAEBH5kYAAAAAAAAFgAUZPz8S66IM0fzHsrc7tL+9kTIBocBAwQBAAAAIgYCWhAfa2NubZrJm0lvYZvSO5I0gf0wigR9fZRbTMTeX9IY4MWVxVQAAIABAACAAAAAgAAAAABjAAAAAAAAAAAAAA=="
@@ -2259,7 +2535,7 @@ def test_sign_sats_vB(m5stickv):
     outputs, _ = signer.outputs()
     assert (
         outputs[0]
-        == "Inputs (1): ₿ 0.00 006 297\n\nSpend (6): ₿ 0.00 004 625\n\nFee: ₿ 0.00 001 672 (36.2%) ~5.5 sat/vB"
+        == "Inputs (1): ₿ 0.00 006 297\n\nSpend (6): ₿ 0.00 004 625\n\nFee: ₿ 0.00 001 672 (36.2%) ~5.5 sat/vB\n\nLocked until: Block 2816447"
     )
 
     PSBT_satvB_2_2 = "cHNidP8BAP0WAQIAAAABx8+VLZG8q9fE/9TFGaUDMxlyks8pM6wE1sUzUmlPlDsHAAAAAP3///8GJAIAAAAAAAAZdqkUa4EL95xQD2jSj2AF5rI0+0bugyaIrAUNAAAAAAAAIlEgJeBfcLU573hJOaYb6XQGR/eOKVSvBR9TW3+FoxRQEWJMAQAAAAAAACIAILiiKrz+oyei4+T1VgKGtZ2s38kPA834CN+IUJzcWErTHAIAAAAAAAAXqRSDAQVKg8ZQzf3pc5CIXtSjjvybt4dMAQAAAAAAACIAIPBpvMzjgX/Z/168aRCpfGEXCPMStUeAl9zYgTYj3UT9HAIAAAAAAAAXqRRiWIJrJ8MsDs5aLI2HPOHxoohj04e/+SoATwEENYfPA04BoMaAAAAADqwTbEcFGhxvEHabuwbcm8HLo8fY/7oVTxfPbpMs1/4DHz9uZifqAdnopjmilOHYCN/7ewoGlnjSzn1pi1wSdj4Q4MWVxVQAAIABAACAAAAAgAABAP19AQIAAAADBmHTgkZvesndEkYg1//mU0bdEWT0NDJ+pookrffo5xoBAAAAAP3///+lkTtN5yuncT07kkZIuZrgPlMIbk3e4Ph14s4MG+S3gQAAAAAA/f///6WRO03nK6dxPTuSRki5muA+UwhuTd7g+HXizgwb5LeBAQAAAAD9////CCwBAAAAAAAAFgAUBFtVYlpUm5iHZvf8cW1Te1D16gIsAQAAAAAAABYAFPiBJvmTv+DdmsRcvIcWU/8LXU0ULAEAAAAAAAAWABTTg2VJqeeWiJbBke8bW5/1ovQ0+iwBAAAAAAAAFgAU0MnlyP/ofvZQ1P3mcA4vKVen9LksAQAAAAAAABYAFOPwOp2QPepm6NFFGXgeWlZoANQHLAEAAAAAAAAWABSY8opy2FeyAGUjkBlsm10RSsV7qCwBAAAAAAAAFgAUXWUVxmbYT+CMAs0oR8G3MYyyuyqZGAAAAAAAABYAFGT8/EuuiDNH8x7K3O7S/vZEyAaHzvwkAAEBH5kYAAAAAAAAFgAUZPz8S66IM0fzHsrc7tL+9kTIBocBAwQBAAAAIgYCWhAfa2NubZrJm0lvYZvSO5I0gf0wigR9fZRbTMTeX9IY4MWVxVQAAIABAACAAAAAgAAAAABjAAAAAAAAAAAAAA=="
@@ -2267,7 +2543,7 @@ def test_sign_sats_vB(m5stickv):
     outputs, _ = signer.outputs()
     assert (
         outputs[0]
-        == "Inputs (1): ₿ 0.00 006 297\n\nSpend (6): ₿ 0.00 005 625\n\nFee: ₿ 0.00 000 672 (12.0%) ~2.2 sat/vB"
+        == "Inputs (1): ₿ 0.00 006 297\n\nSpend (6): ₿ 0.00 005 625\n\nFee: ₿ 0.00 000 672 (12.0%) ~2.2 sat/vB\n\nLocked until: Block 2816447"
     )
 
     PSBT_satvB_1_8 = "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"
@@ -2275,7 +2551,7 @@ def test_sign_sats_vB(m5stickv):
     outputs, _ = signer.outputs()
     assert (
         outputs[0]
-        == "Inputs (7): ₿ 0.00 002 100\n\nSpend (3): ₿ 0.00 000 997\n\nFee: ₿ 0.00 001 103 (110.7%) ~1.8 sat/vB"
+        == "Inputs (7): ₿ 0.00 002 100\n\nSpend (3): ₿ 0.00 000 997\n\nFee: ₿ 0.00 001 103 (110.7%) ~1.8 sat/vB\n\nLocked until: Block 2816447"
     )
 
     wallet = Wallet(Key(MNEMONIC, TYPE_MULTISIG, NETWORKS["test"]))
@@ -2284,7 +2560,7 @@ def test_sign_sats_vB(m5stickv):
     outputs, _ = signer.outputs()
     assert (
         outputs[0]
-        == "Inputs (2): ₿ 0.00 130 622\n\nSpend (9): ₿ 0.00 028 343\n\nFee: ₿ 0.00 102 279 (360.9%) ~165.2 sat/vB"
+        == "Inputs (2): ₿ 0.00 130 622\n\nSpend (9): ₿ 0.00 028 343\n\nFee: ₿ 0.00 102 279 (360.9%) ~164.7 sat/vB\n\nLocked until: Block 2816447"
     )
 
     # TODO: Add a multisig with descriptor so change can be deteted
@@ -2306,3 +2582,345 @@ def test_fee_percent_zero_out_amount(mocker, m5stickv, tdata):
     resume_fee_str, fee_percent = signer._get_resume_fee(1000, 0, {})
     assert fee_percent == 100.0
     assert "100.0%" in resume_fee_str
+
+
+def test_sign_trim_keeps_psbt_v2(m5stickv):
+    """A PSBTv2 must come back as a PSBTv2 that still derives the signed locktime"""
+    from embit import bip32, bip39, ec, script
+    from embit.bip32 import parse_path
+    from embit.networks import NETWORKS
+    from embit.psbt import PSBT, DerivationPath
+    from embit.transaction import Transaction, TransactionInput, TransactionOutput
+    from krux.key import Key, TYPE_SINGLESIG
+    from krux.psbt import PSBTSigner
+    from krux.qr import FORMAT_NONE
+    from krux.wallet import Wallet
+
+    mnemonic = "abandon " * 11 + "about"
+    root = bip32.HDKey.from_seed(
+        bip39.mnemonic_to_seed(mnemonic), version=NETWORKS["test"]["xprv"]
+    )
+    derivation = parse_path("m/84h/1h/0h/0/0")
+    pubkey = root.derive(derivation).to_public().key
+    tx = Transaction(
+        vin=[TransactionInput(b"\x99" * 32, 0)],
+        vout=[TransactionOutput(90000, script.p2wpkh(pubkey))],
+    )
+    psbt = PSBT(tx, version=2)
+    psbt.locktime = 100
+    psbt.tx_modifiable_flags = 0b11
+    psbt.inputs[0].required_height_locktime = 800000
+    psbt.inputs[0].witness_utxo = TransactionOutput(100000, script.p2wpkh(pubkey))
+    psbt.inputs[0].bip32_derivations[pubkey] = DerivationPath(
+        root.my_fingerprint, derivation
+    )
+
+    wallet = Wallet(Key(mnemonic, TYPE_SINGLESIG, NETWORKS["test"]))
+    signer = PSBTSigner(wallet, psbt.serialize(), FORMAT_NONE)
+    signer.sign()
+    trimmed = PSBT.parse(signer.psbt.serialize())
+
+    assert trimmed.version == 2
+    assert trimmed.locktime == 100
+    assert trimmed.inputs[0].required_height_locktime == 800000
+    assert trimmed.tx.locktime == 800000
+    # SIGHASH_ALL commits to every input and output
+    assert trimmed.tx_modifiable_flags == 0
+    signature = list(trimmed.inputs[0].partial_sigs.values())[0]
+    assert pubkey.verify(ec.Signature.parse(signature[:-1]), trimmed.sighash(0))
+
+
+def test_fee_percent_ignores_change(mocker, m5stickv, tdata):
+    """The summary shows the fee against all outputs, while the high fee
+    warning uses the amount spent, so a large change output can't hide it"""
+    from embit.networks import NETWORKS
+    from embit.psbt import PSBT
+    from krux.psbt import PSBTSigner
+    from krux.key import Key, TYPE_SINGLESIG
+    from krux.wallet import Wallet
+    from krux.qr import FORMAT_NONE
+
+    wallet = Wallet(Key(tdata.TEST_MNEMONIC, TYPE_SINGLESIG, NETWORKS["test"]))
+    psbt = PSBT.parse(tdata.P2WPKH_PSBT)
+    # Spend 10,000,000 sat with a 1,000,000 sat fee, the rest returns as change
+    change = next(out for out in psbt.outputs if out.bip32_derivations)
+    change.value = psbt.inputs[0].utxo.value - 10_000_000 - 1_000_000  # 89,000,000 sat
+
+    signer = PSBTSigner(wallet, psbt.serialize(), FORMAT_NONE)
+    outputs, fee_percent = signer.outputs()
+
+    assert fee_percent == 10.0
+    assert "(1.1%)" in outputs[0]
+
+
+@pytest.mark.parametrize("chain,title", [(1, "Change"), (0, "Self-transfer")])
+def test_distant_own_index_is_flagged(mocker, m5stickv, tdata, chain, title):
+    """Own outputs that moved to an index far above the inputs are shown with
+    their index and flagged, on both the change and receive chains, as the
+    wallet may not scan that far"""
+    from embit import script
+    from embit.bip32 import HARDENED_INDEX
+    from embit.networks import NETWORKS
+    from embit.psbt import PSBT, DerivationPath
+    from krux.psbt import PSBTSigner, OWN_INDEX_WINDOW
+    from krux.key import Key, TYPE_SINGLESIG
+    from krux.wallet import Wallet
+    from krux.qr import FORMAT_NONE
+
+    key = Key(tdata.TEST_MNEMONIC, TYPE_SINGLESIG, NETWORKS["test"])
+    wallet = Wallet(key)
+    base = [HARDENED_INDEX + 84, HARDENED_INDEX + 1, HARDENED_INDEX, chain]
+    # (output index, fake high index entry added to the input first, flagged)
+    cases = [
+        (OWN_INDEX_WINDOW, False, False),
+        (OWN_INDEX_WINDOW + 1, False, True),
+        (123456789, False, True),
+        (123456789, True, True),
+    ]
+    for idx, fake_entry, flagged in cases:
+        psbt = PSBT.parse(tdata.P2WPKH_PSBT)
+        inp = psbt.inputs[0]
+        # the input is at index 0
+        assert list(inp.bip32_derivations.values())[0].derivation[-1] == 0
+        if fake_entry:
+            fake_pub = key.root.derive(base + [HARDENED_INDEX - 1]).key.get_public_key()
+            real = dict(inp.bip32_derivations)
+            inp.bip32_derivations = {
+                fake_pub: DerivationPath(key.fingerprint, base + [HARDENED_INDEX - 1])
+            }
+            inp.bip32_derivations.update(real)
+        own_out = next(out for out in psbt.outputs if out.bip32_derivations)
+        pub = key.root.derive(base + [idx]).key.get_public_key()
+        own_out.bip32_derivations = {pub: DerivationPath(key.fingerprint, base + [idx])}
+        own_out.script_pubkey = script.p2wpkh(pub)
+
+        signer = PSBTSigner(wallet, psbt.serialize(), FORMAT_NONE)
+        outputs, _ = signer.outputs()
+
+        path = "%d/%d" % (chain, idx)
+        assert signer.distant_paths == ([path] if flagged else [])
+        assert any(("%s: %s\n" % (title, path)) in screen for screen in outputs)
+
+
+def test_own_output_branch_from_checked_entry(mocker, m5stickv, tdata):
+    """Branch and index come from the entry the descriptor derived the script
+    from, not from an entry of another key listed before it"""
+    from embit import script
+    from embit.bip32 import HARDENED_INDEX
+    from embit.networks import NETWORKS
+    from embit.psbt import PSBT, DerivationPath
+    from krux.psbt import PSBTSigner
+    from krux.key import Key, TYPE_SINGLESIG
+    from krux.wallet import Wallet
+    from krux.qr import FORMAT_NONE
+
+    key = Key(tdata.TEST_MNEMONIC, TYPE_SINGLESIG, NETWORKS["test"])
+    wallet = Wallet(key)
+    base = [HARDENED_INDEX + 84, HARDENED_INDEX + 1, HARDENED_INDEX]
+    near_pub = key.root.derive(base + [1, 5]).key.get_public_key()
+    far_pub = key.root.derive(base + [0, 2147483000]).key.get_public_key()
+
+    psbt = PSBT.parse(tdata.P2WPKH_PSBT)
+    own_out = next(out for out in psbt.outputs if out.bip32_derivations)
+    own_out.script_pubkey = script.p2wpkh(far_pub)
+    own_out.bip32_derivations = {
+        # fingerprint of no wallet key, so the descriptor never checks it
+        near_pub: DerivationPath(b"\xde\xad\xbe\xef", base + [1, 5]),
+        far_pub: DerivationPath(key.fingerprint, base + [0, 2147483000]),
+    }
+
+    signer = PSBTSigner(wallet, psbt.serialize(), FORMAT_NONE)
+    own_out = next(out for out in signer.psbt.outputs if out.bip32_derivations)
+    first = list(own_out.bip32_derivations.values())[0]
+    assert first.fingerprint == b"\xde\xad\xbe\xef"
+    outputs, _ = signer.outputs()
+
+    assert outputs[-1].startswith("1. Self-transfer: 0/2147483000\n")
+    assert signer.distant_paths == ["0/2147483000"]
+
+
+def test_expanding_multisig_change_branch(mocker, m5stickv, tdata):
+    """Change of an expanding multisig is told by the descriptor branch, also
+    when a key on <2;3> is listed first, as Liana sorts these by key"""
+    from embit.networks import NETWORKS
+    from embit.psbt import PSBT
+    from krux.psbt import PSBTSigner
+    from krux.key import Key, TYPE_MINISCRIPT, P2TR
+    from krux.wallet import Wallet
+    from krux.qr import FORMAT_NONE
+
+    wallet = Wallet(
+        Key(tdata.TEST_MNEMONIC, TYPE_MINISCRIPT, NETWORKS["test"], script_type=P2TR)
+    )
+    wallet.load(TR_EXP_MULTI_MINISCRIPT, FORMAT_NONE)
+    psbt = PSBT.parse(tdata.EXP_TR_MINIS_PSBT)
+    # The change at 1/1 also derives the <2;3> keys at 3/1, list those first
+    change = psbt.outputs[2]
+    change.taproot_bip32_derivations = dict(
+        sorted(
+            change.taproot_bip32_derivations.items(),
+            key=lambda item: item[1][1].derivation[-2] != 3,
+        )
+    )
+
+    signer = PSBTSigner(wallet, psbt.serialize(), FORMAT_NONE)
+    _, first = list(signer.psbt.outputs[2].taproot_bip32_derivations.values())[0]
+    assert first.derivation[-2] == 3
+    outputs, _ = signer.outputs()
+
+    assert outputs[-1].startswith("1. Change: 1/1\n")
+
+
+def test_fee_percent_spend_and_self_transfer(mocker, m5stickv, tdata):
+    """The high fee warning adds a self transfer next to a spend to its base,
+    while the summary still divides by all outputs"""
+    from embit.networks import NETWORKS
+    from krux.psbt import PSBTSigner
+    from krux.key import Key, TYPE_SINGLESIG, P2TR
+    from krux.wallet import Wallet
+    from krux.qr import FORMAT_NONE
+
+    wallet = Wallet(
+        Key(tdata.TEST_MNEMONIC, TYPE_SINGLESIG, NETWORKS["test"], script_type=P2TR)
+    )
+    # 1,000 sat spend, 1,000 sat self transfer, 7,738 sat change, 373 sat fee
+    signer = PSBTSigner(wallet, tdata.P2TR_PSBT, FORMAT_NONE)
+    outputs, fee_percent = signer.outputs()
+
+    assert fee_percent == 18.7
+    assert "(3.9%)" in outputs[0]
+
+
+def test_fee_percent_without_spend(mocker, m5stickv, tdata):
+    """With only a change output, the high fee warning falls back to the
+    change amount"""
+    from embit.networks import NETWORKS
+    from embit.psbt import PSBT
+    from krux.psbt import PSBTSigner
+    from krux.key import Key, TYPE_SINGLESIG
+    from krux.wallet import Wallet
+    from krux.qr import FORMAT_NONE
+
+    wallet = Wallet(Key(tdata.TEST_MNEMONIC, TYPE_SINGLESIG, NETWORKS["test"]))
+    psbt = PSBT.parse(tdata.P2WPKH_PSBT)
+    # Keep only the change output: 99,000,000 sat back, 1,000,000 sat fee
+    psbt.outputs = [out for out in psbt.outputs if out.bip32_derivations]
+    psbt.outputs[0].value = psbt.inputs[0].utxo.value - 1_000_000
+
+    signer = PSBTSigner(wallet, psbt.serialize(), FORMAT_NONE)
+    outputs, fee_percent = signer.outputs()
+
+    assert "Spend" not in outputs[0]
+    assert fee_percent == 1.1
+
+
+def test_fee_percent_self_transfer(mocker, m5stickv, tdata):
+    """A self transfer is the high fee warning base when nothing is spent,
+    with or without a change output next to it"""
+    from embit import bip32
+    from embit.networks import NETWORKS
+    from embit.psbt import PSBT, DerivationPath
+    from embit.script import p2wpkh
+    from krux.psbt import PSBTSigner
+    from krux.key import Key, TYPE_SINGLESIG
+    from krux.wallet import Wallet
+    from krux.qr import FORMAT_NONE
+
+    key = Key(tdata.TEST_MNEMONIC, TYPE_SINGLESIG, NETWORKS["test"])
+    wallet = Wallet(key)
+    receive_path = bip32.parse_path(key.derivation + "/0/0")
+    receive_pub = key.root.derive(receive_path).key.get_public_key()
+
+    cases = [
+        # keep change output, self transfer amount, expected fee percent
+        (False, 99_000_000, 1.1),
+        (True, 10_000_000, 10.0),
+    ]
+    for keep_change, self_amount, expected in cases:
+        psbt = PSBT.parse(tdata.P2WPKH_PSBT)
+        change = next(out for out in psbt.outputs if out.bip32_derivations)
+        own = next(out for out in psbt.outputs if not out.bip32_derivations)
+        # Turn the payment into a transfer to this wallet's first receive address
+        own.script_pubkey = p2wpkh(receive_pub)
+        own.bip32_derivations = {
+            receive_pub: DerivationPath(key.fingerprint, receive_path)
+        }
+        own.value = self_amount
+        # 1,000,000 sat fee in both cases
+        if keep_change:
+            change.value = psbt.inputs[0].utxo.value - self_amount - 1_000_000
+        else:
+            psbt.outputs.remove(change)
+
+        signer = PSBTSigner(wallet, psbt.serialize(), FORMAT_NONE)
+        outputs, fee_percent = signer.outputs()
+
+        assert "Spend" not in outputs[0]
+        assert "Fee: ₿ 0.01 000 000" in outputs[0].replace(" ", " ")
+        assert fee_percent == expected
+
+
+def test_tr_miniscript_origin_less_internal_key_with_extra_derivation(m5stickv, tdata):
+    # The origin-less internal key of a taptree only descriptor can have more
+    # steps than <0;1>/* after its xpub. Coordinators describe it with the
+    # xpub's own fingerprint and the path counted from that xpub
+    from embit.networks import NETWORKS
+    from embit.psbt import PSBT, DerivationPath
+    from embit.transaction import Transaction, TransactionInput, TransactionOutput
+    from krux.psbt import PSBTSigner, get_cosigners_taproot_miniscript
+    from krux.key import Key, TYPE_MINISCRIPT, P2TR
+    from krux.wallet import Wallet
+    from krux.qr import FORMAT_NONE
+
+    descriptor_str = TR_EXP_MULTI_MINISCRIPT.split("#")[0]
+    assert descriptor_str.count("/<0;1>/*,{") == 1
+    descriptor_str = descriptor_str.replace("/<0;1>/*,{", "/7/<0;1>/*,{")
+
+    wallet = Wallet(
+        Key(tdata.TEST_MNEMONIC, TYPE_MINISCRIPT, NETWORKS["test"], script_type=P2TR)
+    )
+    wallet.load(descriptor_str, FORMAT_NONE)
+    internal_xpub = wallet.descriptor.key.key
+    assert wallet.descriptor.key.origin is None
+
+    # PSBT spending the first receive address
+    derived = wallet.descriptor.derive(0, branch_index=0)
+    psbt = PSBT(
+        Transaction(
+            vin=[TransactionInput(b"\x01" * 32, 0)],
+            vout=[TransactionOutput(90000, derived.script_pubkey())],
+        )
+    )
+    inp = psbt.inputs[0]
+    inp.witness_utxo = TransactionOutput(100000, derived.script_pubkey())
+    for key in derived.keys:
+        inp.taproot_bip32_derivations[key.key.key] = (
+            [],
+            DerivationPath(key.origin.fingerprint, key.origin.derivation),
+        )
+    internal_key = derived.key.key.key
+    _, der = inp.taproot_bip32_derivations[internal_key]
+    assert der.fingerprint == internal_xpub.my_fingerprint
+    assert der.derivation == [7, 0, 0]
+
+    signer = PSBTSigner(wallet, psbt.serialize(), FORMAT_NONE)
+    assert signer.policy == wallet.policy
+
+    # A path that does not lead from the xpub to the internal key is refused
+    inp.taproot_bip32_derivations[internal_key] = (
+        [],
+        DerivationPath(der.fingerprint, [0, 0]),
+    )
+    with pytest.raises(ValueError, match="policy mismatch"):
+        PSBTSigner(wallet, psbt.serialize(), FORMAT_NONE)
+
+    # With another fingerprint an unknown origin comes before the path, and
+    # the key is matched by its last two steps
+    xpubs, origin_less_xpub = signer.xpubs()
+    plain_xpub = TR_EXP_MULTI_MINISCRIPT.split("/<0;1>/*,{")[0][len("tr(") :]
+    assert origin_less_xpub.to_base58() == plain_xpub
+    child = origin_less_xpub.derive([1, 5]).key
+    foreign = DerivationPath(b"\x12\x34\x56\x78", [0x80000030, 0x80000001, 1, 5])
+    assert get_cosigners_taproot_miniscript(
+        {child: ([], foreign)}, xpubs, origin_less_xpub
+    ) == [plain_xpub]

@@ -20,14 +20,15 @@
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 # THE SOFTWARE.
 import gc
+from embit.bip32 import HARDENED_INDEX
 from embit.psbt import PSBT, CompressMode
 from uUR import UR, Types
-from .baseconv import base_decode
-from .krux_settings import t
-from .settings import THIN_SPACE, ELLIPSIS
-from .qr import FORMAT_PMOFN, FORMAT_BBQR
-from .key import Key, P2SH, P2SH_P2WPKH, P2SH_P2WSH, P2WPKH, P2WSH, P2TR
-from .sats_vb import SatsVB
+from krux.baseconv import base_decode
+from krux.krux_settings import t
+from krux.settings import THIN_SPACE, ELLIPSIS
+from krux.qr import FORMAT_PMOFN, FORMAT_BBQR
+from krux.key import Key, P2SH, P2SH_P2WPKH, P2SH_P2WSH, P2WPKH, P2WSH, P2TR
+from krux.sats_vb import SatsVB
 
 # PSBT Output Types:
 CHANGE = 0
@@ -38,6 +39,17 @@ SPEND = 2
 BTC_SYMBOL = "₿"
 
 MAX_POLICY_COSIGNERS_DISPLAYED = 5
+
+# nLockTime below this is a block height, from it on a Unix timestamp
+LOCKTIME_THRESHOLD = 500000000
+
+# BIP68 relative locks, encoded in each input's nSequence
+SEQUENCE_FINAL = 0xFFFFFFFF
+SEQUENCE_LOCK_DISABLED = 1 << 31
+SEQUENCE_LOCK_IS_TIME = 1 << 22
+SEQUENCE_LOCK_MASK = 0xFFFF
+
+OWN_INDEX_WINDOW = 1000
 
 
 class Counter(dict):
@@ -58,11 +70,12 @@ class PSBTSigner:
         self.qr_format = qr_format
         self.policy = None
         self.is_b64_file = False
+        self.distant_paths = []
 
         # Parse the PSBT
         if psbt_filename:
             gc.collect()
-            from .settings import SD_PATH
+            from krux.settings import SD_PATH
 
             file_path = "/%s/%s" % (SD_PATH, psbt_filename)
             try:
@@ -147,6 +160,9 @@ class PSBTSigner:
 
     def validate(self):
         """Validates the PSBT"""
+        # Embit parses a PSBT without inputs, but there is nothing to sign in it
+        if not self.psbt.inputs:
+            raise ValueError("no inputs")
         # Any non_witness_utxo present must really hash to the prevout txid.
         self.psbt.verify(ignore_missing=True)
         # From: https://github.com/diybitcoinhardware/embit/blob/master/examples/change.py#L110
@@ -184,6 +200,9 @@ class PSBTSigner:
             inp.utxo.value for inp in self.psbt.inputs
         ):
             raise ValueError("outputs exceed inputs")
+
+        if any(out.script_pubkey.data[:1] == b"\x6a" for out in self.psbt.tx.vout):
+            raise ValueError("OP_RETURN outputs are not supported")
 
         if self.wallet.is_miniscript():
             if not is_miniscript(self.policy):
@@ -268,54 +287,35 @@ class PSBTSigner:
     def _classify_output(self, out_policy, out):
         """Classify the output based on its properties and policy"""
 
-        address_from_my_wallet = False
-        address_is_change = False
         # if policy is the same - probably change
-        if out_policy == self.policy:
-            # double-check that it's change
-            # we already checked in get_cosigners and parse_multisig
-            # that pubkeys are generated from cosigners,
-            # and witness script is corresponding multisig
-            # so we only need to check that scriptpubkey is generated from
-            # witness script
-
-            address_from_my_wallet = self.address_belongs_to_descriptor(out)
-
-            if self.policy["type"] == P2TR:
-                if address_from_my_wallet:
-                    # _ = leafs
-                    _, der = list(out.taproot_bip32_derivations.values())[0]
-                    address_is_change = der.derivation[-2] == 1
-            else:
-                if address_from_my_wallet:
-                    address_is_change = (
-                        len(list(out.bip32_derivations.values())) > 0
-                        and list(out.bip32_derivations.values())[0].derivation[-2] == 1
-                    )
-        if address_is_change:
-            return CHANGE
-        if address_from_my_wallet:
-            return SELF_TRANSFER
+        # double-check that it's change
+        # we already checked in get_cosigners and parse_multisig
+        # that pubkeys are generated from cosigners,
+        # and witness script is corresponding multisig
+        # so we only need to check that scriptpubkey is generated from
+        # witness script
+        if out_policy == self.policy and self.address_belongs_to_descriptor(out):
+            # Branch of the entry the descriptor derived the script from
+            _, branch = self._own_indexes(out)[0]
+            return CHANGE if branch == 1 else SELF_TRANSFER
         return SPEND
 
     def _btc_render(self, amount, prefix=" "):
-        from .format import format_btc
+        from krux.format import format_btc
 
         return prefix + BTC_SYMBOL + THIN_SPACE + "%s" % format_btc(amount)
 
+    def _fee_percent(self, fee, base):
+        # fee percent with 1 decimal precision using math.ceil (minimum of 0.1)
+        if base > 0:
+            return max(0.1, (((fee * 10000 // base) + 9) // 10) / 10)
+        return 100.0
+
     def _get_resume_fee(self, inp_amount, out_amount, output_policy_count):
-        from .format import replace_decimal_separator
+        from krux.format import replace_decimal_separator
 
         fee = inp_amount - out_amount
-
-        # fee percent with 1 decimal precision using math.ceil (minimum of 0.1)
-        if out_amount > 0:
-            fee_percent = max(
-                0.1,
-                (((fee * 10000 // out_amount) + 9) // 10) / 10,
-            )
-        else:
-            fee_percent = 100.0
+        fee_percent = self._fee_percent(fee, out_amount)
 
         resume_fee_str = (
             t("Fee:")
@@ -335,18 +335,73 @@ class PSBTSigner:
 
         return resume_fee_str, fee_percent
 
+    def _own_indexes(self, scope):
+        """(index, branch) of each derivation of a PSBT input or output that
+        matches the loaded descriptor, branch 1 being change"""
+        if not self.wallet.descriptor:
+            return []
+        check = self.wallet.descriptor.check_derivation
+        ders = list(scope.bip32_derivations.values())
+        ders += [der for _, der in scope.taproot_bip32_derivations.values()]
+        return [res for res in map(check, ders) if res is not None]
+
+    def _timelocks_render(self):
+        """Describes the timelocks consensus will enforce, empty if there are none.
+
+        There is no clock or chain tip here to tell if a lock already expired, and
+        many wallets set nLockTime to the current height to discourage fee sniping,
+        so locks are shown as information and not as a warning.
+        """
+        tx = self.psbt.tx
+        sequences = [vin.sequence for vin in tx.vin]
+        text = ""
+
+        # nLockTime is ignored when every input is final
+        if tx.locktime and any(seq != SEQUENCE_FINAL for seq in sequences):
+            if tx.locktime < LOCKTIME_THRESHOLD:
+                lock = t("Block %d") % tx.locktime
+            else:
+                from krux.format import format_date
+
+                lock = format_date(tx.locktime)
+            text += "\n\n" + t("Locked until:") + " " + lock
+
+        # Relative locks only exist from version 2 on. All inputs have to be
+        # unlocked, so the longest lock of each kind is the one that matters
+        if tx.version >= 2:
+            blocks = 0
+            seconds = 0
+            for seq in sequences:
+                if seq & SEQUENCE_LOCK_DISABLED:
+                    continue
+                value = seq & SEQUENCE_LOCK_MASK
+                if seq & SEQUENCE_LOCK_IS_TIME:
+                    seconds = max(seconds, value * 512)
+                else:
+                    blocks = max(blocks, value)
+            if blocks:
+                text += "\n\n" + t("Relative lock:") + " " + t("%d blocks") % blocks
+            if seconds:
+                # Round up, to never show a lock shorter than it is
+                text += "\n\n" + t("Relative lock:") + " "
+                if seconds > 2 * 86400:
+                    text += t("%d days") % ((seconds + 86399) // 86400)
+                else:
+                    text += t("%d hours") % ((seconds + 3599) // 3600)
+        return text
+
     def _sequence_render(self, title, elements):
-        from .format import format_address
+        from krux.format import format_address
 
         message_seq = []
         for i, out in enumerate(elements):
             message_seq.append(
-                (("%d. " + title + " \n\n%s\n\n") % (i + 1, format_address(out[0])))
+                ("%d. %s %s\n\n%s\n\n" % (i + 1, title, out[2], format_address(out[0])))
                 + self._btc_render(out[1], prefix="")
             )
         return message_seq
 
-    def outputs(self):
+    def outputs(self):  # pylint: disable=too-many-locals
         """Returns a list of messages describing where amounts are going"""
 
         inp_amount = 0
@@ -371,6 +426,16 @@ class PSBTSigner:
 
         output_policy_count = Counter()
 
+        # Lowest own index across all matching entries of all inputs, so an entry
+        # with a fake high index can't widen the window
+        lowest = None
+        for inp in self.psbt.inputs:
+            for idx, _ in self._own_indexes(inp):
+                if idx < HARDENED_INDEX and (lowest is None or idx < lowest):
+                    lowest = idx
+        lowest = lowest or 0
+        self.distant_paths = []
+
         xpubs = []
         origin_less_xpub = None
         try:
@@ -385,6 +450,13 @@ class PSBTSigner:
             output_policy_count[out_policy["type"]] += 1
             output_type = self._classify_output(out_policy, out)
 
+            path = ""
+            if output_type != SPEND:
+                idx, branch = self._own_indexes(out)[0]
+                path = "%d/%d" % (branch, idx)
+                if idx > lowest + OWN_INDEX_WINDOW:
+                    self.distant_paths.append(path)
+
             if output_type == CHANGE:
                 change_list.append(
                     (
@@ -392,6 +464,7 @@ class PSBTSigner:
                             network=self.wallet.key.network
                         ),
                         self.psbt.tx.vout[i].value,
+                        path,
                     )
                 )
                 change_amount += self.psbt.tx.vout[i].value
@@ -402,6 +475,7 @@ class PSBTSigner:
                             network=self.wallet.key.network
                         ),
                         self.psbt.tx.vout[i].value,
+                        path,
                     )
                 )
                 self_amount += self.psbt.tx.vout[i].value
@@ -412,6 +486,7 @@ class PSBTSigner:
                             network=self.wallet.key.network
                         ),
                         self.psbt.tx.vout[i].value,
+                        "",
                     )
                 )
                 spend_amount += self.psbt.tx.vout[i].value
@@ -433,8 +508,9 @@ class PSBTSigner:
                 + "\n\n"
             )
 
-        resume_fee_str, fee_percent = self._get_resume_fee(
-            inp_amount, self_amount + change_amount + spend_amount, output_policy_count
+        out_amount = self_amount + change_amount + spend_amount
+        resume_fee_str, _ = self._get_resume_fee(
+            inp_amount, out_amount, output_policy_count
         )
 
         messages = []
@@ -444,6 +520,7 @@ class PSBTSigner:
             + resume_spend_str
             + resume_self_or_change_str
             + resume_fee_str
+            + self._timelocks_render()
         )
 
         # sequence of spend
@@ -455,7 +532,14 @@ class PSBTSigner:
         # sequence of change
         messages.extend(self._sequence_render(t("Change:"), change_list))
 
-        return messages, fee_percent
+        # The summary shows the fee against all outputs, as coordinators like
+        # Sparrow do. The high fee warning measures it against what is sent,
+        # spends and self transfers, so a large change output can't hide a
+        # high fee. Change is the base only when nothing else is sent.
+        warn_percent = self._fee_percent(
+            inp_amount - out_amount, (spend_amount + self_amount) or change_amount
+        )
+        return messages, warn_percent
 
     def check_sighash(self):
         """Check that all inputs use SIGHASH_ALL (or DEFAULT for taproot).
@@ -521,8 +605,20 @@ class PSBTSigner:
         if not trim:
             return
 
-        trimmed_psbt = PSBT(self.psbt.tx)
+        trimmed_psbt = PSBT(self.psbt.tx, version=self.psbt.version)
+        if self.psbt.version == 2:
+            # Keep the fallback locktime and the TX_MODIFIABLE flags updated
+            # by the signer, so the coordinator gets back a matching PSBTv2
+            trimmed_psbt.locktime = self.psbt.locktime
+            trimmed_psbt.tx_modifiable_flags = self.psbt.tx_modifiable_flags
         for i, inp in enumerate(self.psbt.inputs):
+            # PSBTv2 input locktimes, which together with the fallback locktime
+            # derive the locktime that was signed
+            trimmed_psbt.inputs[i].required_time_locktime = inp.required_time_locktime
+            trimmed_psbt.inputs[i].required_height_locktime = (
+                inp.required_height_locktime
+            )
+
             # Copy the final_scriptwitness if present
             if inp.final_scriptwitness:
                 trimmed_psbt.inputs[i].final_scriptwitness = inp.final_scriptwitness
@@ -535,8 +631,10 @@ class PSBTSigner:
             if inp.witness_utxo:
                 trimmed_psbt.inputs[i].witness_utxo = inp.witness_utxo
 
-            # Preserve non-witness UTXO if present (for legacy inputs)
-            if inp.non_witness_utxo:
+            # Preserve non-witness UTXO for legacy inputs only. On segwit inputs
+            # the previous transaction is used here to verify the amount, and
+            # witness_utxo is all the signed PSBT needs to carry back.
+            if inp.non_witness_utxo and not (inp.witness_utxo and is_segwit_input(inp)):
                 trimmed_psbt.inputs[i].non_witness_utxo = inp.non_witness_utxo
 
             # Preserve redeem_script for P2SH or nested SegWit
@@ -565,13 +663,13 @@ class PSBTSigner:
         gc.collect()
 
         if self.qr_format == FORMAT_BBQR:
-            from .bbqr import encode_bbqr
+            from krux.bbqr import encode_bbqr
 
             psbt_data = encode_bbqr(psbt_data, file_type="P")
             return psbt_data, self.qr_format
 
         if self.base_encoding is not None:
-            from .baseconv import base_encode
+            from krux.baseconv import base_encode
 
             psbt_data = base_encode(psbt_data, self.base_encoding)
 
@@ -589,7 +687,13 @@ class PSBTSigner:
         from embit.psbt import DerivationPath
 
         if self.psbt.xpubs:
-            return self.psbt.xpubs, None
+            # Global xpubs only cover keys with origin. A taptree only descriptor's
+            # origin-less internal key (e.g. NUMS) still comes from the descriptor
+            origin_less_xpub = None
+            descriptor = self.wallet.descriptor
+            if descriptor and descriptor.taptree and not descriptor.key.origin:
+                origin_less_xpub = descriptor.key.key
+            return self.psbt.xpubs, origin_less_xpub
 
         if not self.wallet.descriptor:
             raise ValueError("missing xpubs")
@@ -630,7 +734,7 @@ class PSBTSigner:
         fingerprints = []
         for inp in self.psbt.inputs:
             # Do we need to loop through all the inputs or just one?
-            if self.policy["type"] == P2WSH:
+            if self.policy["type"] in (P2SH, P2SH_P2WSH, P2WSH):
                 for pub in inp.bip32_derivations:
                     fingerprint_srt = Key.format_fingerprint(
                         inp.bip32_derivations[pub].fingerprint, True
@@ -749,11 +853,19 @@ def get_cosigners_taproot_miniscript(taproot_derivations, xpubs, origin_less_xpu
                         # Append the xpub as a base58 string
                         cosigners.append(xpub.to_base58())
                         break
-
-    if origin_less_xpub:
-        # Pocicies which don't cover internal key spending (e.g. taptree only)
-        # can have an origin-less xpub for internal key derivation
-        cosigners.append(origin_less_xpub.to_base58())
+        else:
+            # Policies which don't cover internal key spending (e.g. taptree only)
+            # can have an origin-less xpub for internal key derivation
+            if origin_less_xpub:
+                # With the xpub's own fingerprint the path starts at the xpub.
+                # Any other fingerprint means an origin unknown to the
+                # descriptor comes first, so only the last two steps are used
+                remainder = full_path
+                if fp != origin_less_xpub.my_fingerprint:
+                    remainder = full_path[-2:]
+                derived_key = origin_less_xpub.derive(remainder).key
+                if derived_key.xonly() == xonly_pubkey.xonly():
+                    cosigners.append(origin_less_xpub.to_base58())
 
     # Ensure all pubkeys have a matching xpub
     if len(cosigners) != len(taproot_derivations):

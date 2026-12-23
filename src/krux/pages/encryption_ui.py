@@ -23,12 +23,12 @@
 import time
 from embit import bip39
 from binascii import hexlify
-from ..display import DEFAULT_PADDING, FONT_HEIGHT, BOTTOM_PROMPT_LINE
-from ..krux_settings import t, Settings
-from ..encryption import QR_CODE_ITER_MULTIPLE
+from krux.display import DEFAULT_PADDING, FONT_HEIGHT, BOTTOM_PROMPT_LINE
+from krux.krux_settings import t, Settings
+from krux.encryption import QR_CODE_ITER_MULTIPLE
 from krux import kef
-from ..themes import theme
-from . import (
+from krux.themes import theme
+from krux.pages import (
     Page,
     Menu,
     MENU_CONTINUE,
@@ -262,7 +262,8 @@ class KEFEnvelope(Page):
         iterations = prompt_for_text_update(
             self.ctx, curr_value, dflt_prompt, True, "?", title, keypads
         )
-        if QR_CODE_ITER_MULTIPLE <= int(iterations) <= 550000:
+        # an emptied field is not a number, refuse it as an out of range one
+        if iterations and QR_CODE_ITER_MULTIPLE <= int(iterations) <= 550000:
             self.iterations = int(iterations)
             return True
         return None
@@ -296,7 +297,7 @@ class KEFEnvelope(Page):
                 self.flash_error(error_txt)
                 self.__iv = None
                 return None
-            from .capture_entropy import CameraEntropy
+            from krux.pages.capture_entropy import CameraEntropy
 
             camera_entropy = CameraEntropy(self.ctx)
             entropy = camera_entropy.capture(show_entropy_details=False)
@@ -396,8 +397,11 @@ class KEFEnvelope(Page):
             time.sleep_ms(delay_ms)
         self.ctx.display.clear()
         self.ctx.display.draw_centered_text(t("Processing…"))
-        cipher = kef.Cipher(self.__key, self.label, self.iterations)
-        plaintext = cipher.decrypt(self.ciphertext, self.version)
+        try:
+            cipher = kef.Cipher(self.__key, self.label, self.iterations)
+            plaintext = cipher.decrypt(self.ciphertext, self.version)
+        except ValueError:
+            plaintext = None
         self.__key = None
         if plaintext is None:
             KEFEnvelope.note_decrypt_failure()
@@ -495,6 +499,8 @@ class EncryptionKey(Page):
 
             key = decrypted if decrypted else key
         except KeyError:
+            if not creating:
+                raise
             self.flash_error(t("Failed to decrypt"))
             return None
         except ValueError:
@@ -550,7 +556,7 @@ class EncryptionKey(Page):
     def load_qr_encryption_key(self):
         """Loads and returns a key from a QR code"""
 
-        from .qr_capture import QRCodeCapture
+        from krux.pages.qr_capture import QRCodeCapture
 
         qr_capture = QRCodeCapture(self.ctx)
         data, _ = qr_capture.qr_capture_loop()
@@ -615,7 +621,7 @@ class EncryptMnemonic(Page):
     def store_mnemonic_on_memory(self, sd_card=False):
         """Save encrypted mnemonic on flash or sd_card"""
 
-        from ..encryption import MnemonicStorage, StorageCorruptedError
+        from krux.encryption import MnemonicStorage, StorageCorruptedError
 
         encrypted_data, mnemonic_id = self._encrypt_mnemonic_with_label()
         if encrypted_data is None:
@@ -666,8 +672,8 @@ class EncryptMnemonic(Page):
         if encrypted_data is None:
             return
 
-        from .qr_view import SeedQRView
-        from ..baseconv import base_encode
+        from krux.pages.qr_view import SeedQRView
+        from krux.baseconv import base_encode
 
         # All currently offered versions should encode to base43
         qr_data = base_encode(encrypted_data, 43)
@@ -684,8 +690,8 @@ class LoadEncryptedMnemonic(Page):
 
     def load_from_storage(self, remove_opt=False):
         """Lists all encrypted mnemonics stored is flash and SD card"""
-        from ..encryption import MnemonicStorage
-        from ..settings import THIN_SPACE
+        from krux.encryption import MnemonicStorage
+        from krux.settings import THIN_SPACE
 
         mnemonic_ids_menu = []
         mnemonic_storage = MnemonicStorage()
@@ -723,12 +729,16 @@ class LoadEncryptedMnemonic(Page):
 
     def _load_encrypted_mnemonic(self, mnemonic_id, sd_card=False):
         """Uses encryption module to load and decrypt a mnemonic"""
-        from ..encryption import MnemonicStorage
+        from krux.encryption import MnemonicStorage
 
         error_txt = t("Failed to decrypt")
 
         key_capture = EncryptionKey(self.ctx)
-        key = key_capture.encryption_key()
+        try:
+            key = key_capture.encryption_key()
+        except KeyError:
+            self.flash_error(error_txt)
+            return MENU_CONTINUE
         if key in (None, "", ESC_KEY):
             self.flash_error(t("Key was not provided"))
             return MENU_CONTINUE
@@ -757,7 +767,7 @@ class LoadEncryptedMnemonic(Page):
 
     def _remove_encrypted_mnemonic(self, mnemonic_id, sd_card=False):
         """Deletes a mnemonic"""
-        from ..encryption import MnemonicStorage
+        from krux.encryption import MnemonicStorage
 
         mnemonic_storage = MnemonicStorage()
         self.ctx.display.clear()

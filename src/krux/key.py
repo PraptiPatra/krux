@@ -24,11 +24,11 @@ import time
 
 import urandom as random
 from binascii import hexlify
-from hashlib import sha256
+from krux.hashes import sha256
 from embit import bip32, bip39
 from embit.wordlists.bip39 import WORDLIST
 from embit.networks import NETWORKS
-from .settings import (
+from krux.settings import (
     TEST_TXT,
     THIN_SPACE,
 )
@@ -281,7 +281,7 @@ class Key:
             return DER_SINGLE % (
                 SINGLESIG_SCRIPT_PURPOSE[script_type],
                 network["bip32"],
-                account,
+                0 if account is None else account,
             )
         if policy_type == TYPE_MULTISIG:
             if script_type == P2SH:
